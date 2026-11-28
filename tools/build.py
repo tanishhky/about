@@ -530,7 +530,7 @@ def page_projects_index():
   <div class="wrap">
     <p class="kicker">Projects</p>
     <h1>Projects</h1>
-    <p class="lede" style="margin-top:16px">The engines and live systems behind the research. Each page explains what the system does, how it is built, what it does not show, and links its code.</p>
+    <p class="lede" style="margin-top:16px">The engines, live systems and data studies behind the research. Each page explains what the work does, how it is built, what it does not show, and links its code.</p>
   </div>
 </section>
 <section style="padding-top:8px;border-top:0">
@@ -545,7 +545,7 @@ def page_projects_index():
 </section>
 """
     return layout("/projects", "Projects: Tanishk Yadav",
-                  "Point-in-time data engines, backtests and live paper-trading systems by Tanishk Yadav, each with its code.",
+                  "Point-in-time data engines, backtests, live paper-trading systems and a public-finance study by Tanishk Yadav, each with its code.",
                   body, active="Projects")
 
 
@@ -553,6 +553,8 @@ def page_project(pr):
     facts = "".join(f'<div class="result"><div class="result-num">{e(n)}</div><div class="result-label">{e(l)}</div></div>' for n, l in pr["facts"])
     extra = "".join(f'<a class="btn" href="{u}">{ICON["ext"]} {e(t)}</a>' for t, u in pr["extra_links"])
     related = "".join(any_card(r) for r in pr["related"])
+    figs = "".join(f'<div class="block">{figure(f, c, i + 1, loading="eager" if i == 0 else "lazy")}</div>'
+                   for i, (f, c) in enumerate(pr.get("figures", [])))
     body = f"""
 <section class="paper-head">
   <div class="wrap">
@@ -566,7 +568,7 @@ def page_project(pr):
 <section style="padding-top:0;border-top:0">
   <div class="wrap">
     <p class="question narrow">{e(pr["lede"])}</p>
-    <div class="block"><h2>Key facts</h2><div class="results n{len(pr["facts"])}">{facts}</div></div>
+    <div class="block"><h2>Key facts</h2><div class="results n{len(pr["facts"])}">{facts}</div></div>{figs}
     <div class="block prose"><h2>How it works</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in pr["points"])}</ul></div>
     <div class="block prose"><h2>Built with</h2><p>{e(pr["stack"])}</p></div>
     <div class="block prose"><h2>What it does not show</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in pr["limits"])}</ul></div>

@@ -93,6 +93,21 @@
       "permanent": false
     },
     {
+      "source": "/india-state-debt",
+      "destination": "/projects/india-state-debt?via=india-state-debt",
+      "permanent": false
+    },
+    {
+      "source": "/india-debt",
+      "destination": "/projects/india-state-debt?via=india-debt",
+      "permanent": false
+    },
+    {
+      "source": "/state-debt",
+      "destination": "/projects/india-state-debt?via=state-debt",
+      "permanent": false
+    },
+    {
       "source": "/li",
       "destination": "/?utm_source=linkedin&utm_medium=social&utm_campaign=li-profile&utm_content=home",
       "permanent": false
@@ -155,6 +170,21 @@
     {
       "source": "/li/driftedge",
       "destination": "/projects/driftedge?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=driftedge",
+      "permanent": false
+    },
+    {
+      "source": "/li/india-state-debt",
+      "destination": "/projects/india-state-debt?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=india-state-debt",
+      "permanent": false
+    },
+    {
+      "source": "/li/india-debt",
+      "destination": "/projects/india-state-debt?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=india-debt",
+      "permanent": false
+    },
+    {
+      "source": "/li/state-debt",
+      "destination": "/projects/india-state-debt?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=state-debt",
       "permanent": false
     },
     {

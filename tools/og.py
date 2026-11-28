@@ -86,6 +86,9 @@ def chart_captions():
                       "Entry at 35c, target 60c, stop 20c. DriftEdge's own estimator and sizer on hypothetical trades"),
         "regime-detection": ("Maximum drawdown, calibration unchanged",
                              "Cross-asset test from the paper: the SPY calibration applied as is"),
+        "india-state-debt": ("Growth against the cost of debt",
+                             "India's 28 states combined, FY2012-13 to FY2023-24: nominal GSDP growth and the effective "
+                             "interest rate on debt. RBI data"),
         "thesis": ("Federal interest outlays as a share of receipts",
                    f"Fiscal years {th['first']} to {th['last']}. Public OMB data via FRED; context, not a thesis result"),
     }
