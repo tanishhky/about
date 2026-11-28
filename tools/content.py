@@ -32,7 +32,7 @@ HERO = {
     "seeking": "Seeking full-time quantitative research roles from summer 2027.",
     "stats": [
         ("3", "SSRN preprints"),
-        ("4", "research systems, each tested"),
+        ("5", "research systems, each tested"),
         ("5", "papers, all with code"),
         ("11,000+", "Treasury auctions in my thesis data"),
     ],
@@ -468,6 +468,41 @@ PROJECTS = [
         "extra_links": [],
         "related": ["pinsight", "ratewalk"],
     },
+    {
+        "slug": "india-state-debt",
+        "name": "Growth Paid the Interest: Debt Dynamics of India's States",
+        "short": "India's State Debt",
+        "tag": "Public-finance study",
+        "card": "Splits the debt of India's 28 states into deficits, interest, real growth and inflation, from 25 RBI spreadsheets. Growth beat the cost of debt in every state over FY2015-24, yet debt rose from 22.9% to 28.8% of GSDP. 11 tests, CI.",
+        "lede": "Between March 2015 and March 2024 the debt of India's 28 states rose from 22.9% to 28.8% of their combined GSDP, although every one of them grew faster than its debt cost. This study shows where the rise came from, state by state and year by year.",
+        "facts": [
+            ("28 of 28", "states where nominal growth beat the effective interest rate, FY2015-16 to FY2023-24"),
+            ("+11.4 pts", "of GSDP added to the debt ratio by primary deficits, against 7.7 points taken off by growth net of interest"),
+            ("19 of 28", "states whose recent audited deficits need more growth headroom than the decade delivered"),
+            ("\u20b91.60 lakh cr", "by which revised estimates overstated 2023-24 audited deficits; 76% was capital outlay that was never spent"),
+        ],
+        "figures": [
+            ("isd-aggregate", "Debt of the 28 states as a share of combined GSDP (top), and what moved it each year (bottom): primary deficits and interest add to it, real growth and inflation erode it."),
+            ("isd-states", "Cumulative contributions to each state's change in debt-to-GSDP, FY2015-16 to FY2023-24. Debt rose in 24 of 28 states."),
+            ("isd-gap", "Growth minus interest needed to hold each state's debt ratio flat at its audited FY2021-24 primary deficit, against what FY2015-24 delivered."),
+            ("isd-revisions", "Revisions to each state's fiscal deficit: budget to revised estimate in 2024-25, and revised estimate to audited accounts in 2023-24."),
+        ],
+        "points": [
+            "Parses 25 spreadsheets from two RBI publications into one format that tags every number as budget, revised or audited, so the history holds audited accounts only.",
+            "Splits each year's change in debt-to-GSDP exactly into primary deficit, interest, real growth, inflation and a stock-flow residual; a test checks that the terms sum to the change to machine precision.",
+            "Computes the gap between growth and interest each state needs to hold its debt ratio flat at its audited FY2021-24 primary deficit, and checks the answer against the 2023-24 deficit alone and the 2025-26 budget.",
+            "Matches each state's budget, revised and audited deficits across the two releases, and traces the off-budget residual in RBI's liability tables.",
+            "Appends fabricated future years to the data and proves that no past result changes.",
+        ],
+        "stack": "Python, pandas, openpyxl, matplotlib, pytest, GitHub Actions; RBI State Finances 2025-26 and Handbook of Statistics on Indian States 2024-25",
+        "limits": [
+            "It is an accounting decomposition, not a causal model: it shows what moved each debt ratio, not why a state ran its deficits.",
+            "Recent GSDP figures are provisional, and the stock-flow residual cannot separate cash build-up from off-budget debt or reclassification.",
+        ],
+        "github": "https://github.com/tanishhky/india-state-debt-dynamics",
+        "extra_links": [],
+        "related": ["ratewalk", "chronofund"],
+    },
 ]
 SYSTEMS = PROJECTS  # backwards-compatible name
 
@@ -485,6 +520,9 @@ SHORT_LINKS = {
     "regime-aware": "/projects/regime-aware",
     "pinsight": "/projects/pinsight",
     "driftedge": "/projects/driftedge",
+    "india-state-debt": "/projects/india-state-debt",
+    "india-debt": "/projects/india-state-debt",
+    "state-debt": "/projects/india-state-debt",
 }
 
 # Short tracked forms for LinkedIn text, served as /li/<alias> (see build.py). Every short

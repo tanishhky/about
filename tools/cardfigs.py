@@ -75,6 +75,13 @@ def pct(ax, axis="y", digits=0):
 # ---------------------------------------------------------------- refresh (sibling repos + network)
 def refresh():
     os.makedirs(DATA, exist_ok=True)
+
+    # India's state debt: 28-state nominal growth, effective interest rate and debt ratio (accounts years).
+    isd = pd.read_csv(os.path.join(GH, "india-state-debt-dynamics", "data", "processed", "debt_decomposition_annual.csv"))
+    isd = isd[(isd.state == "28 States") & isd.dd.notna() & (isd.fy >= "2012-13") & (isd.fy <= "2023-24")]
+    isd = isd[["fy", "i", "g", "d"]].copy()
+    isd[["i", "g", "d"]] = (100 * isd[["i", "g", "d"]]).round(3)
+    isd.to_csv(os.path.join(DATA, "india_state_debt_rates.csv"), index=False)
     rab = os.path.join(GH, "Regime-Aware-Factor-Backtest")
 
     # ChronoFund: days from fiscal year end to the SEC acceptance timestamp, original 10-K filings.
@@ -300,10 +307,33 @@ def thesis():
             "peak_before_2000": (int(old.fy), float(old.interest_share))}
 
 
+def india_state_debt():
+    d = pd.read_csv(os.path.join(DATA, "india_state_debt_rates.csv"))
+    x = np.arange(len(d))
+    fig, ax = fig_ax()
+    ax.plot(x, d.g, color=MINE, linewidth=2.4, solid_capstyle="round")
+    ax.plot(x, d.i, color=OTHER, linewidth=2.4, solid_capstyle="round")
+    ax.axhline(0, color=GRID, linewidth=1)
+    ax.text(x[4], d.g.iloc[4] + 1.0, "nominal growth", color=MINE, fontsize=16, ha="center", va="bottom")
+    ax.text(x[4], d.i.iloc[4] - 1.0, "interest rate", color=OTHER, fontsize=16, ha="center", va="top")
+    k = int(d.index[d.fy == "2020-21"][0])
+    ax.annotate("2020-21", (x[k], d.g.iloc[k]), xytext=(x[k] - 3.2, -3.2), color=INK, fontsize=15,
+                arrowprops=dict(arrowstyle="-", color=MUTED, linewidth=1))
+    ticks = [0, 5, len(d) - 1]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([d.fy.iloc[t][:4] + "-" + d.fy.iloc[t][-2:] for t in ticks])
+    ax.set_ylim(-5, 21)
+    pct(ax)
+    save(fig, "india-state-debt")
+    gap = d.g - d.i
+    return {"first": d.fy.iloc[0], "last": d.fy.iloc[-1], "years_i_above_g": d.fy[gap < 0].tolist()}
+
+
 def main():
     if "--refresh" in sys.argv:
         refresh()
-    facts = {"chronofund": chronofund(), "pinsight": pinsight(), "driftedge": driftedge(), "thesis": thesis()}
+    facts = {"chronofund": chronofund(), "pinsight": pinsight(), "driftedge": driftedge(), "thesis": thesis(),
+             "india-state-debt": india_state_debt()}
     regime_aware()
     regime_detection()
     with open(os.path.join(DATA, "facts.json"), "w") as fh:
