@@ -163,8 +163,8 @@ def thesis_svg():
 <text class="label" x="125" y="64" text-anchor="middle">11,000+ Treasury auctions</text>
 <text class="label-sm" x="125" y="88" text-anchor="middle">since 1979, bond by bond</text>
 <rect class="box" x="10" y="160" width="230" height="84" rx="11"/>
-<text class="label" x="125" y="194" text-anchor="middle">39 macro series</text>
-<text class="label-sm" x="125" y="218" text-anchor="middle">full revision histories (ALFRED)</text>
+<text class="label" x="125" y="194" text-anchor="middle">61 macro series</text>
+<text class="label-sm" x="125" y="218" text-anchor="middle">read point in time</text>
 <path class="arrow" d="M240 72 H 272" marker-end="url(#ah2)"/>
 <path class="arrow" d="M240 202 H 272" marker-end="url(#ah2)"/>
 <rect class="box" x="274" y="30" width="216" height="84" rx="11"/>

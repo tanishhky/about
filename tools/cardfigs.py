@@ -7,7 +7,7 @@ Each card shows real output from its own project, never the headshot:
   regime-aware        strategy vs SPY drawdowns from the backtest's daily history
   pinsight            a live SPY risk-neutral density fitted by PinSight's own pipeline
   driftedge           DriftEdge's own empirical-Bayes estimate and Kelly sizer as trades accumulate
-  regime-detection    the paper's cross-asset drawdown table (paper.tex, tab:crossasset)
+  regime-detection    the corrected overlay against a constant mix at its average exposure (results withdrawn)
   thesis              public OMB data via FRED (context only, never a thesis result)
 
 Usage:
@@ -266,23 +266,18 @@ def driftedge():
 
 
 def regime_detection():
-    # paper.tex, table tab:crossasset (walk-forward, calibration unchanged from the SPY universe).
-    rows = [("Factor", -6.1, -44.4), ("International", -7.3, -58.3), ("Multi-asset", -14.3, -25.1)]
+    # Corrected engine (regime-adaptive-portfolio PR #3, run_timing_check.py): day t earns the weights
+    # set at the close of t - 1. The July paper's cross-asset table is withdrawn.
+    rows = [("Overlay", 0.24), ("Constant 39%\nSPY + cash", 0.58), ("SPY", 0.58)]
     fig, ax = fig_ax()
     x = np.arange(len(rows))
-    for j, (color, off) in enumerate(((MINE, -0.2), (OTHER, 0.2))):
-        vals = [r[1 + j] for r in rows]
-        ax.bar(x + off, vals, width=0.36, color=color, linewidth=0)
-        for xi, v in zip(x + off, vals):
-            ax.text(xi, v - 1.2, f"{v:.1f}%", ha="center", va="top", color=INK, fontsize=15)
-    ax.axhline(0, color=MUTED, linewidth=1)
+    ax.bar(x, [r[1] for r in rows], width=0.5, color=[MINE, OTHER, OTHER], linewidth=0)
+    for xi, (_, v) in zip(x, rows):
+        ax.text(xi, v + 0.015, f"{v:.2f}", ha="center", va="bottom", color=INK, fontsize=16)
     ax.set_xticks(x)
     ax.set_xticklabels([r[0] for r in rows])
-    ax.set_ylim(-68, 1)
-    pct(ax)
-    for y, color, name in ((0.30, MINE, "Regime-adaptive"), (0.22, OTHER, "Equal weight")):
-        ax.plot([0.58, 0.63], [y + 0.012, y + 0.012], transform=ax.transAxes, color=color, linewidth=8)
-        ax.text(0.66, y, name, transform=ax.transAxes, ha="left", color=INK, fontsize=16)
+    ax.set_ylim(0, 0.75)
+    ax.text(0.02, 0.97, "Sharpe ratio, 2009-2025, timing fixed", transform=ax.transAxes, ha="left", va="top", color=SECOND, fontsize=15)
     save(fig, "regime-detection")
 
 
