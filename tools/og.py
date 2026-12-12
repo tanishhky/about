@@ -32,7 +32,7 @@ body{width:1200px;height:630px;background:#faf9f6;color:#16161a;font-family:Inte
 .r.chart .cs{font-size:17px;line-height:1.35;color:#676773;margin-top:6px}
 .r.chart svg{width:100%;height:auto;margin-top:6px}
 .chip{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:20px;padding:6px 14px;border-radius:999px;background:#f2ebf8;color:#57068c}
-.chip.ssrn{background:#e6f2f1;color:#0b5f5f}.chip.working{background:#f5efdd;color:#5a4a1a}
+.chip.ssrn{background:#e6f2f1;color:#0b5f5f}.chip.working{background:#f5efdd;color:#5a4a1a}.chip.plain{background:#ececef;color:#45454f}
 h1{font-family:Newsreader,serif;font-weight:500;font-size:54px;line-height:1.08;letter-spacing:-.015em;margin-top:26px}
 p{font-size:25px;line-height:1.4;color:#45454f;margin-top:22px}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;font-size:22px;color:#676773}
@@ -111,7 +111,7 @@ def main():
     for p in C.PAPERS:
         f0 = p["figures"][0][0]
         right = fig(f0) if not f0.startswith("svg:") else chart(p["slug"])
-        kind = {"journal": "", "ssrn": " ssrn", "working": " working"}[p["chip_kind"]]
+        kind = {"journal": "", "ssrn": " ssrn", "working": " working", "plain": " plain"}[p["chip_kind"]]
         shoot(page(f'<span class="chip{kind}">{html.escape(p["chip"])}</span>', p["short"], p["card_finding"], right), p["slug"])
 
 

@@ -31,7 +31,7 @@ HERO = {
     ),
     "seeking": "Seeking full-time quantitative research roles from summer 2027.",
     "stats": [
-        ("3", "SSRN preprints"),
+        ("2", "SSRN preprints"),
         ("5", "research systems, each tested"),
         ("5", "papers, all with code"),
         ("11,000+", "Treasury auctions in my thesis data"),
@@ -114,59 +114,61 @@ PAPERS = [
     },
     {
         "slug": "ratewalk",
-        "title": "RateWalk: Forecasting Fed Rate Decisions with a Shrunk Markov Chain",
-        "short": "RateWalk: Forecasting Fed Decisions",
+        "title": "RateWalk: What a Policy-Rate Chain Should Remember",
+        "short": "RateWalk: Forecasting Policy Rates",
         "chip": "Working paper",
         "chip_kind": "working",
-        "status": "Working paper, July 2026. Not peer reviewed.",
-        "date": "July 2026",
-        "pub_date": "2026/07/04",
+        "status": "Working paper, December 2026 (revises the July 2026 version). Not peer reviewed.",
+        "date": "December 2026",
+        "pub_date": "2026/12/12",
         "pdf": "/papers/yadav-2026-ratewalk.pdf",
         "code": "https://github.com/tanishhky/RateWalk",
         "ssrn": None,
-        "card_finding": "Naive inflation-regime conditioning overfits; empirical-Bayes shrinkage fixes it in the US, UK and Germany, and a blend with a market proxy reaches log-loss 1.056 and a 72.7% hit rate.",
-        "question": "Can a memoryless Markov chain on the Fed's policy moves forecast the next decision out of sample, and does conditioning on the inflation regime help?",
+        "card_finding": "A policy-rate forecast has to remember the cycle: three months of memory cut log-loss in the US, UK and euro area (US 0.793 to 0.704, p < 0.001), while inflation regimes help only in the euro area.",
+        "question": "A first-order Markov chain remembers one month. Is that enough to forecast the next policy-rate move, and is the inflation regime or the recent cycle the better thing to remember?",
         "abstract": (
-            "I ask whether a memoryless Markov chain on the Federal Reserve's policy moves can forecast the next "
-            "rate decision out of sample, and whether conditioning the chain on the inflation regime improves it. "
-            "Under strict no-look-ahead discipline, with CPI read at its real ALFRED release date so revisions "
-            "never leak, the answer is a clean bias-variance story. A first-order chain beats a climatology "
-            "baseline. Naive conditioning on the CPI regime overfits and hurts, because it splits sparse transition "
-            "data across regimes. Shrinking each regime row toward the pooled chain (an empirical-Bayes Dirichlet "
-            "prior) recovers a small but consistent edge that replicates across the United States, the United "
-            "Kingdom, and Germany, survives a data-driven shrinkage strength, and sits on a broad parameter plateau "
-            "rather than a tuned point. Against the market's own pricing, proxied by a walk-forward-calibrated "
-            "Treasury-curve signal, the chain wins overall (log-loss 1.06 vs. 1.20) but the decomposition is "
-            "sharper: the market is better on 82% of actual move months, the chain on 85% of holds, and a "
-            "no-look-ahead adaptive blend beats both. The edge lives in probabilistic calibration: a duration-timing "
-            "strategy built on the signal does not beat a constant-duration benchmark risk-adjusted. I report the "
-            "negatives as part of the result."
+            "I forecast next month's change in the policy rate of the Federal Reserve, the Bank of England and the "
+            "European Central Bank out of sample, using only information public at the time, and score every "
+            "forecast by log-loss. A first-order Markov chain on monthly moves beats base rates in the United States "
+            "(p = 0.022) and, more weakly, the United Kingdom (p = 0.068), and it reads the order of events: when the "
+            "months are shuffled its edge disappears in all three economies (permutation p = 0.005, the floor for "
+            "200 shuffles). But one month of memory is too little. A hold month in the middle of a hiking cycle and "
+            "a hold month in a long pause look identical to the chain. Conditioning on the direction of the last "
+            "three months, shrunk toward the plain chain by empirical Bayes, cuts log-loss from 0.793 to 0.704 in "
+            "the United States, 0.686 to 0.634 in the United Kingdom and 0.601 to 0.509 in the euro area "
+            "(Diebold-Mariano p < 0.001 in each), in both halves of the sample. Conditioning on the inflation regime "
+            "instead overfits; shrinkage repairs the damage, but the repaired model is not measurably better than the "
+            "plain chain in the United States (p = 0.150) or the United Kingdom (p = 0.346). A Treasury-bill proxy "
+            "for market pricing complements the chain, and their blend scores 0.668 against 0.848 for base rates. A "
+            "duration-timing rule built on the forecasts does not beat constant-maturity bonds. The forecasting edge "
+            "is in calibration, not in a simple trade."
         ),
         "results": [
-            ("3 of 3", "countries where empirical-Bayes shrinkage beats both the unconditional and the naively conditioned chain out of sample (US, UK, Germany, 1990-2026)"),
-            ("1.059", "US out-of-sample log-loss of the shrunk chain, vs 1.071 unconditional and 1.136 naively conditioned"),
-            ("1.056", "log-loss of the adaptive blend with a Treasury-curve market proxy (proxy alone 1.199) over 319 decisions"),
-            ("72.7%", "hit rate of the blend, vs 68.7% for the chain and 54.6% for the market proxy"),
-            ("82% / 85%", "share of move months the market proxy wins, and of hold months the chain wins"),
-            ("Null", "a duration-timing strategy on the signal does not beat a constant-duration bond risk-adjusted"),
+            ("0.793 to 0.704", "US out-of-sample log-loss, first-order chain to the three-month memory chain, 323 months from 2000 (Diebold-Mariano p < 0.001)"),
+            ("3 of 3", "economies where memory beats the chain at p < 0.001: also UK 0.686 to 0.634 and euro area 0.601 to 0.509"),
+            ("200 of 200", "shuffles of the months in which the chain's edge over base rates turns negative, in every economy"),
+            ("49% vs 4%", "chance of a US hike next month after a hold that follows net tightening, against after a flat quarter"),
+            ("1 of 3", "economies where shrunk inflation regimes beat the chain (euro area, p = 0.003; US 0.150, UK 0.346)"),
+            ("Null", "a duration-timing rule on the forecasts does not beat constant-maturity bonds"),
         ],
         "figures": [
-            ("rw-replication", "Out-of-sample log-loss by country. Conditioning on the inflation regime raises it; empirical-Bayes shrinkage lowers it, in all three."),
-            ("rw-market-decomp", "Against a Treasury-curve proxy for market pricing, the market wins months with a move and the chain wins holds."),
+            ("rw-replication", "Out-of-sample log-loss by economy. Raw inflation regimes raise it; three months of memory lowers it the most, in all three."),
+            ("rw-shuffle", "The chain's edge over base rates with the months in order (red) and in 200 random orders (grey). Shuffled, it never beats base rates."),
         ],
         "methods": [
-            "Markov chains on policy-rate increments and CPI regimes, estimated walk-forward",
-            "CPI read at its first ALFRED release, so later revisions never leak into a past forecast",
-            "Empirical-Bayes Dirichlet shrinkage toward the pooled chain, with a data-driven strength",
-            "A fixed-income Monte Carlo behind the forecaster: yield-curve mapping, 5,000 paths, replayed GFC, Covid and SVB shocks, VaR and CVaR",
+            "Markov chains on monthly moves in the policy rate itself (fed funds target, Bank Rate, ECB deposit rate), estimated walk-forward",
+            "Memory context: the sign of the summed moves over the last three months, shrunk toward the plain chain by empirical Bayes",
+            "Inflation read as first published: ALFRED vintages in the US, the ONS rate in the UK, the euro-area HICP with its revisions checked",
+            "Diebold-Mariano tests with Newey-West errors, permutation tests on the order of months, every number regenerated by one script",
         ],
         "limits": [
-            "The market benchmark is a Treasury-curve proxy, not fed funds futures.",
+            "Monthly forecasts, not meeting by meeting; the market benchmark is a Treasury-bill proxy, not fed funds futures.",
             "The value is calibrated probabilities, not a tradeable duration signal.",
+            "The July 2026 version scored the month-end effective rate and broken UK and German inflation data; its numbers are superseded.",
         ],
-        "keywords": ["Federal Reserve", "Markov chain", "empirical Bayes", "forecast evaluation", "point-in-time data"],
+        "keywords": ["monetary policy", "Markov chain", "empirical Bayes", "forecast evaluation", "point-in-time data"],
         "jel": None,
-        "bibtex": "@techreport{yadav2026ratewalk,\n  title       = {RateWalk: Forecasting Fed Rate Decisions with a Shrunk Markov Chain},\n  author      = {Yadav, Tanishk},\n  year        = {2026},\n  institution = {NYU Tandon School of Engineering},\n  type        = {Working paper}\n}",
+        "bibtex": "@techreport{yadav2026ratewalk,\n  title       = {RateWalk: Forecasting Fed Rate Decisions with a Shrunk Markov Chain. What a Policy-Rate Chain Should Remember: The Cycle, Not the Inflation Regime},\n  author      = {Yadav, Tanishk},\n  year        = {2026},\n  institution = {NYU Tandon School of Engineering},\n  type        = {Working paper}\n}",
     },
     {
         "slug": "volatility-managed-factors",
@@ -228,13 +230,13 @@ PAPERS = [
         "short": "VolEdge: The Variance Risk Premium",
         "chip": "Working paper",
         "chip_kind": "working",
-        "status": "Working paper, July 2026. Not peer reviewed.",
-        "date": "July 2026",
-        "pub_date": "2026/07/07",
+        "status": "Working paper, December 2026 (revises the July 2026 version). Not peer reviewed.",
+        "date": "December 2026",
+        "pub_date": "2026/12/12",
         "pdf": "/papers/yadav-2026-voledge.pdf",
         "code": "https://github.com/tanishhky/voledge",
         "ssrn": None,
-        "card_finding": "A full-stack platform that extracts risk-neutral moments from live option chains without a pricing model; a GARCH vol-targeted sleeve beat SPY on risk (Sharpe 0.85 vs 0.68) while naive short-variance harvesting lost money.",
+        "card_finding": "A full-stack platform that extracts risk-neutral moments from live option chains without a pricing model; GARCH volatility targeting cut the worst drawdown 40% against the same average exposure, with no significant Sharpe gain.",
         "question": "The gap between what options price and what the underlying realizes is the variance risk premium. Can it be measured model-free, and does it pay to trade?",
         "abstract": (
             "VolEdge is a full-stack research platform built around a single thesis: the gap between what options "
@@ -242,21 +244,23 @@ PAPERS = [
             "The platform extracts the risk-neutral distribution model-free via Bakshi-Kapadia-Madan (BKM) moments "
             "and compares it, horizon-matched, against the physical distribution estimated from realized returns; "
             "the spread Q minus P is surfaced for variance, skew, and kurtosis. A no-look-ahead walk-forward engine "
-            "then backtests premium-driven strategies. We report two honest results on free data (2019 to 2024, net "
-            "of modeled costs): a GARCH(1,1) volatility-targeted strategy beat SPY buy-and-hold on a risk-adjusted "
-            "basis (Sharpe 0.85 vs. 0.68) with 41% lower maximum drawdown, while a naive long-only variance-premium "
-            "harvest lost money (Sharpe -0.16), empirically confirming the premium as compensation for crash risk "
-            "rather than harvestable alpha. The BKM extractor is validated against Black-Scholes chains of known "
+            "then backtests premium-driven strategies. Two results, out of sample, net of modeled costs, with Sharpe "
+            "ratios on returns in excess of T-bills. A GARCH(1,1) volatility-targeted strategy cut the maximum "
+            "drawdown from -46.1% to -27.8% (June 2008 to November 2026) against a constant SPY/T-bill mix holding "
+            "the same average exposure; its Sharpe gain (0.68 against 0.58) is not statistically distinguishable "
+            "from zero. A naive long-only variance-premium harvest earned a Sharpe of 0.16 with a 71.6% drawdown "
+            "over 2012-2026 (SPY 0.79) and lost money over 2019-2024, consistent with the premium being "
+            "compensation for crash risk rather than harvestable alpha. The BKM extractor is validated against Black-Scholes chains of known "
             "volatility, and the backtest engine reproduces buy-and-hold to 0.000 pp at any rebalance frequency."
         ),
         "results": [
-            ("0.85 vs 0.68", "Sharpe of the GARCH volatility-targeted SPY/BIL sleeve vs SPY, net of costs (evaluation 2020 to 2024, including Covid)"),
-            ("-19.7% vs -33.7%", "maximum drawdown, a 41% reduction"),
-            ("-0.16", "Sharpe of naive short-variance harvesting: the premium pays for crash risk, it is not free yield"),
+            ("-27.8% vs -46.1%", "maximum drawdown of the GARCH volatility-targeted SPY/T-bill strategy vs a constant mix at its own 88% average exposure, June 2008 to November 2026, net of costs"),
+            ("0.68 vs 0.58", "excess-return Sharpe vs the same constant mix; the gap's 90% bootstrap interval [-0.04, +0.25] includes zero"),
+            ("0.16", "Sharpe of a naive variance-premium harvest over 2012-2026, with a 71.6% drawdown: the premium pays for crash risk"),
             ("0.000 pp", "difference between the backtest engine and buy-and-hold at any rebalance frequency"),
         ],
         "figures": [
-            ("ve-garch-volmanaged", "Growth of $1: the GARCH volatility-targeted sleeve earns less than buy-and-hold but with a far smaller drawdown. Walk-forward, net of costs."),
+            ("ve-garch-volmanaged", "Growth of $1, June 2008 to November 2026, net of costs: the GARCH volatility-targeted strategy against SPY and a constant mix at the same average exposure."),
         ],
         "methods": [
             "Bakshi-Kapadia-Madan model-free risk-neutral variance, skew and kurtosis from live option chains",
@@ -265,7 +269,8 @@ PAPERS = [
             "FastAPI backend and a React front end with 18+ panels, including a 3D implied-volatility surface",
         ],
         "limits": [
-            "Free data and a five-year evaluation window; the Sharpe comparison depends on including 2020.",
+            "The fair benchmark is a constant mix at the same average exposure; against it the volatility-targeting gain is a drawdown result, not a Sharpe result.",
+            "Free data (yfinance); until December 2026 the engines reported return over volatility as Sharpe, and the July figures (Sharpe 0.85 vs 0.68) are withdrawn.",
         ],
         "keywords": ["variance risk premium", "risk-neutral moments", "BKM", "volatility targeting", "walk-forward backtesting"],
         "jel": None,
@@ -275,54 +280,51 @@ PAPERS = [
         "slug": "regime-detection",
         "title": "Multi-Scale Regime Detection with Fuzzy Aggregation for Adaptive Sector Portfolio Management",
         "short": "Multi-Scale Regime Detection",
-        "chip": "SSRN preprint",
-        "chip_kind": "ssrn",
-        "status": "SSRN preprint 6484679, July 2026. Not peer reviewed.",
+        "chip": "Results withdrawn",
+        "chip_kind": "plain",
+        "status": "SSRN preprint 6484679, July 2026. Performance results withdrawn December 2026: a one-day look-ahead in execution.",
         "date": "July 2026",
         "pub_date": "2026/07/13",
         "pdf": "/papers/yadav-2026-multi-scale-regime-detection.pdf",
         "code": "https://github.com/tanishhky/regime-adaptive-portfolio",
         "ssrn": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6484679",
-        "card_finding": "Four independent stress signals that must agree before de-risking: maximum drawdown -6.2% vs -41.7% for SPY, and the same calibration transfers to factor and international portfolios.",
-        "question": "Can a crash-avoidance overlay suppress false alarms by requiring independent stress signals to agree, and does one calibration transfer across asset classes?",
+        "card_finding": "Results withdrawn: the backtest let each day's weights earn that same day's return. Traded on what it knew, the overlay scores Sharpe 0.24 against 0.58 for holding its average exposure constant.",
+        "question": "Can a crash-avoidance overlay suppress false alarms by requiring independent stress signals to agree? The published answer rested on an execution bug.",
         "abstract": (
-            "We propose a multi-scale regime detection framework that fuses four orthogonal stress detectors (CUSUM "
-            "sequential analysis on z-score returns, rolling cross-sector correlation, market breadth, and rolling "
-            "return skewness) into a unified stress probability via sigmoid-membership fuzzy inference. The "
-            "aggregator uses a max-of-top-2 rule: it returns the second-largest membership, so at least two "
-            "orthogonal detectors must agree before the system acts, structurally suppressing single-detector false "
-            "alarms. The composite signal drives an adaptive sector portfolio that classifies eleven S&P 500 sector "
-            "ETFs into three baskets by GARCH(1,1)-t conditional-volatility terciles and Ornstein-Uhlenbeck recovery "
-            "half-life, with implicit cash allocation as the primary risk-reduction mechanism. In a walk-forward "
-            "backtest (2009 to 2025, quarterly recalibration, 10 bps per trade, zero look-ahead), the framework is "
-            "best understood as a capital-preservation overlay: it holds maximum drawdown to -6.2% (versus -41.7% "
-            "for SPY) at 4.6% annualized volatility, for a Sharpe of 0.97 (versus SPY's 0.58) and Calmar 0.94. "
-            "Benchmarked honestly, simple trend rules achieve higher raw Sharpe on the SPY universe; the "
-            "architecture's distinctive value is generalization: applied unchanged to factor portfolios and "
-            "international equities it scores Sharpe 1.21 and 1.04 against 0.51 and 0.11 for equal-weight."
+            "Correction, December 2026. The performance this paper reported came from a one-day look-ahead: the "
+            "detectors read day t's return, and the weights they set were paid day t's return. On shuffled, "
+            "demeaned returns, where nothing is predictable, the original engine still earned a Sharpe near 1. "
+            "With every decision loop fixed so day t earns the weights set at the previous close, the overlay "
+            "scores a Sharpe of 0.24 and a worst drawdown of -12.3% over 2009 to 2025, at 39% average equity "
+            "exposure; a constant 39% SPY and cash mix scores 0.58 and -15.0%, and SPY 0.58 and -34.1%. The "
+            "published figures (maximum drawdown -6.2% vs -41.7%, Sharpe 0.97, and 1.21 and 1.04 across asset "
+            "classes) are withdrawn. The design is unchanged: four detectors (CUSUM on z-scored returns, rolling "
+            "cross-sector correlation, market breadth and rolling skewness) are fused by sigmoid-membership fuzzy "
+            "inference with a max-of-top-2 rule, so at least two must agree before the system de-risks, and "
+            "eleven sector ETFs are sorted into baskets by GARCH(1,1)-t volatility and Ornstein-Uhlenbeck "
+            "recovery half-life. The hosted PDF is the July version, kept as the record."
         ),
         "results": [
-            ("-6.2% vs -41.7%", "maximum drawdown vs SPY, walk-forward 2009 to 2025, net of 10 bp per trade"),
-            ("0.97 vs 0.58", "Sharpe ratio vs SPY, at 4.6% annualized volatility (Calmar 0.94)"),
-            ("1.21 vs 0.51", "Sharpe on factor portfolios with the calibration unchanged, vs equal weight"),
-            ("1.04 vs 0.11", "Sharpe on international equities, unchanged, vs equal weight"),
+            ("0.24 vs 0.58", "Sharpe of the overlay with correct timing vs a constant mix at its own 39% average exposure, 2009 to 2025"),
+            ("-12.3% vs -15.0%", "worst drawdown, overlay vs the same constant mix (SPY -34.1%)"),
+            ("Withdrawn", "every performance figure in the July paper and on SSRN 6484679"),
         ],
         "figures": [
-            ("svg:regime", "Four orthogonal detectors feed a max-of-top-2 fuzzy consensus: the system de-risks only when at least two agree. Every threshold is estimated walk-forward."),
+            ("svg:regime", "Four detectors feed a max-of-top-2 fuzzy consensus: the system de-risks only when at least two agree. The design stands; its published performance does not."),
         ],
         "methods": [
             "Detectors: Page CUSUM on z-scored returns, rolling cross-sector correlation, market breadth, rolling skewness",
             "Sigmoid-membership fuzzy inference with a max-of-top-2 rule",
             "Baskets from GARCH(1,1)-t volatility terciles and Ornstein-Uhlenbeck recovery half-life; implicit cash",
-            "Walk-forward: 504-day training window, 63-day out-of-sample steps, quarterly recalibration",
+            "Walk-forward: 504-day training window, 63-day steps; a test now proves a past return cannot change when a later day is altered",
         ],
         "limits": [
-            "Simple trend rules post a higher raw Sharpe on the SPY universe; the case for this design is false-alarm suppression and cross-asset transfer.",
-            "Annual return is 5.8% vs 11.8% for SPY: a capital-preservation overlay, not a return maximizer.",
+            "Traded on information it actually had, the overlay does worse than holding its average exposure constant.",
+            "The July paper and the SSRN version still show the withdrawn figures until they are revised.",
         ],
-        "keywords": ["regime detection", "fuzzy consensus", "capital preservation", "CUSUM", "walk-forward validation"],
+        "keywords": ["regime detection", "fuzzy consensus", "look-ahead bias", "CUSUM", "walk-forward validation"],
         "jel": None,
-        "bibtex": "@article{yadav2026regime,\n  title   = {Multi-Scale Regime Detection with Fuzzy Aggregation for Adaptive Sector Portfolio Management},\n  author  = {Yadav, Tanishk},\n  year    = {2026},\n  journal = {SSRN Electronic Journal},\n  note    = {Preprint, abstract 6484679}\n}",
+        "bibtex": "@article{yadav2026regime,\n  title   = {Multi-Scale Regime Detection with Fuzzy Aggregation for Adaptive Sector Portfolio Management},\n  author  = {Yadav, Tanishk},\n  year    = {2026},\n  journal = {SSRN Electronic Journal},\n  note    = {Preprint, abstract 6484679; performance results withdrawn December 2026}\n}",
     },
 ]
 
@@ -340,8 +342,8 @@ THESIS = {
     "pillars": [
         ("Identification",
          "Tests in real time when debt dynamics turn self-reinforcing. The marketable Treasury debt is rebuilt bond "
-         "by bond from 11,000+ auctions since 1979, and 39 macro series are read from their full revision "
-         "histories, so no historical judgment sees data that had not yet been released."),
+         "by bond from 11,000+ auctions since 1979, and 61 macro series are read point in time, "
+         "so no historical judgment sees data that had not yet been released."),
         ("Market pricing",
          "Reads fiscal stress through the rates market: the Treasury volatility risk premium (implied versus "
          "realized) and a regime-switching stress state, each tested as a leading signal of the fiscal gap under "
@@ -627,8 +629,8 @@ POSTS = [
         "date": "July 2026", "venue": "LinkedIn", "minutes": 5,
         "url": "https://www.linkedin.com/feed/update/urn:li:activity:7481746164057464832/",
         "image": "assets/img/writing/ratewalk-post.png",
-        "summary": "A Markov chain over Fed policy moves and CPI regimes, walk-forward validated on first-release inflation data. Naive regime conditioning overfits; shrinkage recovers a small edge that replicates across the US, UK and Germany.",
-        "note": None,
+        "summary": "A Markov chain over Fed policy moves and CPI regimes, walk-forward validated on first-release inflation data.",
+        "note": "Superseded by the December 2026 revision: the finding is three months of memory, not inflation regimes.",
     },
     {
         "title": "The Big Short didn't really explain derivatives. Let me try.",
