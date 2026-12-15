@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import content as C  # noqa: E402
 
-VERSION = "20261214"
+VERSION = "20261214b"
 S = C.SITE
 BASE = S["base"]
 
@@ -422,9 +422,9 @@ def corrections_section():
     rows = "".join(
         f'''<li><span class="when">{e(c["date"])}</span><div>
 <h3><a href="/research/{c["slug"]}">{e(short[c["slug"]])}</a><span class="kind">{e(c["kind"])}</span></h3>
-<p><span class="tag">Claim</span>{e(c["claim"])}</p>
-<p><span class="tag">Why</span>{e(c["why"])}</p>
-<p><span class="tag">Now</span>{e(c["now"])}</p></div></li>'''
+<p><span class="tag">Claim</span><span>{e(c["claim"])}</span></p>
+<p><span class="tag">Why</span><span>{e(c["why"])}</span></p>
+<p><span class="tag">Now</span><span>{e(c["now"])}</span></p></div></li>'''
         for c in C.CORRECTIONS)
     return f'''<section id="corrections">
   <div class="wrap">
