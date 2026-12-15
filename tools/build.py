@@ -822,6 +822,10 @@ def main():
             {"source": "/resume", "destination": "/Tanishk_Yadav_Resume.pdf", "permanent": False},
             {"source": "/papers", "destination": "/research", "permanent": False},
             {"source": "/systems", "destination": "/projects", "permanent": False},
+            # Paper PDFs renamed when a paper was revised; outside links and Google still ask for the
+            # old names (Search Console 404s, 2026-12-14). Each goes to the paper that replaced it.
+            {"source": "/papers/yadav-2026-concentrated-sectors-transmit-less.pdf", "destination": "/papers/yadav-2026-too-big-to-co-move.pdf", "permanent": True},
+            {"source": "/papers/yadav-2026-volatility-managed-factor-portfolios.pdf", "destination": "/papers/yadav-2026-calm-months-crash-months.pdf", "permanent": True},
         ] + [{"source": f"/{alias}", "destination": f"{dest}?via={alias}", "permanent": False} for alias, dest in C.SHORT_LINKS.items()]
         # LinkedIn text links (About, posts, contact info) show their URL, so they use these
         # short tracked forms: tanishkyadav.me/li and tanishkyadav.me/li/<alias>.
