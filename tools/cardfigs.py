@@ -266,9 +266,9 @@ def driftedge():
 
 
 def regime_detection():
-    # Corrected engine (regime-adaptive-portfolio PR #3, run_timing_check.py): day t earns the weights
+    # Revised paper, December 2026 (run_timing_check.py, Table 2): day t earns the weights
     # set at the close of t - 1. The July paper's cross-asset table is withdrawn.
-    rows = [("Overlay", 0.24), ("Constant 39%\nSPY + cash", 0.58), ("SPY", 0.58)]
+    rows = [("Overlay", 0.36), ("Constant 39%\nSPY + cash", 0.67), ("SPY", 0.67)]
     fig, ax = fig_ax()
     x = np.arange(len(rows))
     ax.bar(x, [r[1] for r in rows], width=0.5, color=[MINE, OTHER, OTHER], linewidth=0)
@@ -276,7 +276,7 @@ def regime_detection():
         ax.text(xi, v + 0.015, f"{v:.2f}", ha="center", va="bottom", color=INK, fontsize=16)
     ax.set_xticks(x)
     ax.set_xticklabels([r[0] for r in rows])
-    ax.set_ylim(0, 0.75)
+    ax.set_ylim(0, 0.85)
     save(fig, "regime-detection")
 
 
