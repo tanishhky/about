@@ -80,6 +80,13 @@ def link(code, page):
     return f"{SITE}/s/{code}{page}"
 
 
+def listing(rows):
+    """Rows for the page, newest first, each with its base link."""
+    out = [dict(r, url=link(r["code"], "")) for r in rows]
+    out.sort(key=lambda r: r["created"], reverse=True)
+    return out
+
+
 def upsert(rows, who, via, page):
     """Add or reuse this person's code. Returns (code, reused, changed)."""
     for r in rows:
@@ -134,9 +141,7 @@ class handler(BaseHTTPRequestHandler):
             return self.reply(502, {"error": f"Could not read the share log ({refusal(e.code)})"})
         except (urllib.error.URLError, KeyError, ValueError):
             return self.reply(502, {"error": "Could not reach the share log."})
-        out = [dict(r, url=link(r["code"], "")) for r in rows]
-        out.sort(key=lambda r: r["created"], reverse=True)
-        self.reply(200, {"shares": out})
+        self.reply(200, {"shares": listing(rows)})
 
     def do_POST(self):
         gh = self.token()
@@ -160,7 +165,9 @@ class handler(BaseHTTPRequestHandler):
                 code, reused, changed = upsert(rows, who, via, page)
                 if changed:
                     save(gh, rows, sha, f"share {code}")
-                return self.reply(200, {"code": code, "url": link(code, page), "reused": reused})
+                # The list goes back too: GitHub can serve the old file for a moment after a write.
+                return self.reply(200, {"code": code, "url": link(code, page), "reused": reused,
+                                        "shares": listing(rows)})
             except urllib.error.HTTPError as e:
                 if e.code in (409, 422) and attempt < 2:
                     continue

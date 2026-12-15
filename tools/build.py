@@ -855,7 +855,8 @@ SHARE_JS = """
       if (j.status !== 200) return say("err", j.error || "Something went wrong.");
       $("link").textContent = j.url;
       say("note", j.reused ? "Same code this person already has, so everything they open stays together." : "New code for this person.");
-      show("result", true); refresh();
+      show("result", true);
+      if (j.shares) render(j.shares); else refresh();
     });
   });
   if (get()) refresh(); else show("keybox", true);
