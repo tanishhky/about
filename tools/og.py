@@ -101,7 +101,7 @@ def main():
     cap = chart_captions()
     chart = lambda slug: card_chart(slug, *cap[slug])
     shoot(page('<span class="chip">MS Financial Engineering, NYU, 2027</span>', C.HERO["tagline"],
-               "Rates, equity factors, volatility and market structure. Three SSRN preprints, two working papers, and an MS thesis on the US sovereign debt doom loop.",
+               "Rates, equity factors, volatility and market structure. Two SSRN preprints, two working papers, and an MS thesis on the US sovereign debt doom loop.",
                headshot), "home")
     shoot(page('<span class="chip">MS thesis, in progress</span>', "The U.S. Sovereign Debt Doom Loop",
                "A point-in-time framework for identification, market pricing, and policy response. Advisor: Prof. David Shimko.",

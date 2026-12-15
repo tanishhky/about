@@ -18,8 +18,9 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import content as C  # noqa: E402
+import palettes as PAL  # noqa: E402
 
-VERSION = "20261214b"
+VERSION = "20261215"
 S = C.SITE
 BASE = S["base"]
 
@@ -45,6 +46,7 @@ MOON = '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentCo
 SUN = '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 
 NAV = [("Research", "/research"), ("Thesis", "/thesis"), ("Projects", "/projects"), ("CV", "/cv"), ("Writing", "/writing")]
+# Each page lives in a room; the room picks the palette (tools/palettes.py).
 
 
 # ------------------------------------------------------------------ layout
@@ -59,9 +61,12 @@ def versioned(asset):
 
 def layout(path, title, description, body, og_image="/assets/img/og/home.png", og_type="website", extra_head="", active=None):
     url = BASE + (path if path != "/" else "/")
+    room = PAL.room_of(active)
+    band = PAL.PALETTES[PAL.ROOMS[room]]["mast"]["bg"]
     nav = "".join(
-        f'<li><a href="{href}"{" aria-current=\"page\"" if active == label else ""}>{label}</a></li>' for label, href in NAV
+        f'<li><a href="{href}" data-room="{PAL.room_of(label)}"{" aria-current=\"page\"" if active == label else ""}>{label}</a></li>' for label, href in NAV
     )
+    body = body.replace('<section class="paper-head"', f'<section class="paper-head mast z-{room}"', 1)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -80,8 +85,7 @@ def layout(path, title, description, body, og_image="/assets/img/og/home.png", o
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f0f13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{band}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,9 +96,9 @@ def layout(path, title, description, body, og_image="/assets/img/og/home.png", o
 <script async src="https://www.googletagmanager.com/gtag/js?id={S["ga"]}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{S["ga"]}");</script>
 </head>
-<body>
+<body class="z-{room}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
+<header class="site-header mast z-{room}">
   <div class="wrap nav-wrap">
     <a class="brand" href="/">Tanishk Yadav</a>
     <nav class="primary-nav" aria-label="Primary"><ul>{nav}</ul></nav>
@@ -141,7 +145,7 @@ def regime_svg():
         rows.append(f'<rect class="box" x="10" y="{y}" width="240" height="46" rx="9"/><text class="label" x="130" y="{y + 28}" text-anchor="middle">{d}</text>')
         rows.append(f'<path class="arrow" d="M250 {y + 23} C 300 {y + 23}, 300 136, 330 136"/>')
     return f"""<svg class="schematic" viewBox="0 0 900 280" role="img" aria-label="Four stress detectors feed a max-of-top-2 consensus, which drives sector baskets and a de-risking overlay">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#676773"/></marker></defs>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
 {''.join(rows)}
 <rect class="box-accent" x="330" y="96" width="230" height="80" rx="11"/>
 <text class="label" x="445" y="128" text-anchor="middle">Max-of-top-2 consensus</text>
@@ -159,7 +163,7 @@ def regime_svg():
 
 def thesis_svg():
     return """<svg class="schematic" viewBox="0 0 980 350" role="img" aria-label="Thesis architecture: Treasury auctions and macro vintages feed a debt book and a real-time data layer, which drive two macro engines that answer three questions">
-<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#676773"/></marker></defs>
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
 <rect class="box" x="10" y="30" width="230" height="84" rx="11"/>
 <text class="label" x="125" y="64" text-anchor="middle">11,000+ Treasury auctions</text>
 <text class="label-sm" x="125" y="88" text-anchor="middle">since 1979, bond by bond</text>
@@ -207,7 +211,7 @@ def thumb(p):
 
 def paper_card(p, thumbnail=True):
     links = [f'<a href="/research/{p["slug"]}">Read the paper</a>', f'<a href="{p["pdf"]}">PDF</a>']
-    return f"""<article class="card">
+    return f"""<article class="card z-research">
   {f'<a href="/research/{p["slug"]}" tabindex="-1" aria-hidden="true">{thumb(p)}</a>' if thumbnail else ''}
   <div class="card-body">
     <div class="card-meta">{chip(p)}<span>{e(p["date"])}</span></div>
@@ -219,7 +223,7 @@ def paper_card(p, thumbnail=True):
 
 
 def project_card(pr):
-    return f"""<article class="card">
+    return f"""<article class="card z-projects">
   <div class="card-body">
     <div class="card-meta"><span class="chip chip-plain">{e(pr["tag"])}</span></div>
     <h3><a href="/projects/{pr["slug"]}">{e(pr["short"])}</a></h3>
@@ -254,7 +258,7 @@ def contact_section():
     <ul class="link-list">
       <li><a href="{S["linkedin"]}">LinkedIn <span class="mono">in/tanishkyadav</span></a></li>
       <li><a href="{S["github"]}">GitHub <span class="mono">tanishhky</span></a></li>
-      <li><a href="{S["ssrn"]}">SSRN author page <span class="mono">3 preprints</span></a></li>
+      <li><a href="{S["ssrn"]}">SSRN author page <span class="mono">author=8715020</span></a></li>
       <li><a href="{S["scholar"]}">Google Scholar <span class="mono">profile</span></a></li>
     </ul>
   </div>
@@ -297,7 +301,7 @@ def page_home():
     H = C.HERO
     feat = C.PAPERS[0]
     others = C.PAPERS[1:]
-    stats = "".join(f'<div class="stat"><div class="stat-num">{e(n)}</div><div class="stat-label">{e(l)}</div></div>' for n, l in H["stats"])
+    stats = "".join(f'<a class="stat" href="/{room}" data-room="{room}"><div class="stat-num">{e(n)}</div><div class="stat-label">{e(l)}</div></a>' for n, l, room in H["stats"])
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.THESIS["pillars"])
     scale = "".join(f'<div class="stat"><div class="stat-num">{e(n)}</div><div class="stat-label">{e(l)}</div></div>' for n, l in C.THESIS["scale"])
     systems = "".join(project_card(pr) for pr in C.PROJECTS)
@@ -309,7 +313,7 @@ def page_home():
         for p in C.POSTS[:2]
     )
     body = f"""
-<section class="hero">
+<section class="hero mast z-research">
   <div class="wrap hero-grid">
     <div>
       <p class="kicker">{e(H["kicker"])}</p>
@@ -318,7 +322,7 @@ def page_home():
       <p class="lede">{H["lede_html"]}</p>
       <p class="seeking">{e(H["seeking"])}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="/research/{feat["slug"]}">Read the latest paper {ICON["arrow"]}</a>
+        <a class="btn btn-primary" href="/research/{feat["slug"]}">Read the featured paper {ICON["arrow"]}</a>
         <a class="btn" href="{S["resume"]}">{ICON["pdf"]} Resume</a>
         <a class="btn" href="mailto:{S["email"]}">{ICON["mail"]} Email</a>
       </div>
@@ -327,12 +331,12 @@ def page_home():
       <picture><source srcset="/assets/img/headshot-720.webp" type="image/webp"><img class="portrait" src="/assets/img/headshot-720.jpg" alt="Portrait of Tanishk Yadav" width="720" height="720" fetchpriority="high"></picture>
     </div>
   </div>
-  <div class="wrap"><div class="stats" role="list">{stats.replace('class="stat"', 'class="stat" role="listitem"')}</div></div>
+  <div class="wrap"><div class="stats">{stats}</div></div>
 </section>
 
 <section id="latest">
   <div class="wrap">
-    <div class="section-head"><div><p class="kicker">Latest research</p><h2>The newest paper</h2></div></div>
+    <div class="section-head"><div><p class="kicker">Featured research</p><h2>Start with this paper</h2></div></div>
     <article class="card feature">
       <a class="thumb" href="/research/{feat["slug"]}" tabindex="-1" aria-hidden="true">{picture(feat["figures"][0][0], feat["figures"][0][1], loading="eager")}</a>
       <div class="card-body">
@@ -353,14 +357,14 @@ def page_home():
   <div class="wrap">
     <div class="section-head">
       <div><p class="kicker">Research</p><h2>Papers, each with its code</h2>
-      <p>Two more SSRN preprints and two working papers, alongside the paper above. Every result is out of sample, and every paper reports what did not work.</p></div>
+      <p>One more SSRN preprint, two working papers, and one paper whose results I withdrew. Every result is out of sample, and every paper reports what did not work.</p></div>
       <a class="section-link" href="/research">All research {ICON["arrow"].replace('<svg', '<svg style="width:15px;height:15px;display:inline;vertical-align:-2px"')}</a>
     </div>
     <div class="grid-2">{"".join(paper_card(p) for p in others)}</div>
   </div>
 </section>
 
-<section class="band" id="thesis">
+<section class="band mast z-thesis" id="thesis">
   <div class="wrap">
     <p class="kicker">Master's thesis, in progress</p>
     <h2 class="thesis-title">{e(C.THESIS["title"])}</h2>
@@ -371,7 +375,7 @@ def page_home():
   </div>
 </section>
 
-<section id="projects">
+<section class="zone z-projects" id="projects">
   <div class="wrap">
     <div class="section-head"><div><p class="kicker">Projects</p><h2>The engineering underneath</h2>
     <p>Research is only as honest as its data pipeline. These are the engines and live systems behind the papers.</p></div>
@@ -387,7 +391,7 @@ def page_home():
   </div>
 </section>
 
-<section id="teaching">
+<section class="zone z-press" id="teaching">
   <div class="wrap">
     <div class="section-head"><div><p class="kicker">Teaching and experience</p><h2>{e(exp["org"])}</h2></div>
     <a class="section-link" href="/cv">Full CV {ICON["arrow"].replace('<svg', '<svg style="width:15px;height:15px;display:inline;vertical-align:-2px"')}</a></div>
@@ -398,7 +402,7 @@ def page_home():
   </div>
 </section>
 
-<section id="writing">
+<section class="zone z-press" id="writing">
   <div class="wrap">
     <div class="section-head"><div><p class="kicker">Writing</p><h2>Notes and teardowns</h2></div>
     <a class="section-link" href="/writing">All writing {ICON["arrow"].replace('<svg', '<svg style="width:15px;height:15px;display:inline;vertical-align:-2px"')}</a></div>
@@ -411,7 +415,7 @@ def page_home():
     return layout(
         "/",
         "Tanishk Yadav: Quantitative Research",
-        "MS Financial Engineering at New York University (May 2027). Point-in-time quantitative research across rates, equity factors, volatility and market structure: three SSRN preprints, two working papers, and an MS thesis on the US sovereign debt doom loop.",
+        "MS Financial Engineering at New York University (May 2027). Point-in-time quantitative research across rates, equity factors, volatility and market structure: two SSRN preprints, two working papers, and an MS thesis on the US sovereign debt doom loop.",
         body,
         extra_head=person_jsonld(),
     )
@@ -450,7 +454,7 @@ def page_research_index():
   <div class="wrap"><div class="grid-2">{items}</div></div>
 </section>
 {corrections_section()}
-<section class="band">
+<section class="band mast z-thesis">
   <div class="wrap">
     <p class="kicker">In progress</p>
     <h2 class="thesis-title">{e(C.THESIS["title"])}</h2>
