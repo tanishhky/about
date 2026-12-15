@@ -277,7 +277,6 @@ def regime_detection():
     ax.set_xticks(x)
     ax.set_xticklabels([r[0] for r in rows])
     ax.set_ylim(0, 0.75)
-    ax.text(0.02, 0.97, "Sharpe ratio, 2009-2025, timing fixed", transform=ax.transAxes, ha="left", va="top", color=SECOND, fontsize=15)
     save(fig, "regime-detection")
 
 
