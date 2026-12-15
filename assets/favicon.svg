@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#57068c"/>
-  <text x="32" y="43" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="30" font-weight="500" fill="#ffffff" text-anchor="middle" letter-spacing="-1">TY</text>
+  <rect width="64" height="64" rx="14" fill="#0f2b4c"/>
+  <text x="32" y="40" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="29" font-weight="500" fill="#f1f5fa" text-anchor="middle" letter-spacing="-1">TY</text>
+  <rect x="14" y="49" width="9" height="3.5" rx="1" fill="#86bdff"/>
+  <rect x="23.5" y="49" width="8.5" height="3.5" rx="1" fill="#85cfa8"/>
+  <rect x="32.5" y="49" width="8.5" height="3.5" rx="1" fill="#fb8b1e"/>
+  <rect x="41.5" y="49" width="8.5" height="3.5" rx="1" fill="#e9a99f"/>
 </svg>

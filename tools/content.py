@@ -32,11 +32,12 @@ HERO = {
         "did not survive are reported next to the ones that did."
     ),
     "seeking": "Seeking full-time quantitative research roles from summer 2027.",
+    # (number, label, room it links to); the withdrawn regime paper is never counted as a preprint
     "stats": [
-        ("2", "SSRN preprints"),
-        ("5", "research systems, each tested"),
-        ("5", "papers, all with code"),
-        ("11,000+", "Treasury auctions in my thesis data"),
+        ("2", "SSRN preprints", "research"),
+        ("5", "papers, each with its code", "research"),
+        ("11,000+", "Treasury auctions in my thesis data", "thesis"),
+        ("5", "systems and data studies, each tested", "projects"),
     ],
 }
 
