@@ -2,13 +2,9 @@
 
     python3 tools/preview_server.py [port]        default port 8792
 
-It can also show any page in a candidate palette from assets/css/palettes.css
-without touching the built HTML. The palette and mode come from the query
-string (?palette=cyanotype&mode=dark), or else from the cookies of the same
-names, which the palette picker at /preview/ sets, so links clicked inside a
-previewed page keep the palette.
+Add ?mode=light or ?mode=dark to force a theme, for screenshots; otherwise
+the page follows the system setting and its own toggle, as on the live site.
 """
-import http.cookies
 import http.server
 import sys
 import urllib.parse
@@ -27,19 +23,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def _choice(self):
         q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
-        jar = http.cookies.SimpleCookie(self.headers.get("Cookie", ""))
-        pick = {}
-        for key in ("palette", "mode"):
-            if key in q:
-                pick[key] = q[key][0]
-            elif key in jar:
-                pick[key] = jar[key].value
-        return pick
+        return {"mode": q["mode"][0]} if "mode" in q else {}
 
     def _html_file(self):
         path = urllib.parse.unquote(urllib.parse.urlsplit(self.path).path)
-        if path.startswith("/preview"):
-            return None
         rel = path.strip("/") or "index"
         for cand in (ROOT / rel, ROOT / f"{rel}.html", ROOT / rel / "index.html"):
             if cand.is_file() and cand.suffix == ".html":
@@ -53,18 +40,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if page is None:
             return super().do_GET()
         html = page.read_text(encoding="utf-8")
-        pick = self._choice()
-        palette = pick.get("palette", "")
-        if palette and palette != "current":
-            mode = "dark" if pick.get("mode") == "dark" else "light"
-            html = html.replace("<html ", f'<html data-palette="{palette}" data-theme="{mode}" ', 1)
-            link = '<link rel="stylesheet" href="/assets/css/palettes.css?dev">'
-            html = html.replace("</head>", link + "</head>", 1)
-            # site.js (deferred) clears data-theme when nothing is stored; DOMContentLoaded runs after it.
-            html = html.replace("</body>", f'<script>document.addEventListener("DOMContentLoaded",function(){{document.documentElement.setAttribute("data-theme","{mode}")}})</script></body>', 1)
-        elif pick.get("mode") in ("light", "dark"):
-            mode = pick["mode"]
+        mode = self._choice().get("mode")
+        if mode in ("light", "dark"):
             html = html.replace("<html ", f'<html data-theme="{mode}" ', 1)
+            # site.js (deferred) clears data-theme when nothing is stored; DOMContentLoaded runs after it.
             html = html.replace("</body>", f'<script>document.addEventListener("DOMContentLoaded",function(){{document.documentElement.setAttribute("data-theme","{mode}")}})</script></body>', 1)
         body = html.encode("utf-8")
         self.send_response(404 if page.name == "404.html" else 200)
@@ -79,5 +58,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8792
-    print(f"http://localhost:{port}/preview/")
+    print(f"http://localhost:{port}/")
     http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
