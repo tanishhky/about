@@ -46,13 +46,20 @@ def github(method, path, token, body=None):
         return json.loads(r.read() or b"{}")
 
 
+# What a GitHub refusal means here (shares.csv always exists, so 404 is an access problem).
+GITHUB_HINT = {
+    401: "the GitHub token is wrong or expired: renew it and update SHARE_GITHUB_TOKEN on Vercel",
+    403: "the GitHub token can read but not write: give it Contents read and write",
+    404: "the GitHub token cannot see the site-shares repo: give it access to that repo, Contents read and write",
+}
+
+
+def refusal(code):
+    return f"GitHub {code}: {GITHUB_HINT[code]}." if code in GITHUB_HINT else f"GitHub {code}."
+
+
 def load(token):
-    try:
-        f = github("GET", FILE, token)
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return [], None
-        raise
+    f = github("GET", FILE, token)
     text = base64.b64decode(f["content"]).decode("utf-8")
     return list(csv.DictReader(io.StringIO(text))), f["sha"]
 
@@ -123,8 +130,10 @@ class handler(BaseHTTPRequestHandler):
             return
         try:
             rows, _ = load(gh)
-        except (urllib.error.URLError, KeyError, ValueError) as e:
-            return self.reply(502, {"error": f"Could not read the share log ({getattr(e, 'code', 'network')})."})
+        except urllib.error.HTTPError as e:
+            return self.reply(502, {"error": f"Could not read the share log ({refusal(e.code)})"})
+        except (urllib.error.URLError, KeyError, ValueError):
+            return self.reply(502, {"error": "Could not reach the share log."})
         out = [dict(r, url=link(r["code"], "")) for r in rows]
         out.sort(key=lambda r: r["created"], reverse=True)
         self.reply(200, {"shares": out})
@@ -155,6 +164,6 @@ class handler(BaseHTTPRequestHandler):
             except urllib.error.HTTPError as e:
                 if e.code in (409, 422) and attempt < 2:
                     continue
-                return self.reply(502, {"error": f"Could not save the link (GitHub {e.code})."})
+                return self.reply(502, {"error": f"Could not save the link ({refusal(e.code)})"})
             except (urllib.error.URLError, KeyError, ValueError):
                 return self.reply(502, {"error": "Could not reach the share log."})
