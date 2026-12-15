@@ -281,36 +281,37 @@ PAPERS = [
     },
     {
         "slug": "regime-detection",
-        "title": "Multi-Scale Regime Detection with Fuzzy Aggregation for Adaptive Sector Portfolio Management",
+        "title": "Multi-Scale Regime Detection with Fuzzy Aggregation: Corrected Results after Removing a One-Day Look-Ahead",
         "short": "Multi-Scale Regime Detection",
-        "chip": "Results withdrawn",
+        "chip": "Corrected",
         "chip_kind": "plain",
-        "status": "SSRN preprint 6484679, July 2026. Performance results withdrawn December 2026: a one-day look-ahead in execution.",
-        "date": "July 2026",
+        "status": "SSRN preprint 6484679, revised December 2026. The July results are withdrawn: a one-day look-ahead in execution.",
+        "date": "December 2026",
         "pub_date": "2026/07/13",
         "pdf": "/papers/yadav-2026-multi-scale-regime-detection.pdf",
         "code": "https://github.com/tanishhky/regime-adaptive-portfolio",
         "ssrn": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6484679",
-        "card_finding": "Results withdrawn: the backtest let each day's weights earn that same day's return. Traded on what it knew, the overlay scores Sharpe 0.24 against 0.58 for holding its average exposure constant.",
+        "card_finding": "The July backtest let each day's weights earn that same day's return. Traded on what it knew, the overlay scores Sharpe 0.36 against 0.67 for holding its average exposure constant.",
         "question": "Can a crash-avoidance overlay suppress false alarms by requiring independent stress signals to agree? The published answer rested on an execution bug.",
         "abstract": (
-            "Correction, December 2026. The performance this paper reported came from a one-day look-ahead: the "
-            "detectors read day t's return, and the weights they set were paid day t's return. On shuffled, "
-            "demeaned returns, where nothing is predictable, the original engine still earned a Sharpe near 1. "
-            "With every decision loop fixed so day t earns the weights set at the previous close, the overlay "
-            "scores a Sharpe of 0.24 and a worst drawdown of -12.3% over 2009 to 2025, at 39% average equity "
-            "exposure; a constant 39% SPY and cash mix scores 0.58 and -15.0%, and SPY 0.58 and -34.1%. The "
-            "published figures (maximum drawdown -6.2% vs -41.7%, Sharpe 0.97, and 1.21 and 1.04 across asset "
-            "classes) are withdrawn. The design is unchanged: four detectors (CUSUM on z-scored returns, rolling "
-            "cross-sector correlation, market breadth and rolling skewness) are fused by sigmoid-membership fuzzy "
-            "inference with a max-of-top-2 rule, so at least two must agree before the system de-risks, and "
-            "eleven sector ETFs are sorted into baskets by GARCH(1,1)-t volatility and Ornstein-Uhlenbeck "
-            "recovery half-life. The hosted PDF is the July version, kept as the record."
+            "Revised December 2026. The April and July versions reported that the overlay held its worst "
+            "drawdown to a small fraction of SPY's with a Sharpe ratio near 1; those results came from a one-day "
+            "look-ahead in execution, in which weights computed at the close of day t, from data that included day "
+            "t, were paid the return of day t. This version fixes the timing, corrects two smaller errors in how "
+            "returns and drawdowns were measured, and reruns every experiment. From 2009 to 2025 the overlay earns "
+            "a Sharpe ratio of 0.36 with a worst drawdown of -11.6%, at 39% average equity exposure; holding SPY at "
+            "that exposure, with the rest in cash, earns 0.67 with a worst drawdown of -14.4%. The overlay loses "
+            "less than that mix in four of five crashes, but gives back more in the months after each trough and in "
+            "calm markets. On shuffled, demeaned returns, where nothing can be forecast, the original engine earns a "
+            "mean Sharpe ratio of 1.03 and the corrected engine -0.02. The design is unchanged: four detectors (CUSUM "
+            "on z-scored returns, cross-sector correlation, market breadth and skewness) are fused by "
+            "sigmoid-membership fuzzy inference with a max-of-top-2 rule, and eleven sector ETFs are sorted into "
+            "baskets by GARCH(1,1)-t volatility and Ornstein-Uhlenbeck recovery half-life."
         ),
         "results": [
-            ("0.24 vs 0.58", "Sharpe of the overlay with correct timing vs a constant mix at its own 39% average exposure, 2009 to 2025"),
-            ("-12.3% vs -15.0%", "worst drawdown, overlay vs the same constant mix (SPY -34.1%)"),
-            ("Withdrawn", "every performance figure in the July paper and on SSRN 6484679"),
+            ("0.36 vs 0.67", "Sharpe of the overlay with correct timing vs a constant SPY and cash mix at its own 39% average exposure, 2009 to 2025"),
+            ("-11.6% vs -14.4%", "worst drawdown, overlay vs the same constant mix (SPY -34.1%)"),
+            ("1.03 vs -0.02", "placebo: mean Sharpe on shuffled, demeaned returns, engine before vs after the fix"),
         ],
         "figures": [
             ("svg:regime", "Four detectors feed a max-of-top-2 fuzzy consensus: the system de-risks only when at least two agree. The design stands; its published performance does not."),
@@ -320,24 +321,29 @@ PAPERS = [
             "Sigmoid-membership fuzzy inference with a max-of-top-2 rule",
             "Baskets from GARCH(1,1)-t volatility terciles and Ornstein-Uhlenbeck recovery half-life; implicit cash",
             "Walk-forward: 504-day training window, 63-day steps; a test now proves a past return cannot change when a later day is altered",
+            "Placebo: shuffled, demeaned returns run through the engine before and after the fix",
         ],
         "limits": [
-            "Traded on information it actually had, the overlay does worse than holding its average exposure constant.",
-            "The July paper and the SSRN version still show the withdrawn figures until they are revised.",
+            "Traded on information it actually had, the overlay does worse than holding its average exposure constant; it cuts losses in sharp crashes and gives them back in the rebound.",
+            "Price returns, as the engine trades on unadjusted closes; with dividends the comparison holds (0.48 vs 0.78).",
         ],
-        "keywords": ["regime detection", "fuzzy consensus", "look-ahead bias", "CUSUM", "walk-forward validation"],
-        "jel": None,
-        "bibtex": "@article{yadav2026regime,\n  title   = {Multi-Scale Regime Detection with Fuzzy Aggregation for Adaptive Sector Portfolio Management},\n  author  = {Yadav, Tanishk},\n  year    = {2026},\n  journal = {SSRN Electronic Journal},\n  note    = {Preprint, abstract 6484679; performance results withdrawn December 2026}\n}",
+        "keywords": ["look-ahead bias", "backtest validation", "placebo test", "regime detection", "fuzzy consensus", "CUSUM", "walk-forward validation"],
+        "jel": "C52, C53, G11, G17",
+        "bibtex": "@article{yadav2026regime,\n  title   = {Multi-Scale Regime Detection with Fuzzy Aggregation: Corrected Results after Removing a One-Day Look-Ahead},\n  author  = {Yadav, Tanishk},\n  year    = {2026},\n  journal = {SSRN Electronic Journal},\n  note    = {Preprint, abstract 6484679; revised December 2026, earlier results withdrawn}\n}",
     },
 ]
 
 # ---------------------------------------------------------------- corrections log (newest first)
 # Every claim withdrawn, retracted or replaced. Dates and numbers match profile.md Section 13 and the papers.
 CORRECTIONS = [
+    {"date": "15 Dec 2026", "slug": "regime-detection", "kind": "Metric corrected",
+     "claim": "With the timing fixed, Sharpe 0.24 against 0.58 for a constant mix at the same exposure, worst drawdown -12.3% against -15.0%.",
+     "why": "The engine added up its holdings' log returns instead of compounding their simple returns, which understated every diversified or part-cash portfolio by about 0.4% to 0.6% a year, and the Sharpe ratio was taken on log returns.",
+     "now": "Sharpe 0.36 against 0.67, worst drawdown -11.6% against -14.4%. The conclusion is unchanged."},
     {"date": "12 Dec 2026", "slug": "regime-detection", "kind": "Results withdrawn",
      "claim": "Maximum drawdown -6.2% vs -41.7% for SPY, Sharpe 0.97, and Sharpe 1.21 and 1.04 on factor and international portfolios.",
      "why": "A one-day look-ahead in execution: each day's weights earned that same day's return. On shuffled returns, with nothing to predict, the old engine still scored a Sharpe near 1.",
-     "now": "With the timing fixed, 2009 to 2025: Sharpe 0.24 against 0.58 for a constant SPY and cash mix at the same 39% average exposure."},
+     "now": "With the timing fixed, 2009 to 2025: Sharpe 0.36 against 0.67 for a constant SPY and cash mix at the same 39% average exposure (revised paper, December 2026)."},
     {"date": "12 Dec 2026", "slug": "voledge", "kind": "Metric corrected",
      "claim": "A GARCH volatility-targeted strategy beat SPY, Sharpe 0.85 vs 0.68, with a 41% smaller drawdown (2019 to 2024).",
      "why": "The engines divided annual return by volatility without subtracting the T-bill rate, and compared a part-cash strategy with fully invested SPY.",
