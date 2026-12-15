@@ -6,6 +6,7 @@ Writes index.html, research.html, research/*.html, thesis.html, cv.html, writing
 404.html, sitemap.xml, robots.txt and vercel.json into the repository root.
 No dependencies beyond the Python standard library.
 """
+import datetime
 import hashlib
 import html
 import json
@@ -277,7 +278,18 @@ def person_jsonld():
         "knowsAbout": ["Quantitative finance", "Time-series econometrics", "Fixed income", "Volatility", "Factor models", "Point-in-time data engineering"],
         "sameAs": [S["linkedin"], S["github"], S["ssrn"], S["scholar"]],
     }
-    return '<script type="application/ld+json">' + json.dumps(data) + "</script>\n"
+    # Google's ProfilePage markup: the home page is about one person, the site's owner.
+    page = {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "dateModified": datetime.date.today().isoformat(),
+        "mainEntity": {k: v for k, v in data.items() if k != "@context"},
+    }
+    head = '<script type="application/ld+json">' + json.dumps(page) + "</script>\n"
+    token = S.get("google_site_verification", "")
+    if token:
+        head = f'<meta name="google-site-verification" content="{e(token)}">\n' + head
+    return head
 
 
 # ------------------------------------------------------------------ pages

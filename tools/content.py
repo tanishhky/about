@@ -16,6 +16,8 @@ SITE = {
     "github": "https://github.com/tanishhky",
     "ssrn": "https://ssrn.com/author=8715020",
     "scholar": "https://scholar.google.com/citations?user=XKyUOj0AAAAJ",
+    # Google Search Console HTML-tag token (the content="..." value only). Empty = no tag emitted.
+    "google_site_verification": "",
     "resume": "/Tanishk_Yadav_Resume.pdf",
     "ga": "G-87P07T86WH",
     "shimko": "https://www.linkedin.com/in/davidcshimko/",
