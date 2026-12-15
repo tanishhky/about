@@ -33,6 +33,16 @@
       "permanent": false
     },
     {
+      "source": "/papers/yadav-2026-concentrated-sectors-transmit-less.pdf",
+      "destination": "/papers/yadav-2026-too-big-to-co-move.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/papers/yadav-2026-volatility-managed-factor-portfolios.pdf",
+      "destination": "/papers/yadav-2026-calm-months-crash-months.pdf",
+      "permanent": true
+    },
+    {
       "source": "/concentrated-sectors",
       "destination": "/research/concentrated-sectors?via=concentrated-sectors",
       "permanent": false
