@@ -216,6 +216,111 @@
       "source": "/li/projects",
       "destination": "/projects?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=projects",
       "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})",
+      "destination": "/?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=home",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/concentrated-sectors",
+      "destination": "/research/concentrated-sectors?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=concentrated-sectors",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/sp500",
+      "destination": "/research/concentrated-sectors?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=sp500",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/ratewalk",
+      "destination": "/research/ratewalk?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=ratewalk",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/volatility-managed-factors",
+      "destination": "/research/volatility-managed-factors?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=volatility-managed-factors",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/vol-managed",
+      "destination": "/research/volatility-managed-factors?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=vol-managed",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/voledge",
+      "destination": "/research/voledge?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=voledge",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/regime-detection",
+      "destination": "/research/regime-detection?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=regime-detection",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/regime-adaptive",
+      "destination": "/research/regime-detection?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=regime-adaptive",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/chronofund",
+      "destination": "/projects/chronofund?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=chronofund",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/regime-aware",
+      "destination": "/projects/regime-aware?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=regime-aware",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/pinsight",
+      "destination": "/projects/pinsight?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=pinsight",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/driftedge",
+      "destination": "/projects/driftedge?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=driftedge",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/india-state-debt",
+      "destination": "/projects/india-state-debt?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=india-state-debt",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/india-debt",
+      "destination": "/projects/india-state-debt?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=india-debt",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/state-debt",
+      "destination": "/projects/india-state-debt?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=state-debt",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/thesis",
+      "destination": "/thesis?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=thesis",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/cv",
+      "destination": "/cv?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=cv",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/research",
+      "destination": "/research?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=research",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/projects",
+      "destination": "/projects?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=projects",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/:path*",
+      "destination": "/:path*?utm_source=share&utm_medium=link&utm_campaign=:code",
+      "permanent": false
     }
   ],
   "headers": [

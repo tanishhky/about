@@ -47,6 +47,8 @@ SUN = '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColo
 
 NAV = [("Research", "/research"), ("Thesis", "/thesis"), ("Projects", "/projects"), ("CV", "/cv"), ("Writing", "/writing")]
 # Each page lives in a room; the room picks the palette (tools/palettes.py).
+# Share-link codes: the alphabet of SecondBrain scripts/track.py (no 0, 1, i, l, o, u), six characters.
+SHARE_CODE = "[2-9a-hjkmnp-tv-z]{6}"
 
 
 # ------------------------------------------------------------------ layout
@@ -835,7 +837,14 @@ def main():
         # short tracked forms: tanishkyadav.me/li and tanishkyadav.me/li/<alias>.
         + [{"source": "/li", "destination": "/?" + C.utm("linkedin", "social", "li-profile", "home"), "permanent": False}]
         + [{"source": f"/li/{alias}", "destination": f"{dest}?" + C.utm("linkedin", "social", "li-text", alias), "permanent": False}
-           for alias, dest in C.LINKEDIN_TEXT_LINKS.items()],
+           for alias, dest in C.LINKEDIN_TEXT_LINKS.items()]
+        # Share links for one person: tanishkyadav.me/s/<code>, /s/<code>/<alias>, /s/<code>/<path>.
+        # The code comes from SecondBrain's `track.py share`, whose private registry records who got
+        # it; the URL names no one. Wildcards, so a new code needs no deploy.
+        + [{"source": f"/s/:code({SHARE_CODE})", "destination": "/?" + C.utm("share", "link", ":code", "home"), "permanent": False}]
+        + [{"source": f"/s/:code({SHARE_CODE})/{alias}", "destination": f"{dest}?" + C.utm("share", "link", ":code", alias),
+            "permanent": False} for alias, dest in C.LINKEDIN_TEXT_LINKS.items()]
+        + [{"source": f"/s/:code({SHARE_CODE})/:path*", "destination": "/:path*?" + C.utm("share", "link", ":code"), "permanent": False}],
         "headers": [
             {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
             {"source": "/papers/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600"}]},
