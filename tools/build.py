@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import content as C  # noqa: E402
 
-VERSION = "20261009"
+VERSION = "20261214"
 S = C.SITE
 BASE = S["base"]
 
@@ -405,6 +405,25 @@ def page_home():
     )
 
 
+def corrections_section():
+    short = {p["slug"]: p["short"] for p in C.PAPERS}
+    rows = "".join(
+        f'''<li><span class="when">{e(c["date"])}</span><div>
+<h3><a href="/research/{c["slug"]}">{e(short[c["slug"]])}</a><span class="kind">{e(c["kind"])}</span></h3>
+<p><span class="tag">Claim</span>{e(c["claim"])}</p>
+<p><span class="tag">Why</span>{e(c["why"])}</p>
+<p><span class="tag">Now</span>{e(c["now"])}</p></div></li>'''
+        for c in C.CORRECTIONS)
+    return f'''<section id="corrections">
+  <div class="wrap">
+    <p class="kicker">Corrections</p>
+    <h2>What did not survive</h2>
+    <p class="lede" style="margin-top:12px">Every claim I have withdrawn, retracted or replaced, newest first, with the reason and what stands now. Each paper page says the same.</p>
+    <ol class="corrections">{rows}</ol>
+  </div>
+</section>'''
+
+
 def page_research_index():
     items = "".join(paper_card(p) for p in C.PAPERS)
     body = f"""
@@ -412,12 +431,13 @@ def page_research_index():
   <div class="wrap">
     <p class="kicker">Research</p>
     <h1>Research</h1>
-    <p class="lede" style="margin-top:16px">Five papers across market structure, rates, factor investing, volatility, and risk overlays. Each links its full PDF and its code. Status words are exact: SSRN preprints and working papers are not peer reviewed.</p>
+    <p class="lede" style="margin-top:16px">Five papers across market structure, rates, factor investing, volatility, and risk overlays. Each links its full PDF and its code. Status words are exact: SSRN preprints and working papers are not peer reviewed. The regime-detection paper's results are withdrawn, and every correction is listed below.</p>
   </div>
 </section>
 <section style="padding-top:8px;border-top:0">
   <div class="wrap"><div class="grid-2">{items}</div></div>
 </section>
+{corrections_section()}
 <section class="band">
   <div class="wrap">
     <p class="kicker">In progress</p>

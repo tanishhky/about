@@ -41,11 +41,12 @@ HERO = {
 PRINCIPLES = [
     ("Point-in-time by construction",
      "Every data read is stamped with the moment it became knowable. Filings are dated to the second the SEC "
-     "accepted them, and macro series are read from their full revision histories, so a backtest cannot see "
-     "a number before the market did."),
+     "accepted them, and macro series are read as first published wherever the release history exists, so "
+     "a backtest cannot see a number before the market did."),
     ("Tests that are allowed to fail",
      "Out-of-sample splits, heteroskedasticity-robust inference, and multiple-testing control. When a better "
-     "test kills a result, the result goes, and the correction is published next to the finding."),
+     "test kills a result, the result goes, and the correction is published next to the finding and in a "
+     "dated log on the research page."),
     ("Research that ships",
      "Tested code behind every paper, full-stack research platforms, and scheduled live systems, built by one "
      "person who can explain every line."),
@@ -326,6 +327,39 @@ PAPERS = [
         "jel": None,
         "bibtex": "@article{yadav2026regime,\n  title   = {Multi-Scale Regime Detection with Fuzzy Aggregation for Adaptive Sector Portfolio Management},\n  author  = {Yadav, Tanishk},\n  year    = {2026},\n  journal = {SSRN Electronic Journal},\n  note    = {Preprint, abstract 6484679; performance results withdrawn December 2026}\n}",
     },
+]
+
+# ---------------------------------------------------------------- corrections log (newest first)
+# Every claim withdrawn, retracted or replaced. Dates and numbers match profile.md Section 13 and the papers.
+CORRECTIONS = [
+    {"date": "12 Dec 2026", "slug": "regime-detection", "kind": "Results withdrawn",
+     "claim": "Maximum drawdown -6.2% vs -41.7% for SPY, Sharpe 0.97, and Sharpe 1.21 and 1.04 on factor and international portfolios.",
+     "why": "A one-day look-ahead in execution: each day's weights earned that same day's return. On shuffled returns, with nothing to predict, the old engine still scored a Sharpe near 1.",
+     "now": "With the timing fixed, 2009 to 2025: Sharpe 0.24 against 0.58 for a constant SPY and cash mix at the same 39% average exposure."},
+    {"date": "12 Dec 2026", "slug": "voledge", "kind": "Metric corrected",
+     "claim": "A GARCH volatility-targeted strategy beat SPY, Sharpe 0.85 vs 0.68, with a 41% smaller drawdown (2019 to 2024).",
+     "why": "The engines divided annual return by volatility without subtracting the T-bill rate, and compared a part-cash strategy with fully invested SPY.",
+     "now": "Excess-return Sharpe against a constant mix at the same 88% average exposure, June 2008 to November 2026: worst drawdown -27.8% vs -46.1%, Sharpe 0.68 vs 0.58, a gap that is not statistically significant."},
+    {"date": "12 Dec 2026", "slug": "ratewalk", "kind": "Superseded",
+     "claim": "The July version: blended log-loss 1.056 on 319 Fed decisions, a 72.7% hit rate, and inflation-regime shrinkage that replicated in the US, UK and Germany.",
+     "why": "It scored the month-end effective rate, so 23 US moves had no decision behind them; the UK and German inflation series broke at a 2014 re-basing; always predicting a hold scores 74.0%; and the shrinkage gain was not significant in the US.",
+     "now": "On the policy rate itself, three months of memory cut log-loss against the plain chain in the US (0.793 to 0.704), the UK and the euro area, p < 0.001 in each. Inflation regimes help only in the euro area."},
+    {"date": "22 Oct 2026", "slug": "volatility-managed-factors", "kind": "Numbers replaced",
+     "claim": "Momentum alpha of 8.9% a year (t = 5.0), and volatility management lifting momentum's Sharpe from 0.51 to 0.89.",
+     "why": "Computed on Kenneth French's daily momentum file, which re-forms the portfolio every day, instead of the standard monthly factor.",
+     "now": "In real time and net of costs, momentum's Sharpe rises from 0.43 to 0.94 (Holm-adjusted p = 0.023), and no other factor improves."},
+    {"date": "13 Oct 2026", "slug": "concentrated-sectors", "kind": "Retracted",
+     "claim": "A 1-point rise in a sector's top-three share cuts its net shock transmission by 0.47 points (t = -3.6).",
+     "why": "An artifact of row normalization in the connectedness table. It vanishes under max-row-sum normalization and under permutation inference.",
+     "now": "Concentrated sectors co-move less: monthly R-squared falls 0.75 points per point of top-three share (permutation p = 0.04)."},
+    {"date": "23 Sep 2026", "slug": "concentrated-sectors", "kind": "Retracted",
+     "claim": "88 of 110 sector Granger links significant after false-discovery control.",
+     "why": "Classical F-tests over-reject under GARCH errors, 21% to 31% of the time at a nominal 5% in simulation.",
+     "now": "Heteroskedasticity-robust tests find none of the 110 links; the paper reports that as a finding."},
+    {"date": "13 Jun 2026", "slug": "concentrated-sectors", "kind": "Retracted",
+     "claim": "297 significant Granger pairs among S&P 500 sectors.",
+     "why": "A multiple-testing artifact.",
+     "now": "Superseded by the robust tests above."},
 ]
 
 # ---------------------------------------------------------------- thesis (description only)
