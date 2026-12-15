@@ -105,11 +105,13 @@ class handler(BaseHTTPRequestHandler):
 
     def token(self):
         """The GitHub token if the request carries the right key, else None (and a reply sent)."""
-        key, gh = os.environ.get("SHARE_KEY", ""), os.environ.get("SHARE_GITHUB_TOKEN", "")
+        # Values pasted into Vercel can carry a stray space or line break.
+        key = os.environ.get("SHARE_KEY", "").strip()
+        gh = os.environ.get("SHARE_GITHUB_TOKEN", "").strip()
         if not key or not gh:
             self.reply(503, {"error": "Share links are not set up yet: SHARE_KEY and SHARE_GITHUB_TOKEN are missing on Vercel."})
             return None
-        got = self.headers.get("Authorization", "")
+        got = self.headers.get("Authorization", "").strip()
         if not hmac.compare_digest(got.encode(), f"Bearer {key}".encode()):
             self.reply(401, {"error": "Wrong passphrase."})
             return None
