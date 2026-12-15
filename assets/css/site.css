@@ -863,3 +863,35 @@ body { background: var(--bg); color: var(--ink); }
 .mast + section[style] { padding-top: 64px !important; }
 .mast .crumbs, .mast .crumbs a { color: var(--ink-3); }
 @media (max-width: 720px) { .paper-head.mast { padding: 40px 0 40px; } .mast + section[style] { padding-top: 44px !important; } }
+
+/* ---------- /share: private link maker (not in the nav) ---------- */
+.tool { display: grid; gap: 20px; padding: 26px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.tool + .tool, .made-list { margin-top: 28px; }
+.field { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field > span, .field > legend { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); padding: 0; margin-bottom: 8px; }
+.field > span { margin-bottom: 0; }
+.tool input[type="text"], .tool input[type="password"], .tool select {
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--rule-2); border-radius: var(--radius-sm); padding: 11px 13px; width: 100%;
+}
+.tool input:focus-visible, .tool select:focus-visible { outline: 2px solid var(--mark); outline-offset: 1px; border-color: transparent; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick label { position: relative; cursor: pointer; }
+.pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pick span { display: inline-block; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--rule-2); color: var(--ink-2); background: var(--bg); }
+.pick input:checked + span { color: var(--accent-ink); background: var(--accent-fill); border-color: var(--accent-fill); }
+.pick input:focus-visible + span { outline: 2px solid var(--mark); outline-offset: 2px; }
+.tool .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.tool button[disabled] { opacity: 0.6; cursor: progress; }
+.share-result { display: grid; gap: 12px; padding-top: 18px; border-top: 1px solid var(--rule); }
+/* Classes set display, so the hidden attribute needs restating for the toggled parts of this page. */
+.tool[hidden], .made-list[hidden], .tool [hidden], .made-list [hidden] { display: none !important; }
+.made { margin: 0; font-family: var(--mono); font-size: 17px; color: var(--ink); word-break: break-all; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--bg); border: 1px dashed var(--accent); }
+.sub { margin: 0; font-size: 14px; color: var(--ink-3); }
+.err { margin: 0; font-size: 15px; color: var(--mark); }
+.shares { list-style: none; margin: 14px 0 18px; padding: 0; display: grid; gap: 10px; }
+.shares li { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--surface); }
+.shares .pages { display: flex; flex-wrap: wrap; gap: 6px; }
+.shares .chip { border: 0; cursor: pointer; font-family: var(--mono); }
+.linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 720px) { .tool { padding: 20px; } }
