@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palettes for tanishkyadav.me</title>
+<style>
+  :root {
+    --shell: #111214; --panel: #17181b; --panel-2: #1d1f23; --edge: #2a2c31; --edge-2: #3a3d44;
+    --text: #ececee; --text-2: #b4b6bd; --text-3: #8a8d96; --hi: #ffffff;
+    --sans: -apple-system, "SF Pro Text", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--shell); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  button, select { font: inherit; color: inherit; }
+
+  .top { height: 56px; display: flex; align-items: center; gap: 18px; padding: 0 18px; border-bottom: 1px solid var(--edge); background: #0c0d0f; }
+  .crumb { font-family: var(--mono); font-size: 12.5px; color: var(--text-3); white-space: nowrap; }
+  .crumb b { color: var(--text); font-weight: 500; }
+  .tabs { display: flex; gap: 4px; margin-left: 8px; }
+  .tab { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid transparent; border-radius: 8px; background: none; cursor: pointer; color: var(--text-2); font-size: 14px; }
+  .tab:hover { background: var(--panel-2); color: var(--text); }
+  .tab[aria-selected="true"] { background: var(--panel-2); border-color: var(--edge-2); color: var(--hi); }
+  .tab .dots { display: flex; }
+  .tab .dots i { width: 9px; height: 9px; border-radius: 50%; margin-left: -3px; border: 1.5px solid #0c0d0f; }
+  .tab kbd { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
+  .spacer { flex: 1; }
+  .seg { display: flex; border: 1px solid var(--edge-2); border-radius: 8px; overflow: hidden; }
+  .seg button { padding: 6px 12px; background: none; border: 0; cursor: pointer; font-size: 13.5px; color: var(--text-2); }
+  .seg button[aria-pressed="true"] { background: var(--text); color: #111; }
+  select { background: var(--panel-2); border: 1px solid var(--edge-2); border-radius: 8px; padding: 6px 10px; font-size: 13.5px; }
+
+  .main { display: grid; grid-template-columns: 380px minmax(0, 1fr); height: calc(100% - 56px); }
+  aside { border-right: 1px solid var(--edge); overflow-y: auto; padding: 26px 24px 40px; background: var(--panel); }
+  .kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 0 0 8px; }
+  h1 { font-family: "Newsreader", "Iowan Old Style", Georgia, serif; font-weight: 500; font-size: 38px; letter-spacing: -.01em; margin: 0 0 12px; }
+  .idea { font-size: 15px; line-height: 1.55; color: var(--text); margin: 0 0 22px; }
+  .strips { display: grid; gap: 6px; margin-bottom: 24px; }
+  .strip { display: grid; grid-template-columns: 44px repeat(8, 1fr); align-items: center; gap: 0; border: 1px solid var(--edge-2); border-radius: 7px; overflow: hidden; height: 30px; }
+  .strip span { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); text-align: center; background: var(--panel-2); height: 100%; display: grid; place-items: center; border-right: 1px solid var(--edge-2); }
+  .strip i { height: 100%; }
+  h2 { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 22px 0 10px; }
+  .jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .jobs li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 10px; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel-2); font-size: 13.5px; line-height: 1.4; color: var(--text-2); }
+  .pair { display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid var(--edge-2); }
+  .pair i { flex: 1; }
+  .note { font-size: 14px; line-height: 1.55; color: var(--text-2); margin: 0; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel-2); }
+  .note.best { border-left: 3px solid #6fcf97; }
+  .note.trade { border-left: 3px solid #e2be6a; }
+  .note.sig { border-left: 3px solid #9aa7ff; }
+  .hint { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); margin-top: 26px; line-height: 1.7; }
+
+  .stage { position: relative; background: #0c0d0f; }
+  .stage iframe { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); border: 1px solid var(--edge-2); border-radius: 10px; background: #fff; }
+  .compare { position: absolute; inset: 0; overflow-y: auto; padding: 14px; display: none; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; align-content: start; }
+  .compare.on { display: grid; }
+  .cell { border: 1px solid var(--edge-2); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .cell header { cursor: pointer; }
+  .cell:hover { border-color: var(--text-3); }
+  .cell header { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; font-size: 13.5px; border-bottom: 1px solid var(--edge); }
+  .cell header span { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
+  .viewport { position: relative; overflow: hidden; height: 760px; }
+  .viewport iframe { position: absolute; top: 0; left: 0; width: 1440px; height: calc(760px / var(--s)); border: 0; transform: scale(var(--s)); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="crumb">~/about <b>/ palettes</b></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="spacer"></div>
+  <select id="page" aria-label="Page">
+    <option value="/">Home</option>
+    <option value="/research">Research and corrections</option>
+    <option value="/research/concentrated-sectors">A paper page</option>
+    <option value="/thesis">Thesis</option>
+    <option value="/projects/chronofund">A project page</option>
+    <option value="/cv">CV</option>
+    <option value="/writing">Writing</option>
+  </select>
+  <div class="seg" role="group" aria-label="Mode">
+    <button data-mode="light">Light</button><button data-mode="dark">Dark</button>
+  </div>
+</div>
+<div class="main">
+  <aside id="info"></aside>
+  <div class="stage">
+    <iframe id="frame" title="Site preview"></iframe>
+    <div class="compare" id="compare"></div>
+  </div>
+</div>
+<script>
+(async function () {
+  const data = await (await fetch("/preview/palettes.json", {cache: "no-store"})).json();
+  data.current = {
+    name: "Current",
+    idea: "What is live today: paper and ink with NYU violet. Violet does every job at once: links, buttons, the tagline, focus, the thesis chip and the band.",
+    best: "Continuity. Violet ties the site to NYU.",
+    trade: "Nothing separates a link from your voice from a status, and in dark mode the white paper figures sit as bright slabs.",
+    signature: "None beyond the violet band.",
+    jobs: [
+      {token: "accent", job: "Violet: links, buttons, tagline, focus, numbering", light: "#57068C", dark: "#C9A2EC"},
+      {token: "ssrn", job: "Teal: SSRN preprint", light: "#0B5F5F", dark: "#8FD6CF"},
+      {token: "working", job: "Olive: working paper", light: "#5A4A1A", dark: "#E8D49A"},
+      {token: "band", job: "Aubergine: thesis band", light: "#1B1330", dark: "#1A1426"},
+      {token: "figure", job: "Pure white: every figure, in both modes", light: "#FFFFFF", dark: "#FFFFFF"},
+    ],
+    strip: {light: ["#FAF9F6", "#FFFFFF", "#16161A", "#57068C", "#57068C", "#0B5F5F", "#5A4A1A", "#1B1330"],
+            dark: ["#0F0F13", "#17171D", "#EDEDF1", "#C9A2EC", "#C9A2EC", "#8FD6CF", "#E8D49A", "#1A1426"]},
+  };
+  const order = ["current", "signal", "cyanotype", "folio", "intaglio"];
+  const state = {palette: "cyanotype", mode: "light", page: "/", view: "single"};
+  const [h0, h1, ...h2] = location.hash.slice(1).split("/");
+  if (order.includes(h0) || h0 === "compare") { if (h0 === "compare") state.view = "compare"; else state.palette = h0; }
+  if (h1 === "dark" || h1 === "light") state.mode = h1;
+  if (h2.length) state.page = "/" + h2.join("/");
+
+  const tabs = document.getElementById("tabs");
+  const frame = document.getElementById("frame");
+  const compare = document.getElementById("compare");
+  const pageSel = document.getElementById("page");
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+  [...order, "compare"].forEach((key, i) => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.setAttribute("role", "tab"); b.dataset.key = key;
+    const dots = key === "compare" ? "" : `<span class="dots">${data[key].strip.light.slice(3, 6).map(c => `<i style="background:${c}"></i>`).join("")}</span>`;
+    b.innerHTML = `${dots}${key === "compare" ? "Compare all" : data[key].name}<kbd>${i + 1}</kbd>`;
+    b.onclick = () => { if (key === "compare") state.view = "compare"; else { state.view = "single"; state.palette = key; } render(); };
+    tabs.appendChild(b);
+  });
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { state.mode = b.dataset.mode; render(); });
+  pageSel.onchange = () => { state.page = pageSel.value; render(true); };
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "SELECT") return;
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 6) { const key = [...order, "compare"][n - 1]; if (key === "compare") state.view = "compare"; else { state.view = "single"; state.palette = key; } render(); }
+    if (e.key === "d" || e.key === "D") { state.mode = state.mode === "dark" ? "light" : "dark"; render(); }
+  });
+
+  function framePath() {
+    try { const l = frame.contentWindow.location; if (l.pathname && l.pathname !== "blank") return l.pathname; } catch (e) {}
+    return state.page;
+  }
+
+  function info(key) {
+    const p = data[key];
+    const strip = m => `<div class="strip"><span>${m}</span>${p.strip[m].map(c => `<i style="background:${c}" title="${c}"></i>`).join("")}</div>`;
+    return `<p class="kicker">${key === "current" ? "Live today" : "Candidate palette"}</p>
+      <h1>${esc(p.name)}</h1>
+      <p class="idea">${esc(p.idea)}</p>
+      <div class="strips">${strip("light")}${strip("dark")}</div>
+      <h2>Each color, one job</h2>
+      <ul class="jobs">${p.jobs.map(j => `<li><span class="pair"><i style="background:${j.light}" title="light ${j.light}"></i><i style="background:${j.dark}" title="dark ${j.dark}"></i></span><span>${esc(j.job)}</span></li>`).join("")}</ul>
+      <h2>Signature</h2><p class="note sig">${esc(p.signature)}</p>
+      <h2>Best for</h2><p class="note best">${esc(p.best)}</p>
+      <h2>Trade-off</h2><p class="note trade">${esc(p.trade)}</p>
+      <p class="hint">Keys 1 to 6 switch tabs, D flips light and dark.<br>Click through the site inside the frame: the palette follows.<br>Strip: canvas, card, ink, accent, mark, preprint, working, band.</p>`;
+  }
+
+  function render(pageChanged) {
+    document.cookie = `palette=${state.palette}; path=/; SameSite=Lax`;
+    document.cookie = `mode=${state.mode}; path=/; SameSite=Lax`;
+    tabs.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(state.view === "compare" ? t.dataset.key === "compare" : t.dataset.key === state.palette)));
+    document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+    pageSel.value = state.page;
+    if (state.view === "compare") {
+      document.getElementById("info").innerHTML = `<p class="kicker">Side by side</p><h1>Compare all</h1>
+        <p class="idea">The same page in every palette, ${state.mode} mode. Scroll inside any of them; click its title bar to open it full size.</p>
+        <h2>The shared grammar</h2>
+        <ul class="jobs">
+          <li><span class="pair"><i style="background:#888"></i></span><span>Paper and ink carry everything you read.</span></li>
+          <li><span class="pair"><i style="background:#17457A"></i></span><span>One accent, two jobs: where you can go, and your voice.</span></li>
+          <li><span class="pair"><i style="background:#C0371A"></i></span><span>One mark, two jobs: where you are, and what was revised.</span></li>
+          <li><span class="pair"><i style="background:#0B5A63"></i><i style="background:#6B530F"></i></span><span>Status colors live only on chips.</span></li>
+          <li><span class="pair"><i style="background:#0F2B4C"></i></span><span>The thesis band is the one inversion.</span></li>
+          <li><span class="pair"><i style="background:#EEF1F3"></i></span><span>Figures sit on a paper mat, so nothing glares at night.</span></li>
+        </ul>`;
+      frame.style.display = "none"; compare.classList.add("on");
+      const s = 0.3;
+      compare.innerHTML = order.map(k => `<div class="cell" data-key="${k}"><header title="Open full size">${esc(data[k].name)}<span>${state.mode}, scroll inside, click here to open</span></header>
+        <div class="viewport" style="--s:${s}"><iframe loading="lazy" src="${state.page}?palette=${k}&mode=${state.mode}" title="${esc(data[k].name)}"></iframe></div></div>`).join("");
+      compare.querySelectorAll(".cell header").forEach(h => h.onclick = () => { state.view = "single"; state.palette = h.parentElement.dataset.key; render(); });
+      const ro = () => compare.querySelectorAll(".viewport").forEach(v => v.style.setProperty("--s", (v.clientWidth / 1440).toFixed(4)));
+      ro(); window.onresize = ro;
+      location.hash = `compare/${state.mode}${state.page === "/" ? "" : state.page}`;
+      return;
+    }
+    compare.classList.remove("on"); compare.innerHTML = ""; frame.style.display = "";
+    document.getElementById("info").innerHTML = info(state.palette);
+    const path = pageChanged ? state.page : framePath();
+    state.page = pageSel.querySelector(`option[value="${path}"]`) ? path : state.page;
+    frame.src = `${path}?palette=${state.palette}&mode=${state.mode}`;
+    location.hash = `${state.palette}/${state.mode}${state.page === "/" ? "" : state.page}`;
+  }
+  frame.addEventListener("load", () => {
+    try { const p = frame.contentWindow.location.pathname; if (pageSel.querySelector(`option[value="${p}"]`)) { state.page = p; pageSel.value = p; } } catch (e) {}
+  });
+  render(true);
+})();
+</script>
+</body>
+</html>

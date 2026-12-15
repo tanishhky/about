@@ -1,0 +1,270 @@
+{
+ "signal": {
+  "name": "Signal",
+  "idea": "Your editor theme, carried to the web. A midnight masthead and thesis band, a visible edge on every panel, and amber with two jobs only: where you can act, and your own voice.",
+  "best": "One brand across the site, the published Amber Signal theme and GitHub. Reads as someone who builds his own tools.",
+  "trade": "The most trading-desk of the four. On paper amber has to darken to burnt orange, so light mode is the weaker half. It also breaks the one-language-per-surface rule on purpose.",
+  "signature": "Midnight masthead in both modes; amber hairline over the thesis band; no shadows, edges only.",
+  "jobs": [
+   {
+    "token": "accent",
+    "job": "Amber: links, buttons, tagline, and where you are",
+    "light": "#9A4A00",
+    "dark": "#FB8B1E"
+   },
+   {
+    "token": "ssrn",
+    "job": "Green: SSRN preprint, public (the editor's 'new')",
+    "light": "#146B3A",
+    "dark": "#5FD38D"
+   },
+   {
+    "token": "working",
+    "job": "Violet: working paper, still being edited (the editor's 'edited')",
+    "light": "#5B45C6",
+    "dark": "#A08CFF"
+   },
+   {
+    "token": "journal",
+    "job": "Teal: the thesis",
+    "light": "#0E6470",
+    "dark": "#7CC4CF"
+   },
+   {
+    "token": "band",
+    "job": "Midnight: masthead, thesis band, every edge",
+    "light": "#070B16",
+    "dark": "#0A1020"
+   },
+   {
+    "token": "ink",
+    "job": "Ivory and slate: everything you read",
+    "light": "#0B1020",
+    "dark": "#ECE8DF"
+   }
+  ],
+  "strip": {
+   "light": [
+    "#F5F5F2",
+    "#FFFFFF",
+    "#0B1020",
+    "#F2911F",
+    "#A34F00",
+    "#146B3A",
+    "#5B45C6",
+    "#070B16"
+   ],
+   "dark": [
+    "#05070D",
+    "#0A0E18",
+    "#ECE8DF",
+    "#FB8B1E",
+    "#FB8B1E",
+    "#5FD38D",
+    "#A08CFF",
+    "#0A1020"
+   ]
+  }
+ },
+ "cyanotype": {
+  "name": "Cyanotype",
+  "idea": "An engineering drawing. Prussian blue is the ink of the plan. Vermilion is the drafter's revision mark, so it marks only what changed or where to look: focus, numbering, and the corrections log.",
+  "best": "Your message: point in time, out of sample, every correction dated. The corrections log reads as revision marks on a drawing, which is what it is. Dark mode is a real blueprint.",
+  "trade": "Blue is the most common color in finance, so the identity rests on the vermilion and the blueprint band rather than on the blue itself.",
+  "signature": "Thesis band drawn as a blueprint: fine 24 px grid with 120 px major lines.",
+  "jobs": [
+   {
+    "token": "accent",
+    "job": "Prussian blue: links, buttons, tagline",
+    "light": "#17457A",
+    "dark": "#86BDFF"
+   },
+   {
+    "token": "mark",
+    "job": "Vermilion: where you are (current page, focus, hover) and what was revised",
+    "light": "#C0371A",
+    "dark": "#FF8159"
+   },
+   {
+    "token": "ssrn",
+    "job": "Cyan: SSRN preprint, issued",
+    "light": "#0B5A63",
+    "dark": "#7CD3D9"
+   },
+   {
+    "token": "working",
+    "job": "Pencil ochre: working paper, draft",
+    "light": "#6B530F",
+    "dark": "#E5C677"
+   },
+   {
+    "token": "band",
+    "job": "Blueprint: the thesis band",
+    "light": "#0F2B4C",
+    "dark": "#112A4B"
+   },
+   {
+    "token": "ink",
+    "job": "Prussian black on drafting paper: everything you read",
+    "light": "#0D1B2E",
+    "dark": "#EAF1F8"
+   }
+  ],
+  "strip": {
+   "light": [
+    "#F4F3EE",
+    "#FCFBF8",
+    "#0D1B2E",
+    "#17457A",
+    "#C0371A",
+    "#0B5A63",
+    "#6B530F",
+    "#0F2B4C"
+   ],
+   "dark": [
+    "#0A1626",
+    "#0E1D31",
+    "#EAF1F8",
+    "#86BDFF",
+    "#FF8159",
+    "#7CD3D9",
+    "#E5C677",
+    "#112A4B"
+   ]
+  }
+ },
+ "folio": {
+  "name": "Folio",
+  "idea": "A university press. Vellum paper, iron-gall ink, oxblood for what you can open, and brass for rank and numbering, the way a bound volume gilds its spine.",
+  "best": "Academic readers, the thesis and the Wiley textbook. Warm and serious: reads as scholarship first, trading second.",
+  "trade": "The most traditional of the four. Oxblood sits near the red bars in some paper figures, so the accent is kept off the figures entirely.",
+  "signature": "Double brass rule across the top of the thesis band, brass hairlines around its pillars.",
+  "jobs": [
+   {
+    "token": "accent",
+    "job": "Oxblood: links, buttons, tagline",
+    "light": "#7A1D2C",
+    "dark": "#E9A99F"
+   },
+   {
+    "token": "mark",
+    "job": "Brass: where you are (current page, focus, hover) and numbering",
+    "light": "#80611A",
+    "dark": "#D9B46A"
+   },
+   {
+    "token": "ssrn",
+    "job": "Bottle green: SSRN preprint",
+    "light": "#1E5B4B",
+    "dark": "#8FCFB5"
+   },
+   {
+    "token": "working",
+    "job": "Brass: working paper",
+    "light": "#72561A",
+    "dark": "#E2C27A"
+   },
+   {
+    "token": "band",
+    "job": "Claret: the thesis band",
+    "light": "#2A1418",
+    "dark": "#2A1215"
+   },
+   {
+    "token": "ink",
+    "job": "Iron-gall ink on vellum: everything you read",
+    "light": "#1E1814",
+    "dark": "#F2EADF"
+   }
+  ],
+  "strip": {
+   "light": [
+    "#F6F1E8",
+    "#FDFAF4",
+    "#1E1814",
+    "#7A1D2C",
+    "#80611A",
+    "#1E5B4B",
+    "#72561A",
+    "#2A1418"
+   ],
+   "dark": [
+    "#15110F",
+    "#1C1714",
+    "#F2EADF",
+    "#8E2433",
+    "#D9B46A",
+    "#8FCFB5",
+    "#E2C27A",
+    "#2A1215"
+   ]
+  }
+ },
+ "intaglio": {
+  "name": "Intaglio",
+  "idea": "Treasury engraving. Currency paper, engraved green ink, and the two security fibers, blue and red, as the only other colors: blue marks a public preprint, red marks focus and numbering.",
+  "best": "Tying the site to the thesis and its 11,000+ Treasury auctions. Green is rare on quant portfolios, so it is the most memorable of the four.",
+  "trade": "Green reads 'money' first; pushed brighter it drifts toward fintech, so it only works deep and engraved.",
+  "signature": "Thesis band in fine engraved hatching, like the line work on a note.",
+  "jobs": [
+   {
+    "token": "accent",
+    "job": "Engraved green: links, buttons, tagline",
+    "light": "#1A5A43",
+    "dark": "#85CFA8"
+   },
+   {
+    "token": "mark",
+    "job": "Red fiber: where you are (current page, focus, hover) and numbering",
+    "light": "#B02A33",
+    "dark": "#FF7B82"
+   },
+   {
+    "token": "ssrn",
+    "job": "Blue fiber: SSRN preprint",
+    "light": "#284C99",
+    "dark": "#9DB7FF"
+   },
+   {
+    "token": "working",
+    "job": "Seal gold: working paper",
+    "light": "#6A5512",
+    "dark": "#E0C46B"
+   },
+   {
+    "token": "band",
+    "job": "Deep engraving green: the thesis band",
+    "light": "#0F2E24",
+    "dark": "#0F2A20"
+   },
+   {
+    "token": "ink",
+    "job": "Green-black on currency paper: everything you read",
+    "light": "#121D18",
+    "dark": "#E7EEE8"
+   }
+  ],
+  "strip": {
+   "light": [
+    "#F1F1E8",
+    "#FAFAF5",
+    "#121D18",
+    "#1A5A43",
+    "#B02A33",
+    "#284C99",
+    "#6A5512",
+    "#0F2E24"
+   ],
+   "dark": [
+    "#0B110E",
+    "#101814",
+    "#E7EEE8",
+    "#85CFA8",
+    "#FF7B82",
+    "#9DB7FF",
+    "#E0C46B",
+    "#0F2A20"
+   ]
+  }
+ }
+}
