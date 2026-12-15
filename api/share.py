@@ -113,9 +113,7 @@ class handler(BaseHTTPRequestHandler):
             return None
         got = self.headers.get("Authorization", "").strip()
         if not hmac.compare_digest(got.encode(), f"Bearer {key}".encode()):
-            self.reply(401, {"error": "Wrong passphrase.",  # TEMP diagnostic, remove
-                             "diag": {"header": "bearer" if got.startswith("Bearer ") else ("other" if got else "none"),
-                                      "sent_len": max(len(got) - 7, 0), "key_len": len(key)}})
+            self.reply(401, {"error": "Wrong passphrase."})
             return None
         return gh
 
