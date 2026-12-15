@@ -118,6 +118,16 @@
       "permanent": false
     },
     {
+      "source": "/avgo",
+      "destination": "/projects/avgo?via=avgo",
+      "permanent": false
+    },
+    {
+      "source": "/broadcom",
+      "destination": "/projects/avgo?via=broadcom",
+      "permanent": false
+    },
+    {
       "source": "/li",
       "destination": "/?utm_source=linkedin&utm_medium=social&utm_campaign=li-profile&utm_content=home",
       "permanent": false
@@ -195,6 +205,16 @@
     {
       "source": "/li/state-debt",
       "destination": "/projects/india-state-debt?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=state-debt",
+      "permanent": false
+    },
+    {
+      "source": "/li/avgo",
+      "destination": "/projects/avgo?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=avgo",
+      "permanent": false
+    },
+    {
+      "source": "/li/broadcom",
+      "destination": "/projects/avgo?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=broadcom",
       "permanent": false
     },
     {
@@ -295,6 +315,16 @@
     {
       "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/state-debt",
       "destination": "/projects/india-state-debt?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=state-debt",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/avgo",
+      "destination": "/projects/avgo?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=avgo",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/broadcom",
+      "destination": "/projects/avgo?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=broadcom",
       "permanent": false
     },
     {

@@ -6,6 +6,7 @@ Writes index.html, research.html, research/*.html, thesis.html, cv.html, writing
 404.html, sitemap.xml, robots.txt and vercel.json into the repository root.
 No dependencies beyond the Python standard library.
 """
+import csv
 import datetime
 import hashlib
 import html
@@ -20,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import content as C  # noqa: E402
 import palettes as PAL  # noqa: E402
 
-VERSION = "20261215b"
+VERSION = "20261215c"
 S = C.SITE
 BASE = S["base"]
 
@@ -99,7 +100,7 @@ def layout(path, title, description, body, og_image="/assets/img/og/home.png", o
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v={VERSION}">
 <script>try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 {extra_head}{ga_tags() if analytics else ""}</head>
@@ -247,6 +248,9 @@ def any_card(slug):
     for pr in C.PROJECTS:
         if pr["slug"] == slug:
             return project_card(pr)
+    for c in C.CASES:
+        if c["slug"] == slug:
+            return case_card(c)
     raise KeyError(slug)
 
 
@@ -384,9 +388,10 @@ def page_home():
 
 <section class="zone z-projects" id="projects">
   <div class="wrap">
-    <div class="section-head"><div><p class="kicker">Projects</p><h2>The engineering underneath</h2>
-    <p>Research is only as honest as its data pipeline. These are the engines and live systems behind the papers.</p></div>
+    <div class="section-head"><div><p class="kicker">Projects</p><h2>Calls, and the engineering underneath</h2>
+    <p>A case study makes one call and shows what happened. The systems are the engines and live tools behind the papers.</p></div>
     <a class="section-link" href="/projects">All projects {ICON["arrow"].replace('<svg', '<svg style="width:15px;height:15px;display:inline;vertical-align:-2px"')}</a></div>
+    <div class="case-strip">{"".join(case_card(c) for c in C.CASES[:3])}</div>
     <div class="grid-2">{systems}</div>
   </div>
 </section>
@@ -573,11 +578,20 @@ def page_projects_index():
   <div class="wrap">
     <p class="kicker">Projects</p>
     <h1>Projects</h1>
-    <p class="lede" style="margin-top:16px">The engines, live systems and data studies behind the research. Each page explains what the work does, how it is built, what it does not show, and links its code.</p>
+    <p class="lede" style="margin-top:16px">Case studies first: each makes one call and shows what happened, judged by the call's own test. Then the engines, live systems and data studies behind the research, each with what it does not show and its code.</p>
   </div>
 </section>
-<section style="padding-top:8px;border-top:0">
-  <div class="wrap"><div class="grid-2">{"".join(project_card(pr) for pr in C.PROJECTS)}</div></div>
+<section style="padding-top:8px;border-top:0" id="cases">
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">Case studies</p><h2>Calls and what happened</h2></div></div>
+    {case_shelf()}
+  </div>
+</section>
+<section id="systems">
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">Systems</p><h2>Engines, live systems and data studies</h2></div></div>
+    <div class="grid-2">{"".join(project_card(pr) for pr in C.PROJECTS)}</div>
+  </div>
 </section>
 <section>
   <div class="wrap">
@@ -588,7 +602,7 @@ def page_projects_index():
 </section>
 """
     return layout("/projects", "Projects: Tanishk Yadav",
-                  "Point-in-time data engines, backtests, live paper-trading systems and a public-finance study by Tanishk Yadav, each with its code.",
+                  "Case studies with dated outcomes, point-in-time data engines, backtests, live paper-trading systems and a public-finance study by Tanishk Yadav, each with its code.",
                   body, active="Projects")
 
 
@@ -636,6 +650,215 @@ def page_project(pr):
 """
     return layout(f"/projects/{pr['slug']}", f"{pr['short']}: Tanishk Yadav", pr["card"], body,
                   og_image=f"/assets/img/og/{pr['slug']}.png", active="Projects")
+
+
+# ------------------------------------------------------------------ case studies
+# A case page is the Projects room with the call and its outcome in the masthead, then the
+# evidence in bordered panels. Every color is a room token (classes in site.css), so the page
+# follows light and dark mode like the rest of the site.
+CHECK = "✓"
+
+
+def author_box():
+    return f"""    <div class="block">
+      <div class="author-box">
+        <picture><source srcset="/assets/img/headshot-720.webp" type="image/webp"><img src="/assets/img/headshot-720.jpg" alt="" loading="lazy"></picture>
+        <div>
+          <h3>Tanishk Yadav</h3>
+          <p>MS Financial Engineering at New York University, graduating May 2027, and looking for full-time quantitative research roles. My master's thesis measures, in real time, when US debt dynamics turn self-reinforcing.</p>
+          <div class="actions"><a class="btn btn-small btn-primary" href="/">See all my work</a><a class="btn btn-small" href="/thesis">The thesis</a><a class="btn btn-small" href="{S["resume"]}">Resume</a></div>
+        </div>
+      </div>
+    </div>"""
+
+
+def case_prices(c):
+    with open(os.path.join(ROOT, "tools", "carddata", c["chart"]["prices"])) as fh:
+        return [(r["date"], float(r["close"])) for r in csv.DictReader(fh)]
+
+
+def day_mon(iso):
+    d = date.fromisoformat(iso)
+    return f"{d.day} {d:%b}".upper()
+
+
+def case_check(c):
+    """The outcome tiles must agree with the price file: the hit close, the day count, the move."""
+    rows = case_prices(c)
+    closes, dates = dict(rows), [r[0] for r in rows]
+    (cd, cpx), (hd, hpx), pt = c["chart"]["call"], c["chart"]["hit"], c["chart"]["target"]
+    tiles = dict(c["outcome"]["tiles"])
+    assert closes[hd] == hpx and hpx >= pt, f"{c['slug']}: hit close must match the price file and reach the target"
+    assert not any(v >= pt for d, v in rows if cd < d < hd), f"{c['slug']}: the hit date must be the first close at the target"
+    assert str(dates.index(hd) - dates.index(cd)) == tiles["Trading days"], f"{c['slug']}: trading-day count"
+    assert tiles["Close"] == f"{hpx:.2f}" and tiles["Move from call"] == f"+{(hpx / cpx - 1) * 100:.1f}%", f"{c['slug']}: tiles"
+    return rows, dates.index(hd) - dates.index(cd)
+
+
+def case_chart(c):
+    """Daily close with the call, the target and the hit. Hover data rides in a JSON script tag."""
+    ch = c["chart"]
+    rows, days = case_check(c)
+    (cd, cpx), (hd, hpx), pt = ch["call"], ch["hit"], ch["target"]
+    W, H, L, R, T, B = 1000, 340, 48, 96, 22, 34
+    pw, ph = W - L - R, H - T - B
+    y0, y1 = ch["y"]
+    start, end = date(int(rows[0][0][:4]), 1, 1), date.fromisoformat(ch["horizon_end"])
+    span = (end - start).days
+    X = lambda s: L + (date.fromisoformat(s) - start).days / span * pw
+    Y = lambda v: T + (y1 - v) / (y1 - y0) * ph
+    o = [f'<svg class="cc" viewBox="0 0 {W} {H}" role="img" aria-labelledby="cc-t-{c["slug"]}" data-l="{L}" data-pw="{pw}" '
+         f'data-t="{T}" data-ph="{ph}" data-y0="{y0}" data-y1="{y1}" data-start="{start.isoformat()}" data-span="{span}" data-w="{W}">'
+         f'<title id="cc-t-{c["slug"]}">{e(ch["caption"])}</title>']
+    o.append(f'<rect class="band" x="{X(cd):.1f}" y="{T}" width="{L + pw - X(cd):.1f}" height="{ph}"/>')
+    for v in ch["ticks"]:
+        o.append(f'<line class="grid" x1="{L}" x2="{L + pw}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>'
+                 f'<text x="{L - 8}" y="{Y(v) + 4:.1f}" text-anchor="end">{v}</text>')
+    for m in range(1, 13):
+        d1 = date(start.year, m, 1)
+        o.append(f'<text x="{X(d1.isoformat()) + 2:.1f}" y="{H - 10}">{d1:%b}</text>'.replace(f">{d1:%b}<", f">{d1:%b}<".upper()))
+    o.append(f'<text class="bandlbl" x="{L + pw - 8}" y="{T + 16}" text-anchor="end">{"12-month horizon to " + f"{end:%b %Y}"}</text>'
+             .replace(f"12-month horizon to {end:%b %Y}", f"12-MONTH HORIZON TO {end:%b %Y}".upper()))
+    o.append(f'<line class="tgt" x1="{X(cd):.1f}" x2="{L + pw}" y1="{Y(pt):.1f}" y2="{Y(pt):.1f}"/>'
+             f'<text class="mk strong" x="{L + pw + 8}" y="{Y(pt) + 4:.1f}">PT {pt:.2f}</text>')
+    o.append('<polyline class="line" points="' + " ".join(f"{X(d):.1f},{Y(v):.1f}" for d, v in rows) + '"/>')
+    cx, cy = X(cd), Y(cpx)
+    ly = Y(y1 - 50)
+    o.append(f'<line class="cl" x1="{cx:.1f}" x2="{cx:.1f}" y1="{T}" y2="{T + ph}"/><circle class="dot-call" cx="{cx:.1f}" cy="{cy:.1f}" r="5"/>'
+             f'<text class="mk strong" x="{cx - 10:.1f}" y="{ly:.1f}" text-anchor="end">CALL {day_mon(cd)}</text>'
+             f'<text class="ink" x="{cx - 10:.1f}" y="{ly + 16:.1f}" text-anchor="end">{e(c["rating"])} AT {cpx:.2f}</text>')
+    hx, hy = X(hd), Y(hpx)
+    o.append(f'<circle class="dot-hit" cx="{hx:.1f}" cy="{hy:.1f}" r="6.5"/>'
+             f'<text class="hit strong" x="{hx + 13:.1f}" y="{hy - 14:.1f}">TARGET HIT {day_mon(hd)}</text>'
+             f'<text class="ink" x="{hx + 13:.1f}" y="{hy + 2:.1f}">CLOSE {hpx:.2f}, DAY {days}</text>')
+    o.append(f'<line class="xh" x1="0" x2="0" y1="{T}" y2="{T + ph}" visibility="hidden"/><circle class="xd" r="4.5" visibility="hidden"/>'
+             f'<rect class="hit-area" x="{L}" y="{T}" width="{pw}" height="{ph}"/></svg>')
+    data = json.dumps([[d, v] for d, v in rows], separators=(",", ":"))
+    return "".join(o) + f'<script type="application/json" class="cc-data">{data}</script>'
+
+
+def valuation_svg(c):
+    vals, (_, spot), pt, (_, hit) = c["valuation"], c["chart"]["call"], c["chart"]["target"], c["chart"]["hit"]
+    W, L, R, T, rowh = 1000, 290, 36, 40, 34
+    H = T + rowh * len(vals) + 22
+    lo = 25 * int(min([v for _, v in vals] + [spot]) // 25)
+    hi = 25 * (int(max(hit, pt) // 25) + 1)
+    X = lambda v: L + (v - lo) / (hi - lo) * (W - L - R)
+    o = [f'<svg class="cc vp" viewBox="0 0 {W} {H}" role="img" aria-label="{len(vals)} valuation methods against the spot price, the target and the hit">']
+    for v in range(lo, hi + 1, 25):
+        o.append(f'<text x="{X(v):.1f}" y="16" text-anchor="middle">{v}</text>')
+    for i, (name, v) in enumerate(vals):
+        y = T + rowh * i + 8
+        o.append(f'<line class="grid" x1="{L}" x2="{W - R}" y1="{y}" y2="{y}"/>'
+                 f'<text class="name" x="{L - 16}" y="{y + 5}" text-anchor="end">{e(name)}</text>')
+    for v, cls, tcls, lab, anc in ((spot, "ref", "", f"SPOT {spot:.2f}", "start"), (pt, "tgt", "mk strong", f"PT {pt:.0f}", "end"),
+                                   (hit, "refh", "hit strong", f"HIT {hit:.2f}", "start")):
+        o.append(f'<line class="{cls}" x1="{X(v):.1f}" x2="{X(v):.1f}" y1="26" y2="{H - 18}"/>'
+                 f'<text class="{tcls}" x="{X(v) + (6 if anc == "start" else -6):.1f}" y="{H - 4}" text-anchor="{anc}">{lab}</text>')
+    for i, (name, v) in enumerate(vals):
+        y = T + rowh * i + 8
+        o.append(f'<circle class="vdot" cx="{X(v):.1f}" cy="{y}" r="6"><title>{e(name)}: {v}</title></circle>'
+                 f'<text class="ink" x="{X(v) + 12:.1f}" y="{y + 4}">{v}</text>')
+    return "".join(o) + "</svg>"
+
+
+def outcome_panel(c):
+    o = c["outcome"]
+    tiles = "".join(f'<div><span class="ot-l">{e(l)}</span><span class="ot-v">{e(v)}</span></div>' for l, v in o["tiles"])
+    return f"""<aside class="outcome" aria-label="Outcome">
+        <div class="oh"><span class="olbl">Outcome</span><span class="chip chip-hit">{CHECK} {e(o["status"])}</span></div>
+        <div class="odate">{e(o["date"])}</div>
+        <div class="otiles">{tiles}</div>
+        <p class="onote">{e(o["note"])}</p>
+      </aside>"""
+
+
+def case_card(c):
+    o = c["outcome"]
+    return f"""<article class="card z-projects case-card">
+  <div class="card-body">
+    <div class="card-meta"><span class="chip chip-plain">Case study</span><span class="tcode">{e(c["code"])}</span><span class="mono">{e(c["ticker"])}</span></div>
+    <h3><a href="/projects/{c["slug"]}">{e(c["name"])}</a></h3>
+    <p>{e(c["card"])}</p>
+    <div class="card-links"><a href="/projects/{c["slug"]}">See the case</a><a href="{c["report"]}">Report (PDF)</a></div>
+  </div>
+  <div class="case-card-out">
+    <span class="chip chip-hit">{CHECK} {e(o["status"])}</span>
+    <span class="cco-v">{e(dict(o["tiles"])["Close"])}</span>
+    <span class="cco-l">close on {e(o["date"])}, against a {e(c["target"])} target</span>
+  </div>
+</article>"""
+
+
+def case_shelf():
+    rows = [(f'/projects/{c["slug"]}', c["shelf"]["date"], c["code"], c["short"], c["shelf"]["sub"], c["shelf"]["call"],
+             c["shelf"]["what"], c["shelf"]["status"]) for c in C.CASES]
+    rows += [(None, b["date"], b["code"], b["short"], b["sub"], b["call"], b["what"], b["status"]) for b in C.BRIEFS]
+    rows.sort(key=lambda r: datetime.datetime.strptime(r[1], "%d %b %Y"), reverse=True)
+    trs = []
+    for href, d, code, name, sub, call, what, st in rows:
+        nm = f'<a href="{href}">{e(name)}</a>' if href else f"<span>{e(name)}</span>"
+        trs.append(f'<tr><td class="sd">{e(d)}</td><td><span class="tcode">{e(code)}</span></td><td class="sn">{nm}<small>{e(sub)}</small></td>'
+                   f'<td class="sm">{e(call)}</td><td class="sm">{e(what)}</td><td><span class="chip chip-hit">{CHECK} {e(st)}</span></td></tr>')
+    return ('<div class="shelf-wrap"><table class="shelf"><thead><tr><th>Date</th><th aria-label="Type"></th><th>Case</th>'
+            f'<th>Call</th><th>What happened</th><th>Status</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
+
+
+def page_case(c):
+    chips = "".join(f'<span class="tchip">{e(x)}</span>' for x in c["chips"])
+    thesis = "".join(f'<li><span class="n">0{i}</span><p><strong>{e(a)}</strong> {e(b)}</p></li>' for i, (a, b) in enumerate(c["thesis"], 1))
+    risks = "".join(f'<tr><td>{e(n)}</td><td>{e(p)}</td><td>{e(i)}</td></tr>' for n, p, i in c["risks"])
+    mine = "".join(f"<p>{e(x)}</p>" for x in c["my_part"])
+    related = "".join(any_card(r) for r in c["related"])
+    body = f"""
+<section class="paper-head">
+  <div class="wrap case-head">
+    <p class="crumbs"><a href="/projects">Projects</a> / <a href="/projects#cases">Case studies</a> / {e(c["short"])}</p>
+    <div class="tband"><span class="tcode">{e(c["code"])}</span><span class="ttk">{e(c["ticker"])}</span><span class="tiss">{e(c["issuer"])}</span><span class="tsp"></span>{chips}</div>
+    <div class="case-hero">
+      <div class="call">
+        <p class="kicker">The call</p>
+        <p class="callrow"><span class="rating">{e(c["rating"])}</span><span class="ptbig">PT {e(c["target"])}</span></p>
+        <p class="callline">{e(c["call_line"])}</p>
+        <h1>{e(c["title"])}</h1>
+        <p class="lede">{e(c["lede"])}</p>
+        <div class="actions"><a class="btn btn-primary" href="{c["report"]}">{ICON["pdf"]} Read the report</a><a class="btn" href="{c["github"]}">{ICON["code"]} Code and model on GitHub</a></div>
+      </div>
+      {outcome_panel(c)}
+    </div>
+  </div>
+</section>
+<section class="case-body">
+  <div class="wrap">
+    <div class="cpanel"><div class="cph"><span>Price, {c["chart"]["call"][0][:4]}, daily close, USD</span><span class="cph-r">Hover for values</span></div>
+      <div class="cpb case-chart">{case_chart(c)}<div class="cc-tip" hidden></div></div>
+      <p class="cpcap">{e(c["chart"]["caption"])}</p></div>
+    <div class="cgrid">
+      <div class="cpanel"><div class="cph"><span><b>01</b>Thesis</span></div><div class="cpb"><ol class="cthesis">{thesis}</ol></div></div>
+      <div class="cpanel"><div class="cph"><span><b>02</b>What we said could break it</span></div><div class="cpb">
+        <table class="ctable"><thead><tr><th>Risk we named</th><th>Probability</th><th>Impact</th></tr></thead><tbody>{risks}</tbody></table></div></div>
+    </div>
+    <div class="cpanel"><div class="cph"><span><b>03</b>Valuation, {len(c["valuation"])} methods</span><span class="cph-r">{e(c["valuation_note"])}</span></div>
+      <div class="cpb case-chart">{valuation_svg(c)}</div></div>
+    <div class="cgrid">
+      <div class="cpanel"><div class="cph"><span><b>04</b>My part</span></div><div class="cpb cmine"><p class="cbyline">{e(c["byline"])}</p>{mine}</div></div>
+      <div class="cpanel"><div class="cph"><span><b>05</b>Files</span></div><div class="cpb cfiles">
+        <a href="{c["report"]}"><span class="fk">PDF</span>{e(c["report_label"])}</a>
+        <a href="{c["github"]}"><span class="fk">GH</span>Code, Excel model and data on GitHub</a></div></div>
+    </div>
+    <p class="cdisc">{e(c["disclaimer"])}</p>
+{author_box()}
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">Related</p><h2>Related work</h2></div></div>
+    <div class="grid-2">{related}</div>
+  </div>
+</section>
+"""
+    return layout(f"/projects/{c['slug']}", f"{c['short']}: Tanishk Yadav", c["card"], body,
+                  og_image=f"/assets/img/og/{c['slug']}.png", active="Projects")
 
 
 def page_thesis():
@@ -940,13 +1163,15 @@ def main():
     pages["projects.html"] = page_projects_index()
     for pr in C.PROJECTS:
         pages[f"projects/{pr['slug']}.html"] = page_project(pr)
+    for c in C.CASES:
+        pages[f"projects/{c['slug']}.html"] = page_case(c)
     for rel, text in pages.items():
         for bad in ("—", "–"):
             assert bad not in text, f"dash character in {rel}"
         write(rel, text)
 
     urls = (["/", "/research", "/projects", "/thesis", "/cv", "/writing"] + [f"/research/{p['slug']}" for p in C.PAPERS]
-            + [f"/projects/{pr['slug']}" for pr in C.PROJECTS])
+            + [f"/projects/{c['slug']}" for c in C.CASES] + [f"/projects/{pr['slug']}" for pr in C.PROJECTS])
     today = date.today().isoformat()
     sm = "".join(f"<url><loc>{BASE}{u if u != '/' else '/'}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')

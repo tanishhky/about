@@ -545,6 +545,75 @@ PROJECTS = [
 ]
 SYSTEMS = PROJECTS  # backwards-compatible name
 
+# ---------------------------------------------------------------- case studies
+# A case study makes one call for one situation and shows what happened, judged by the
+# call's own test. Only dated wins go on the shelf; there is never a hit rate or a count,
+# because a count would claim that every call is listed. Prices in a case's chart come
+# from tools/carddata/<prices>; every other number comes from the report as submitted.
+CASES = [
+    {
+        "slug": "avgo",
+        "short": "Broadcom initiation",
+        "name": "Broadcom (AVGO): initiation of coverage",
+        "title": "The $2T AI Compounder: Why Broadcom's Moat Is Wider Than You Think",
+        "code": "EQ",
+        "ticker": "AVGO US",
+        "issuer": "Broadcom Inc · Nasdaq",
+        "chips": ["Initiation, 29 Apr 2026", "FRE-GY 6273, NYU", "Team of 3, lead author"],
+        "rating": "BUY",
+        "target": "475.00",
+        "call_line": "Priced at 399.83 · implied +18.8% · horizon Dec 2026",
+        "byline": "Tanishk Yadav (lead author), with Martin Baretto and Ramana Sriram. Corporate Valuation, New York University, spring 2026.",
+        "lede": "We initiated coverage of Broadcom with a BUY rating and a $475 price target for December 2026. Six valuation methods, a 10,000-path Monte Carlo and a 10-sheet model stand behind that one number.",
+        "outcome": {
+            "status": "Target hit",
+            "date": "2 Jun 2026",
+            "tiles": [("Close", "481.57"), ("Trading days", "23"), ("Move from call", "+20.4%"), ("Horizon left", "7 months")],
+            "note": "Hit inside the December 2026 horizon, at Broadcom's highest close of 2026.",
+        },
+        "chart": {"prices": "avgo_2026.csv", "call": ("2026-04-29", 399.83), "target": 475.0, "hit": ("2026-06-02", 481.57),
+                  "horizon_end": "2026-12-31", "y": (260, 520), "ticks": (300, 350, 400, 450, 500),
+                  "caption": "Broadcom's daily close in 2026, with the call, the target and the day it was reached. Source: Yahoo Finance."},
+        "thesis": [
+            ("The AI franchise is real and the multiple is defensible.",
+             "Six custom-chip customers, at 23 times forward earnings against a peer median of 25.6."),
+            ("Customer concentration is falling.",
+             "Google's TPU is about half of AI revenue today and falls to 35% by FY27 as Anthropic, Meta and OpenAI ramp."),
+            ("Margins are the upside the market had not priced.",
+             "Management now guides a flat 77% gross margin through FY27 as networking reaches 40% of AI revenue."),
+            ("The moat is wider than the market credits.",
+             "An 18-month design lead over Google's in-house effort, and the next-generation 2nm TPU win."),
+            ("Six methods converge.",
+             "Fair value from 401 to 460; the Monte Carlo's right tail sets the target at 475, above the Street median."),
+        ],
+        "valuation": [("Sum of the parts, FY27 EV/EBITDA", 401), ("Comparables, EV/EBITDA 18x", 409),
+                      ("Comparables, forward P/E 22x", 414), ("DCF, five-year free cash flow", 436),
+                      ("Monte Carlo median, 10,000 paths", 456), ("Street median, 11 analysts", 460)],
+        "valuation_note": "The target is anchored on the Monte Carlo mean, 471.",
+        "risks": [("AI bubble revaluation", "35%", "95%"), ("Hyperscaler capex cycle", "45%", "85%"),
+                  ("Customer concentration", "35%", "80%"), ("China export rules", "50%", "55%"),
+                  ("Rack-scale margin mix", "30%", "55%"), ("VMware enterprise churn", "45%", "45%")],
+        "my_part": [
+            "Lead author of the report.",
+            "Wrote the Python valuation engine (DCF, sum of the parts, comparables, Monte Carlo), the 10-sheet Excel model with 258 live formulas, the 12 figures and the LaTeX report; every commit in the repository is mine.",
+        ],
+        "report": "/papers/yadav-2026-broadcom-initiation.pdf",
+        "report_label": "Report, 15 pages (PDF)",
+        "github": "https://github.com/tanishhky/AVGO",
+        "card": "BUY with a $475 target, set at $399.83 on 29 April 2026. Broadcom closed at $481.57 on 2 June, 23 trading days later.",
+        "shelf": {"date": "29 Apr 2026", "sub": "Initiation of coverage, FRE-GY 6273", "call": "BUY · PT 475", "what": "Hit 2 Jun · close 481.57 · day 23", "status": "Target hit"},
+        "disclaimer": "Student research written for FRE-GY 6273 Corporate Valuation at NYU, spring 2026. Not investment advice. Prices are Yahoo Finance daily closes.",
+        "related": ["chronofund", "volatility-managed-factors"],
+    },
+]
+
+# Shelf rows without a page of their own: a real, dated win too small for a full case study.
+BRIEFS = [
+    {"date": "5 Mar 2026", "code": "EQ", "short": "NVIDIA revenue forecast",
+     "sub": "Revenue forecast, FRE-GY 6273 homework",
+     "call": "Q1 FY27 revenue $80.4B", "what": "Actual $81.6B · NVIDIA guided $78.0B", "status": "Closer than guidance"},
+]
+
 # Short links: tanishkyadav.me/<alias> redirects to the project's page.
 SHORT_LINKS = {
     "concentrated-sectors": "/research/concentrated-sectors",
@@ -562,6 +631,8 @@ SHORT_LINKS = {
     "india-state-debt": "/projects/india-state-debt",
     "india-debt": "/projects/india-state-debt",
     "state-debt": "/projects/india-state-debt",
+    "avgo": "/projects/avgo",
+    "broadcom": "/projects/avgo",
 }
 
 # Short tracked forms for LinkedIn text, served as /li/<alias> (see build.py). Every short
