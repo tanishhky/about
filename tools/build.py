@@ -861,6 +861,102 @@ def page_case(c):
                   og_image=f"/assets/img/og/{c['slug']}.png", active="Projects")
 
 
+# ------------------------------------------------------------------ NYC 311 data story
+# A static page over assets/data/nyc311.json (tools/nyc311_data.py). Charts are drawn in the browser by
+# assets/js/nyc311.js so the filters can recut them; every sentence's numbers come from the JSON's
+# "findings", and the claims the prose makes are asserted here before the page is written.
+def nyc311_data():
+    with open(os.path.join(ROOT, "assets", "data", "nyc311.json")) as fh:
+        return json.load(fh)
+
+
+def page_nyc311():
+    D = nyc311_data()
+    f, fams, bors, r = D["findings"], D["families"], D["boroughs"], D["resp"]
+    bx, qn = bors.index("Bronx"), bors.index("Queens")
+    noise, heat = fams.index("Noise"), fams.index("Heat & Hot Water")
+    # the claims in the "how fast" panel
+    assert abs(r["fam_bor"][noise][bx] - r["fam_bor"][noise][qn]) < 0.25, "noise closes in about the same time"
+    assert r["fam_bor"][heat][bx] < r["fam_bor"][heat][qn], "heat closes faster in the Bronx"
+    assert f["bronx_median_h"] > 3 * f["queens_median_h"]
+    gap = f["bronx_median_h"] - f["queens_median_h"]
+    assert f["bronx_median_h"] - f["bronx_median_at_queens_mix_h"] > 0.5 * gap, "mix explains most of the gap"
+    others = [x for i, x in enumerate(f["seasonal_ratio"]) if i != heat]
+    assert max(others) < 3 < f["seasonal_ratio"][heat], "only heat swings more than 3x"
+    go = lambda name, label: f'<button type="button" class="fgo" data-go-fam="{fams.index(name)}">{e(label)}</button>'
+    pct = lambda x: f"{x * 100:.0f}%"
+    mb = D["mb"]
+    tot = [[sum(mb[0][i][j]) + sum(mb[1][i][j]) for j in range(len(bors))] for i in range(len(fams))]
+    order = sorted(range(len(fams)), key=lambda i: -sum(tot[i]))
+    table = "".join(f'<tr><td>{e(fams[i])}</td>' + "".join(f"<td>{tot[i][j]:,}</td>" for j in range(len(bors)))
+                    + f"<td>{sum(tot[i]):,}</td></tr>" for i in order)
+    fam_chips = "".join(f'<button type="button" class="fchip" data-fam="{i}" aria-pressed="false">{e(x)}</button>' for i, x in enumerate(fams))
+    bor_chips = "".join(f'<button type="button" class="fchip" data-bor="{j}" aria-pressed="false">{e(x)}</button>' for j, x in enumerate(bors))
+    tiles = [("Requests", f"{f['rows']:,}"), ("Complaint types", str(f["types"])), ("Agencies", str(f["agencies"])), ("ZIP codes", str(f["zips"]))]
+    tiles_html = "".join(f'<div><span class="ot-l">{e(l)}</span><span class="ot-v">{e(v)}</span></div>' for l, v in tiles)
+
+    def panel(n, title, finding, chart_id, note="", extra=""):
+        fnd = f'<p class="find"><span>Finding</span>{finding}</p>' if finding else ""
+        nt = f'<p class="cpcap">{note}</p>' if note else ""
+        return (f'<div class="cpanel"><div class="cph"><span><b>{n:02d}</b>{e(title)}</span><span class="cph-r" data-for="{chart_id}"></span></div>'
+                f'<div class="cpb">{fnd}<div class="case-chart" id="{chart_id}"><div class="cc-tip" hidden></div></div>{extra}</div>{nt}</div>')
+
+    body = f"""
+<section class="paper-head">
+  <div class="wrap case-head">
+    <p class="crumbs"><a href="/projects">Projects</a> / <a href="/projects#data">Data and visualization</a> / NYC 311</p>
+    <div class="tband"><span class="tcode">DATA</span><span class="ttk">NYC 311</span><span class="tiss">Calendar 2024 · NYC Open Data</span><span class="tsp"></span><span class="tchip">FRE-GY 6191, NYU</span><span class="tchip">pandas, Plotly Dash</span></div>
+    <div class="case-hero">
+      <div class="call">
+        <p class="kicker">Data story</p>
+        <h1 class="story-h1">What New York asked 311 for in 2024</h1>
+        <p class="lede">Every service request New Yorkers filed with 311 in 2024: {f['rows']:,} of them, across {f['types']} complaint types and {f['agencies']} city agencies. I grouped them into nine families you can hold in your head and read them four ways: what, when, where and how fast.</p>
+        <div class="actions"><a class="btn btn-primary" href="#explore">Explore the data</a><a class="btn" href="#method">How it was built</a></div>
+      </div>
+      <aside class="outcome neutral" aria-label="The data">
+        <div class="oh"><span class="olbl">The data</span><span class="chip chip-plain">2024</span></div>
+        <div class="otiles">{tiles_html}</div>
+        <p class="onote">{pct(f['closed_share'])} of requests have a usable close time. One Bronx coordinate with {f['burst_rows']:,} reports is set aside; the switch below puts it back.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="case-body" id="explore">
+  <div class="wrap" id="nyc311" data-src="{versioned("/assets/data/nyc311.json")}">
+    <div class="fbar" role="group" aria-label="Filters">
+      <div class="frow"><span class="flbl">Family</span><button type="button" class="fchip" data-fam="-1" aria-pressed="true">All</button>{fam_chips}</div>
+      <div class="frow"><span class="flbl">Borough</span><button type="button" class="fchip" data-bor="-1" aria-pressed="true">All</button>{bor_chips}
+        <label class="fswitch"><input type="checkbox" id="f-burst"> Include the Bronx burst</label></div>
+      <p class="fsum" id="f-sum" aria-live="polite"></p>
+    </div>
+    {panel(1, "What people asked for", f"{e(f['busiest_family'])} is the biggest family, with {pct(f['busiest_family_share'])} of all requests. Click a bar to filter every chart below.", "c-what",
+           extra='<details class="cite"><summary>Requests by family and borough (table)</summary><div class="tbl-wrap"><table class="ctable dtable"><thead><tr><th>Family</th>'
+                 + "".join(f"<th>{e(b)}</th>" for b in bors) + f'<th>Total</th></tr></thead><tbody>{table}</tbody></table></div></details>')}
+    {panel(2, "When in the year", f"Heat and hot water complaints in December run {f['heat_dec_aug']}x August. No other family moves more than 3x between its busiest and quietest month. " + go("Heat & Hot Water", "Show heat only"), "c-month")}
+    {panel(3, "When in the week", f"{pct(f['noise_night_share'])} of noise complaints come in between 10pm and 4am. Weekends carry {pct(f['noise_weekend_share'])} of noise, against {pct(f['all_weekend_share'])} of all requests. " + go("Noise", "Show noise only"), "c-week")}
+    {panel(4, "Where", f"The Bronx files {pct(f['bronx_share_all'])} of the city's requests but {pct(f['bronx_share_heat'])} of its heat and hot water complaints and {pct(f['bronx_share_housing'])} of its housing repairs. " + go("Heat & Hot Water", "Map heat"), "c-map", note="Each square is about 650 metres across; the stronger the color, the more requests (log scale). The map shows all five boroughs whatever the borough filter says.")}
+    {panel(5, "How fast it gets closed", f"The Bronx's median request takes {f['bronx_median_h']:.1f} hours to close, Queens' {f['queens_median_h']:.1f}. Most of the gap is what each borough reports: {pct(f['bronx_heat_housing_share'])} of Bronx requests are heat or housing repairs, which take days, against {pct(f['queens_heat_housing_share'])} in Queens. Give the Bronx Queens' mix of requests and its median falls to {f['bronx_median_at_queens_mix_h']:.1f} hours. Like for like, noise takes about an hour in both, and heat closes faster in the Bronx.", "c-speed",
+           note="Median hours from opening to closing, on a log scale. Requests that never closed are left out.")}
+    {panel(6, "Every ZIP code", f"A busier ZIP does not wait longer. Across the {f['zips_shown']} ZIPs with at least 500 requests, the rank correlation between volume and median wait is {f['zip_rank_corr']:.2f}.", "c-zip",
+           note="Each dot is a ZIP code; hover for its biggest complaint. Both axes are on a log scale.")}
+    {panel(7, "A data problem worth catching", f"{f['burst_rows']:,} residential-noise reports came from a single Bronx coordinate: {pct(f['burst_share_of_noise'])} of all noise complaints. {f['burst_mobile_share'] * 100:.2f}% came through the mobile app and {pct(f['burst_from_sept_share'])} arrived from September on, up to {f['burst_max_day']:,} in one day. The data does not say why, so every chart leaves it out until you switch it on.", "c-burst",
+           note="Daily reports from that one coordinate, 2024.")}
+    <div class="cpanel" id="method"><div class="cph"><span><b>08</b>How it was built</span></div><div class="cpb cmine">
+      <p class="cbyline">Final project for FRE-GY 6191, Financial Technology Visualization Lab, New York University, fall 2026.</p>
+      <p>Source: {e(D['source'])}. {f['rows']:,} rows after dropping requests with no borough.</p>
+      <p>The 196 complaint types fold into nine families by complaint type and the agency that handles it. Close times come from the created and closed timestamps; a close before the open is treated as missing.</p>
+      <p>The course version is a Jupyter notebook with 12 exploratory graphics and a six-chart Plotly Dash app. This page redraws the same tables as plain SVG, so it loads instantly and needs no server.</p>
+    </div></div>
+{author_box()}
+  </div>
+</section>
+"""
+    js = f'<script src="{versioned("/assets/js/nyc311.js")}" defer></script>'
+    return layout("/projects/nyc-311", "NYC 311 in 2024: Tanishk Yadav",
+                  f"{f['rows']:,} NYC 311 service requests from 2024, read four ways: what, when, where and how fast.",
+                  body, og_image="/assets/img/og/nyc-311.png", active="Projects", extra_head=js)
+
+
 def page_thesis():
     T = C.THESIS
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in T["pillars"])
@@ -1165,13 +1261,14 @@ def main():
         pages[f"projects/{pr['slug']}.html"] = page_project(pr)
     for c in C.CASES:
         pages[f"projects/{c['slug']}.html"] = page_case(c)
+    pages["projects/nyc-311.html"] = page_nyc311()
     for rel, text in pages.items():
         for bad in ("—", "–"):
             assert bad not in text, f"dash character in {rel}"
         write(rel, text)
 
     urls = (["/", "/research", "/projects", "/thesis", "/cv", "/writing"] + [f"/research/{p['slug']}" for p in C.PAPERS]
-            + [f"/projects/{c['slug']}" for c in C.CASES] + [f"/projects/{pr['slug']}" for pr in C.PROJECTS])
+            + [f"/projects/{c['slug']}" for c in C.CASES] + ["/projects/nyc-311"] + [f"/projects/{pr['slug']}" for pr in C.PROJECTS])
     today = date.today().isoformat()
     sm = "".join(f"<url><loc>{BASE}{u if u != '/' else '/'}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')

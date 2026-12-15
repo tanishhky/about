@@ -137,6 +137,34 @@ def case_chart(c):
             f'{date.fromisoformat(cd).day} {date.fromisoformat(cd):%b}, target {pt:.0f} by {end:%b %Y}</div>{"".join(o)}</div>')
 
 
+def nyc311_chart():
+    """Right panel for the NYC 311 story: heat and hot water complaints by month, the finding the card states."""
+    import json
+    with open(os.path.join(ROOT, "assets", "data", "nyc311.json")) as fh:
+        D = json.load(fh)
+    i = D["families"].index("Heat & Hot Water")
+    v = [sum(D["mb"][0][i][j][m] for j in range(len(D["boroughs"]))) for m in range(12)]
+    f = D["findings"]
+    lt = PAL.PALETTES[PAL.ROOMS["projects"]]["light"]
+    ink2, rule, key = lt["figInk2"], lt["rule"], SERIES["projects"][0]
+    W, H, L, R, T, B = 468, 388, 54, 10, 30, 30
+    top = 100000 * (max(v) // 100000 + 1)
+    cw = (W - L - R) / 12
+    o = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" style="font-family:JetBrains Mono,monospace">']
+    for t in range(0, top + 1, top // 4):
+        y = T + (H - T - B) * (1 - t / top)
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}" stroke="{rule}"/>'
+                 f'<text x="{L - 8}" y="{y + 5:.1f}" text-anchor="end" font-size="14" fill="{ink2}">{f"{t // 1000}k" if t else "0"}</text>')
+    for m, x in enumerate(v):
+        h = (H - T - B) * x / top
+        o.append(f'<rect x="{L + m * cw + cw * .14:.1f}" y="{H - B - h:.1f}" width="{cw * .72:.1f}" height="{max(h, 1.5):.1f}" rx="3" fill="{key}"/>')
+    for m, lab in ((0, "JAN"), (3, "APR"), (6, "JUL"), (9, "OCT")):
+        o.append(f'<text x="{L + m * cw + 2:.1f}" y="{H - 8}" font-size="14" fill="{ink2}">{lab}</text>')
+    o.append("</svg>")
+    return (f'<div class="r chart"><div class="ct">December runs {f["heat_dec_aug"]:.0f}x August</div>'
+            f'<div class="cs">Heat and hot water complaints to NYC 311 by month, 2024</div>{"".join(o)}</div>')
+
+
 def chart_captions():
     with open(os.path.join(ROOT, "tools", "carddata", "facts.json")) as fh:
         f = json.load(fh)
@@ -181,6 +209,9 @@ def main():
     for c in C.CASES:
         chip_html = f'<span class="chip ssrn">\u2713 {html.escape(c["outcome"]["status"])}, {html.escape(c["outcome"]["date"])}</span>'
         shoot(page("projects", chip_html, f'{c["short"]}: {c["rating"]}, target {c["chart"]["target"]:.0f}', c["card"], case_chart(c)), c["slug"])
+    D311 = __import__("json").load(open(os.path.join(ROOT, "assets", "data", "nyc311.json")))["findings"]
+    shoot(page("projects", '<span class="chip">Data story, NYC Open Data</span>', "What New York asked 311 for in 2024",
+               f"{D311['rows']:,} service requests, read four ways: what, when, where and how fast.", nyc311_chart()), "nyc-311")
     for p in C.PAPERS:
         f0 = p["figures"][0][0]
         right = fig(f0) if not f0.startswith("svg:") else chart("research", p["slug"])

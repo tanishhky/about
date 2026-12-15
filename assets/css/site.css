@@ -1007,3 +1007,48 @@ body { background: var(--bg); color: var(--ink); }
   .case-card-out { border-left: 0; border-top: 1px solid var(--rule); }
   .cpb { padding: 16px; }
 }
+
+/* ---------- NYC 311 data story (Projects room): filters, findings, chart marks ----------
+   Single-hue shading uses the room key at varying opacity, so it reads in both modes. */
+.story-h1 { font-size: clamp(30px, 3.6vw, 44px); margin: 6px 0 14px; }
+.outcome.neutral { border-top-color: var(--key); }
+.outcome.neutral .otiles > div:first-child .ot-v { color: var(--ink); }
+.fbar { position: sticky; top: 64px; z-index: 5; display: grid; gap: 10px; padding: 14px 16px; margin-bottom: 20px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--rule); border-radius: var(--radius-sm); }
+.frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.flbl { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); width: 72px; }
+.fchip { font: inherit; font-size: 13.5px; line-height: 1.2; padding: 5px 11px; border-radius: 4px; border: 1px solid var(--rule-2); background: var(--bg); color: var(--ink-2); cursor: pointer; }
+.fchip:hover { border-color: var(--ink-3); color: var(--ink); }
+.fchip[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+.fchip:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.fswitch { margin-left: auto; font-size: 13.5px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.fsum { margin: 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
+.find { margin: 0 0 16px; padding: 10px 14px; border-left: 3px solid var(--key); background: var(--surface-2); border-radius: 0 6px 6px 0; font-size: 15.5px; color: var(--ink); line-height: 1.55; }
+.find span { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mark); margin-bottom: 2px; }
+.cc .hitrow { fill: transparent; }
+.cc .name { font-family: var(--sans); font-size: 14px; fill: var(--ink-2); }
+.cc .name.sel { fill: var(--ink); font-weight: 600; }
+.cc .val { fill: var(--ink-2); }
+.cc .bar .bfill { fill: var(--ink-3); }
+.cc .bar:hover .bfill { fill: var(--ink-2); }
+.cc .bar.on .bfill { fill: var(--key); }
+.cc .bar.off .bfill { opacity: 0.4; }
+.cc .col { fill: var(--key); }
+.cc .heat { fill: var(--key); }
+.cc.map { min-width: 0; max-width: 780px; margin: 0 auto; }
+.cc .ring { fill: none; stroke: var(--mark); stroke-width: 2.5; }
+.cc .dot-focus { fill: var(--key); stroke: var(--surface); stroke-width: 2; }
+.cc .dot-other { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.cc .dot-rest { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; }
+.cc .link { stroke: var(--rule-2); stroke-width: 2; }
+.cc .zdot { fill: var(--ink-3); fill-opacity: 0.75; stroke: var(--surface); stroke-width: 1; }
+.cc .zdot.on { fill: var(--key); fill-opacity: 1; }
+.cc .zdot.off { fill-opacity: 0.22; }
+.cpanel details.cite { margin-top: 16px; }
+.tbl-wrap { overflow-x: auto; padding: 12px 18px 14px; }
+.dtable th + th, .dtable td + td { width: auto; white-space: nowrap; padding-left: 14px; }
+@media (max-width: 720px) { .fbar { position: static; } .flbl { width: 100%; } .fswitch { margin-left: 0; } }
+.find .fgo { font: inherit; font-size: 13px; font-family: var(--mono); margin-left: 6px; padding: 2px 9px; border-radius: 4px; border: 1px solid var(--key); background: transparent; color: var(--mark); cursor: pointer; white-space: nowrap; }
+.find .fgo:hover { background: var(--key); color: var(--surface); }
+.cc .sm .name { font-size: 15px; fill: var(--ink); }
+.cc .sm:hover .col { opacity: 0.85; }
+.cc.map { max-width: 620px; }
