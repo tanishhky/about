@@ -84,8 +84,8 @@ def chart_captions():
                      "fitted by PinSight"),
         "driftedge": ("No evidence, no position",
                       "Entry at 35c, target 60c, stop 20c. DriftEdge's own estimator and sizer on hypothetical trades"),
-        "regime-detection": ("Maximum drawdown, calibration unchanged",
-                             "Cross-asset test from the paper: the SPY calibration applied as is"),
+        "regime-detection": ("Traded on what it knew",
+                             "Sharpe ratio, 2009 to 2025, with the timing fixed: the overlay against a constant mix at its 39% average exposure, and SPY"),
         "india-state-debt": ("Growth against the cost of debt",
                              "India's 28 states combined, FY2012-13 to FY2023-24: nominal GSDP growth and the effective "
                              "interest rate on debt. RBI data"),
