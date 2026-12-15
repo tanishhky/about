@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import content as C  # noqa: E402
 import palettes as PAL  # noqa: E402
 
-VERSION = "20261215"
+VERSION = "20261215b"
 S = C.SITE
 BASE = S["base"]
 
@@ -61,7 +61,15 @@ def versioned(asset):
         return f"{asset}?v={hashlib.sha256(fh.read()).hexdigest()[:10]}"
 
 
-def layout(path, title, description, body, og_image="/assets/img/og/home.png", og_type="website", extra_head="", active=None):
+def ga_tags():
+    return f"""<script>try{{var q=location.search;if(/[?&]notrack=1(&|$)/.test(q))localStorage.setItem("notrack","1");if(/[?&]notrack=0(&|$)/.test(q))localStorage.removeItem("notrack");if(localStorage.getItem("notrack")==="1")window["ga-disable-{S["ga"]}"]=true}}catch(e){{}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={S["ga"]}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{S["ga"]}");</script>
+"""
+
+
+def layout(path, title, description, body, og_image="/assets/img/og/home.png", og_type="website", extra_head="", active=None,
+           analytics=True):
     url = BASE + (path if path != "/" else "/")
     room = PAL.room_of(active)
     band = PAL.PALETTES[PAL.ROOMS[room]]["mast"]["bg"]
@@ -94,10 +102,7 @@ def layout(path, title, description, body, og_image="/assets/img/og/home.png", o
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v={VERSION}">
 <script>try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
-{extra_head}<script>try{{var q=location.search;if(/[?&]notrack=1(&|$)/.test(q))localStorage.setItem("notrack","1");if(/[?&]notrack=0(&|$)/.test(q))localStorage.removeItem("notrack");if(localStorage.getItem("notrack")==="1")window["ga-disable-{S["ga"]}"]=true}}catch(e){{}}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id={S["ga"]}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{S["ga"]}");</script>
-</head>
+{extra_head}{ga_tags() if analytics else ""}</head>
 <body class="z-{room}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header mast z-{room}">
@@ -785,6 +790,133 @@ def page_404():
 
 
 # ------------------------------------------------------------------ write
+SHARE_VIA = ["LinkedIn", "Email", "WhatsApp", "Text", "In person"]
+SHARE_JS = """
+(function () {
+  var K = "share-key", API = "/api/share";
+  var $ = function (id) { return document.getElementById(id); };
+  function get() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  function put(v) { try { if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch (e) {} }
+  // This device is Tanishk's: stop counting its visits anywhere on the site.
+  try { localStorage.setItem("notrack", "1"); } catch (e) {}
+  var m = location.hash.match(/[#&]k=([^&]+)/);
+  if (m) { put(decodeURIComponent(m[1])); history.replaceState(null, "", location.pathname); }
+  function show(id, on) { $(id).hidden = !on; }
+  function say(id, t) { $(id).textContent = t || ""; show(id, !!t); }
+  function call(method, body) {
+    return fetch(API, { method: method, cache: "no-store",
+      headers: { "Authorization": "Bearer " + get(), "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); },
+            function () { return { status: 0, error: "No connection." }; });
+  }
+  function copy(text, btn) {
+    var done = function () { var old = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = old; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () {}); return; }
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta);
+  }
+  function lock(msg) { put(""); show("form", false); show("made", false); show("keybox", true); say("keyerr", msg); }
+  function render(list) {
+    var ul = $("list"); ul.textContent = "";
+    list.forEach(function (s) {
+      var li = document.createElement("li"), b = document.createElement("b"), meta = document.createElement("span"), row = document.createElement("div");
+      b.textContent = s.who; meta.className = "sub"; meta.textContent = [s.via, s.created].filter(Boolean).join(", ");
+      row.className = "pages";
+      s.pages.split("; ").forEach(function (p) {
+        var c = document.createElement("button"); c.type = "button"; c.className = "chip chip-plain"; c.textContent = p;
+        c.title = "Copy this link"; c.addEventListener("click", function () { copy(s.url + (p === "/" ? "" : p), c); });
+        row.appendChild(c);
+      });
+      li.appendChild(b); li.appendChild(meta); li.appendChild(row); ul.appendChild(li);
+    });
+    show("made", list.length > 0);
+  }
+  function refresh() {
+    return call("GET").then(function (j) {
+      if (j.status === 401) return lock("That passphrase did not work.");
+      show("keybox", false); show("form", true);
+      if (j.status !== 200) return say("err", j.error || "Could not load your links.");
+      render(j.shares || []);
+    });
+  }
+  $("savekey").addEventListener("click", function () { put($("key").value.trim()); say("keyerr", ""); refresh(); });
+  $("key").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("savekey").click(); } });
+  $("forget").addEventListener("click", function () { lock(""); });
+  $("copy").addEventListener("click", function () { copy($("link").textContent, $("copy")); });
+  if (navigator.share) { show("share", true); $("share").addEventListener("click", function () { navigator.share({ url: $("link").textContent }).catch(function () {}); }); }
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault(); say("err", ""); show("result", false);
+    var via = document.querySelector("input[name=via]:checked");
+    $("make").disabled = true;
+    call("POST", { who: $("who").value, page: $("page").value, via: via ? via.value : "" }).then(function (j) {
+      $("make").disabled = false;
+      if (j.status === 401) return lock("That passphrase did not work.");
+      if (j.status !== 200) return say("err", j.error || "Something went wrong.");
+      $("link").textContent = j.url;
+      say("note", j.reused ? "Same code this person already has, so everything they open stays together." : "New code for this person.");
+      show("result", true); refresh();
+    });
+  });
+  if (get()) refresh(); else show("keybox", true);
+})();
+"""
+
+
+def share_options():
+    """(group, [(label, value)]): value is the part after /s/<code>; a LinkedIn alias where there is one."""
+    alias = lambda path: next(("/" + a for a, d in C.LINKEDIN_TEXT_LINKS.items() if d == path), path)
+    return [
+        ("Pages", [("Home", ""), ("Research", "/research"), ("Thesis", "/thesis"), ("Projects", "/projects"),
+                   ("CV", "/cv"), ("Writing", "/writing")]),
+        ("Papers", [(p["short"], alias(f"/research/{p['slug']}")) for p in C.PAPERS]),
+        ("Projects", [(pr["short"], alias(f"/projects/{pr['slug']}")) for pr in C.PROJECTS]),
+    ]
+
+
+def page_share():
+    opts = "".join(f'<optgroup label="{e(g)}">' + "".join(f'<option value="{e(v)}">{e(l)}</option>' for l, v in items) + "</optgroup>"
+                   for g, items in share_options())
+    via = "".join(f'<label><input type="radio" name="via" value="{e(v)}"><span>{e(v)}</span></label>' for v in SHARE_VIA)
+    body = f"""
+<section class="paper-head">
+  <div class="wrap narrow">
+    <p class="kicker">Private</p>
+    <h1>Share the site</h1>
+    <p class="lede" style="margin-top:16px">A link for one person. The traffic report shows whether they opened it and what they read. The link itself names no one.</p>
+  </div>
+</section>
+<section style="padding-top:8px;border-top:0"><div class="wrap narrow">
+  <div class="tool" id="keybox" hidden>
+    <label class="field"><span>Passphrase</span><input type="password" id="key" autocomplete="current-password" placeholder="Once per device"></label>
+    <div class="row"><button class="btn btn-primary" id="savekey" type="button">Unlock</button></div>
+    <p class="err" id="keyerr" role="alert" hidden></p>
+  </div>
+  <form class="tool" id="form" hidden>
+    <label class="field"><span>Who is it for</span><input type="text" id="who" required maxlength="80" placeholder="Alvaro, SMBC" autocomplete="off"></label>
+    <label class="field"><span>Page</span><select id="page">{opts}</select></label>
+    <fieldset class="field"><legend>Sent by</legend><div class="pick">{via}</div></fieldset>
+    <div class="row"><button class="btn btn-primary" type="submit" id="make">Make link</button></div>
+    <div id="result" class="share-result" hidden>
+      <p class="made" id="link"></p>
+      <div class="row"><button class="btn" type="button" id="copy">Copy</button><button class="btn" type="button" id="share" hidden>Share</button></div>
+      <p class="sub" id="note" hidden></p>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </form>
+  <div id="made" class="made-list" hidden>
+    <h2>Links made</h2>
+    <p class="sub">Tap a page to copy that link again.</p>
+    <ul class="shares" id="list"></ul>
+    <p class="sub"><button class="linkish" id="forget" type="button">Lock this device</button></p>
+  </div>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+</div></section>
+<script>{SHARE_JS}</script>"""
+    return layout("/share", "Share the site", "Private tool.", body,
+                  extra_head='<meta name="robots" content="noindex, nofollow">\n', analytics=False)
+
+
 def write(rel, text):
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -801,6 +933,7 @@ def main():
         "writing.html": page_writing(),
         "404.html": page_404(),
         "privacy.html": page_privacy(),
+        "share.html": page_share(),  # private tool: no analytics, noindex, not in the nav or sitemap
     }
     for p in C.PAPERS:
         pages[f"research/{p['slug']}.html"] = page_paper(p)
@@ -848,6 +981,7 @@ def main():
         "headers": [
             {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
             {"source": "/papers/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600"}]},
+            {"source": "/share", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]},
         ],
     }
     write("vercel.json", json.dumps(vercel, indent=2) + "\n")

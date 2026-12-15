@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share the site</title>
+<meta name="description" content="Private tool.">
+<link rel="canonical" href="https://www.tanishkyadav.me/share">
+<meta name="author" content="Tanishk Yadav">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tanishk Yadav">
+<meta property="og:title" content="Share the site">
+<meta property="og:description" content="Private tool.">
+<meta property="og:url" content="https://www.tanishkyadav.me/share">
+<meta property="og:image" content="https://www.tanishkyadav.me/assets/img/og/home.png?v=b540c78ba1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2B4C">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261215b">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="z-research">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header mast z-research">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="/">Tanishk Yadav</a>
+    <nav class="primary-nav" aria-label="Primary"><ul><li><a href="/research" data-room="research">Research</a></li><li><a href="/thesis" data-room="thesis">Thesis</a></li><li><a href="/projects" data-room="projects">Projects</a></li><li><a href="/cv" data-room="press">CV</a></li><li><a href="/writing" data-room="press">Writing</a></li></ul></nav>
+    <div class="nav-actions">
+      <a class="btn btn-small" href="/Tanishk_Yadav_Resume.pdf">Resume</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="paper-head mast z-research">
+  <div class="wrap narrow">
+    <p class="kicker">Private</p>
+    <h1>Share the site</h1>
+    <p class="lede" style="margin-top:16px">A link for one person. The traffic report shows whether they opened it and what they read. The link itself names no one.</p>
+  </div>
+</section>
+<section style="padding-top:8px;border-top:0"><div class="wrap narrow">
+  <div class="tool" id="keybox" hidden>
+    <label class="field"><span>Passphrase</span><input type="password" id="key" autocomplete="current-password" placeholder="Once per device"></label>
+    <div class="row"><button class="btn btn-primary" id="savekey" type="button">Unlock</button></div>
+    <p class="err" id="keyerr" role="alert" hidden></p>
+  </div>
+  <form class="tool" id="form" hidden>
+    <label class="field"><span>Who is it for</span><input type="text" id="who" required maxlength="80" placeholder="Alvaro, SMBC" autocomplete="off"></label>
+    <label class="field"><span>Page</span><select id="page"><optgroup label="Pages"><option value="">Home</option><option value="/research">Research</option><option value="/thesis">Thesis</option><option value="/projects">Projects</option><option value="/cv">CV</option><option value="/writing">Writing</option></optgroup><optgroup label="Papers"><option value="/concentrated-sectors">Too Big to Co-Move</option><option value="/ratewalk">RateWalk: Forecasting Policy Rates</option><option value="/volatility-managed-factors">Calm Months, Crash Months</option><option value="/voledge">VolEdge: The Variance Risk Premium</option><option value="/regime-detection">Multi-Scale Regime Detection</option></optgroup><optgroup label="Projects"><option value="/chronofund">ChronoFund</option><option value="/regime-aware">Regime-Aware Factor Strategy</option><option value="/pinsight">PinSight</option><option value="/driftedge">DriftEdge</option><option value="/india-state-debt">India&#x27;s State Debt</option></optgroup></select></label>
+    <fieldset class="field"><legend>Sent by</legend><div class="pick"><label><input type="radio" name="via" value="LinkedIn"><span>LinkedIn</span></label><label><input type="radio" name="via" value="Email"><span>Email</span></label><label><input type="radio" name="via" value="WhatsApp"><span>WhatsApp</span></label><label><input type="radio" name="via" value="Text"><span>Text</span></label><label><input type="radio" name="via" value="In person"><span>In person</span></label></div></fieldset>
+    <div class="row"><button class="btn btn-primary" type="submit" id="make">Make link</button></div>
+    <div id="result" class="share-result" hidden>
+      <p class="made" id="link"></p>
+      <div class="row"><button class="btn" type="button" id="copy">Copy</button><button class="btn" type="button" id="share" hidden>Share</button></div>
+      <p class="sub" id="note" hidden></p>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </form>
+  <div id="made" class="made-list" hidden>
+    <h2>Links made</h2>
+    <p class="sub">Tap a page to copy that link again.</p>
+    <ul class="shares" id="list"></ul>
+    <p class="sub"><button class="linkish" id="forget" type="button">Lock this device</button></p>
+  </div>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+</div></section>
+<script>
+(function () {
+  var K = "share-key", API = "/api/share";
+  var $ = function (id) { return document.getElementById(id); };
+  function get() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  function put(v) { try { if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch (e) {} }
+  // This device is Tanishk's: stop counting its visits anywhere on the site.
+  try { localStorage.setItem("notrack", "1"); } catch (e) {}
+  var m = location.hash.match(/[#&]k=([^&]+)/);
+  if (m) { put(decodeURIComponent(m[1])); history.replaceState(null, "", location.pathname); }
+  function show(id, on) { $(id).hidden = !on; }
+  function say(id, t) { $(id).textContent = t || ""; show(id, !!t); }
+  function call(method, body) {
+    return fetch(API, { method: method, cache: "no-store",
+      headers: { "Authorization": "Bearer " + get(), "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); },
+            function () { return { status: 0, error: "No connection." }; });
+  }
+  function copy(text, btn) {
+    var done = function () { var old = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = old; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () {}); return; }
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta);
+  }
+  function lock(msg) { put(""); show("form", false); show("made", false); show("keybox", true); say("keyerr", msg); }
+  function render(list) {
+    var ul = $("list"); ul.textContent = "";
+    list.forEach(function (s) {
+      var li = document.createElement("li"), b = document.createElement("b"), meta = document.createElement("span"), row = document.createElement("div");
+      b.textContent = s.who; meta.className = "sub"; meta.textContent = [s.via, s.created].filter(Boolean).join(", ");
+      row.className = "pages";
+      s.pages.split("; ").forEach(function (p) {
+        var c = document.createElement("button"); c.type = "button"; c.className = "chip chip-plain"; c.textContent = p;
+        c.title = "Copy this link"; c.addEventListener("click", function () { copy(s.url + (p === "/" ? "" : p), c); });
+        row.appendChild(c);
+      });
+      li.appendChild(b); li.appendChild(meta); li.appendChild(row); ul.appendChild(li);
+    });
+    show("made", list.length > 0);
+  }
+  function refresh() {
+    return call("GET").then(function (j) {
+      if (j.status === 401) return lock("That passphrase did not work.");
+      show("keybox", false); show("form", true);
+      if (j.status !== 200) return say("err", j.error || "Could not load your links.");
+      render(j.shares || []);
+    });
+  }
+  $("savekey").addEventListener("click", function () { put($("key").value.trim()); say("keyerr", ""); refresh(); });
+  $("key").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("savekey").click(); } });
+  $("forget").addEventListener("click", function () { lock(""); });
+  $("copy").addEventListener("click", function () { copy($("link").textContent, $("copy")); });
+  if (navigator.share) { show("share", true); $("share").addEventListener("click", function () { navigator.share({ url: $("link").textContent }).catch(function () {}); }); }
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault(); say("err", ""); show("result", false);
+    var via = document.querySelector("input[name=via]:checked");
+    $("make").disabled = true;
+    call("POST", { who: $("who").value, page: $("page").value, via: via ? via.value : "" }).then(function (j) {
+      $("make").disabled = false;
+      if (j.status === 401) return lock("That passphrase did not work.");
+      if (j.status !== 200) return say("err", j.error || "Something went wrong.");
+      $("link").textContent = j.url;
+      say("note", j.reused ? "Same code this person already has, so everything they open stays together." : "New code for this person.");
+      show("result", true); refresh();
+    });
+  });
+  if (get()) refresh(); else show("keybox", true);
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>&copy; 2026 Tanishk Yadav. New York, NY.</span>
+    <nav aria-label="Footer">
+      <a href="mailto:tanishkyadav@nyu.edu">Email</a><a href="https://www.linkedin.com/in/tanishkyadav">LinkedIn</a><a href="https://github.com/tanishhky">GitHub</a><a href="https://ssrn.com/author=8715020">SSRN</a><a href="https://scholar.google.com/citations?user=XKyUOj0AAAAJ">Google Scholar</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=20261215b" defer></script>
+</body>
+</html>

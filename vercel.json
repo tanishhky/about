@@ -341,6 +341,15 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/share",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
