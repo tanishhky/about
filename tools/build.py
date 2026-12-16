@@ -1237,7 +1237,7 @@ def share_options():
         ("Pages", [("Home", ""), ("Research", "/research"), ("Thesis", "/thesis"), ("Projects", "/projects"),
                    ("CV", "/cv"), ("Writing", "/writing")]),
         ("Papers", [(p["short"], alias(f"/research/{p['slug']}")) for p in C.PAPERS]),
-        ("Projects", [(c["short"], alias(f"/projects/{c['slug']}")) for c in C.CASES] + [("NYC 311", "/projects/nyc-311")]
+        ("Projects", [(c["short"], alias(f"/projects/{c['slug']}")) for c in C.CASES] + [("NYC 311", alias("/projects/nyc-311"))]
          + [(pr["short"], alias(f"/projects/{pr['slug']}")) for pr in C.PROJECTS]),
     ]
 

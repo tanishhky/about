@@ -632,6 +632,8 @@ SHORT_LINKS = {
     "india-debt": "/projects/india-state-debt",
     "state-debt": "/projects/india-state-debt",
     "avgo": "/projects/avgo",
+    "nyc311": "/projects/nyc-311",
+    "311": "/projects/nyc-311",
     "broadcom": "/projects/avgo",
 }
 

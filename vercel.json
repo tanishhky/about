@@ -123,6 +123,16 @@
       "permanent": false
     },
     {
+      "source": "/nyc311",
+      "destination": "/projects/nyc-311?via=nyc311",
+      "permanent": false
+    },
+    {
+      "source": "/311",
+      "destination": "/projects/nyc-311?via=311",
+      "permanent": false
+    },
+    {
       "source": "/broadcom",
       "destination": "/projects/avgo?via=broadcom",
       "permanent": false
@@ -210,6 +220,16 @@
     {
       "source": "/li/avgo",
       "destination": "/projects/avgo?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=avgo",
+      "permanent": false
+    },
+    {
+      "source": "/li/nyc311",
+      "destination": "/projects/nyc-311?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=nyc311",
+      "permanent": false
+    },
+    {
+      "source": "/li/311",
+      "destination": "/projects/nyc-311?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=311",
       "permanent": false
     },
     {
@@ -320,6 +340,16 @@
     {
       "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/avgo",
       "destination": "/projects/avgo?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=avgo",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/nyc311",
+      "destination": "/projects/nyc-311?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=nyc311",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/311",
+      "destination": "/projects/nyc-311?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=311",
       "permanent": false
     },
     {
