@@ -71,6 +71,56 @@
       page_path: location.pathname
     });
   });
+  // Case-study price charts: a crosshair and the close for the date under the pointer.
+  document.querySelectorAll(".case-chart").forEach(function (box) {
+    var svg = box.querySelector("svg.cc[data-span]");
+    var src = box.querySelector(".cc-data");
+    var tip = box.querySelector(".cc-tip");
+    if (!svg || !src || !tip) return;
+    var rows = JSON.parse(src.textContent);
+    var d = svg.dataset, L = +d.l, pw = +d.pw, T = +d.t, ph = +d.ph, y0 = +d.y0, y1 = +d.y1, span = +d.span, W = +d.w;
+    var t0 = Date.parse(d.start + "T00:00:00Z");
+    var xs = rows.map(function (r) { return L + (Date.parse(r[0] + "T00:00:00Z") - t0) / 864e5 / span * pw; });
+    var xh = svg.querySelector(".xh"), xd = svg.querySelector(".xd"), area = svg.querySelector(".hit-area");
+    var mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var hide = function () { xh.setAttribute("visibility", "hidden"); xd.setAttribute("visibility", "hidden"); tip.hidden = true; };
+    var show = function (ev) {
+      var box2 = svg.getBoundingClientRect();
+      var k = W / box2.width;
+      var x = (ev.clientX - box2.left) * k;
+      var i = 0, best = Infinity;
+      for (var j = 0; j < xs.length; j++) { var dd = Math.abs(xs[j] - x); if (dd < best) { best = dd; i = j; } }
+      if (best > 12) { hide(); return; }
+      var r = rows[i], px = xs[i], py = T + (y1 - r[1]) / (y1 - y0) * ph;
+      xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("visibility", "visible");
+      xd.setAttribute("cx", px); xd.setAttribute("cy", py); xd.setAttribute("visibility", "visible");
+      var p = r[0].split("-");
+      tip.innerHTML = "<span>" + (+p[2]) + " " + mon[+p[1] - 1] + " " + p[0] + "</span><br><b>" + r[1].toFixed(2) + "</b>";
+      tip.hidden = false;
+      var ob = box.getBoundingClientRect();
+      var vx = box2.left - ob.left + px / k, vy = box2.top - ob.top + py / k;
+      var left = vx + 12;
+      if (left + tip.offsetWidth > box.clientWidth) left = vx - tip.offsetWidth - 12;
+      tip.style.left = (left + box.scrollLeft) + "px"; tip.style.top = Math.max(0, vy - 50) + "px";
+    };
+    area.addEventListener("pointermove", show);
+    area.addEventListener("pointerleave", hide);
+  });
+  // Charts whose marks carry data-tip text: show it beside the pointer.
+  document.querySelectorAll(".br-chart").forEach(function (box) {
+    var tip = box.querySelector(".cc-tip");
+    if (!tip) return;
+    box.addEventListener("pointermove", function (ev) {
+      var t = ev.target.closest("[data-tip]");
+      if (!t) { tip.hidden = true; return; }
+      var b = box.getBoundingClientRect(), x = ev.clientX - b.left + box.scrollLeft, y = ev.clientY - b.top;
+      tip.textContent = t.getAttribute("data-tip"); tip.hidden = false;
+      var left = x + 14;
+      if (left + tip.offsetWidth > box.clientWidth + box.scrollLeft) left = x - tip.offsetWidth - 14;
+      tip.style.left = left + "px"; tip.style.top = Math.max(0, y - 40) + "px";
+    });
+    box.addEventListener("pointerleave", function () { tip.hidden = true; });
+  });
   // Owner opt-out: ?notrack=1 turns Google Analytics off in this browser (the flag is
   // read in <head> before GA loads), ?notrack=0 turns it back on. Say which, briefly.
   var nt = /[?&]notrack=([01])(&|$)/.exec(location.search);

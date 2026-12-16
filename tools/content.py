@@ -545,6 +545,75 @@ PROJECTS = [
 ]
 SYSTEMS = PROJECTS  # backwards-compatible name
 
+# ---------------------------------------------------------------- case studies
+# A case study makes one call for one situation and shows what happened, judged by the
+# call's own test. Only dated wins go on the shelf; there is never a hit rate or a count,
+# because a count would claim that every call is listed. Prices in a case's chart come
+# from tools/carddata/<prices>; every other number comes from the report as submitted.
+CASES = [
+    {
+        "slug": "avgo",
+        "short": "Broadcom initiation",
+        "name": "Broadcom (AVGO): initiation of coverage",
+        "title": "The $2T AI Compounder: Why Broadcom's Moat Is Wider Than You Think",
+        "code": "EQ",
+        "ticker": "AVGO US",
+        "issuer": "Broadcom Inc · Nasdaq",
+        "chips": ["Initiation, 29 Apr 2026", "FRE-GY 6273, NYU", "Team of 3, lead author"],
+        "rating": "BUY",
+        "target": "475.00",
+        "call_line": "Priced at 399.83 · implied +18.8% · horizon Dec 2026",
+        "byline": "Tanishk Yadav (lead author), with Martin Barreto and Ramana Sriram. Corporate Valuation, New York University, spring 2026.",
+        "lede": "We initiated coverage of Broadcom with a BUY rating and a $475 price target for December 2026. Six valuation methods, a 10,000-path Monte Carlo and a 10-sheet model stand behind that one number.",
+        "outcome": {
+            "status": "Target hit",
+            "date": "2 Jun 2026",
+            "tiles": [("Close", "481.57"), ("Trading days", "23"), ("Move from call", "+20.4%"), ("Horizon left", "7 months")],
+            "note": "Hit inside the December 2026 horizon, at Broadcom's highest close of 2026.",
+        },
+        "chart": {"prices": "avgo_2026.csv", "call": ("2026-04-29", 399.83), "target": 475.0, "hit": ("2026-06-02", 481.57),
+                  "horizon_end": "2026-12-31", "y": (260, 520), "ticks": (300, 350, 400, 450, 500),
+                  "caption": "Broadcom's daily close in 2026, with the call, the target and the day it was reached. Source: Yahoo Finance."},
+        "thesis": [
+            ("The AI franchise is real and the multiple is defensible.",
+             "Six custom-chip customers, at 23 times forward earnings against a peer median of 25.6."),
+            ("Customer concentration is falling.",
+             "Google's TPU is about half of AI revenue today and falls to 35% by FY27 as Anthropic, Meta and OpenAI ramp."),
+            ("Margins are the upside the market had not priced.",
+             "Management now guides a flat 77% gross margin through FY27 as networking reaches 40% of AI revenue."),
+            ("The moat is wider than the market credits.",
+             "An 18-month design lead over Google's in-house effort, and the next-generation 2nm TPU win."),
+            ("Six methods converge.",
+             "Fair value from 401 to 460; the Monte Carlo's right tail sets the target at 475, above the Street median."),
+        ],
+        "valuation": [("Sum of the parts, FY27 EV/EBITDA", 401), ("Comparables, EV/EBITDA 18x", 409),
+                      ("Comparables, forward P/E 22x", 414), ("DCF, five-year free cash flow", 436),
+                      ("Monte Carlo median, 10,000 paths", 456), ("Street median, 11 analysts", 460)],
+        "valuation_note": "The target is anchored on the Monte Carlo mean, 471.",
+        "risks": [("AI bubble revaluation", "35%", "95%"), ("Hyperscaler capex cycle", "45%", "85%"),
+                  ("Customer concentration", "35%", "80%"), ("China export rules", "50%", "55%"),
+                  ("Rack-scale margin mix", "30%", "55%"), ("VMware enterprise churn", "45%", "45%")],
+        "my_part": [
+            "Lead author of the report.",
+            "Wrote the Python valuation engine (DCF, sum of the parts, comparables, Monte Carlo), the 10-sheet Excel model with 258 live formulas, the 12 figures and the LaTeX report; every commit in the repository is mine.",
+        ],
+        "report": "/papers/yadav-2026-broadcom-initiation.pdf",
+        "report_label": "Report, 15 pages (PDF)",
+        "github": "https://github.com/tanishhky/AVGO",
+        "card": "BUY with a $475 target, set at $399.83 on 29 April 2026. Broadcom closed at $481.57 on 2 June, 23 trading days later.",
+        "shelf": {"date": "29 Apr 2026", "sub": "Initiation of coverage, FRE-GY 6273", "call": "BUY · PT 475", "what": "Hit 2 Jun · close 481.57 · day 23", "status": "Target hit"},
+        "disclaimer": "Student research written for FRE-GY 6273 Corporate Valuation at NYU, spring 2026. Not investment advice. Prices are Yahoo Finance daily closes.",
+        "related": ["chronofund", "volatility-managed-factors"],
+    },
+]
+
+# Shelf rows without a page of their own: a real, dated win too small for a full case study.
+BRIEFS = [
+    {"date": "5 Mar 2026", "code": "EQ", "short": "NVIDIA revenue forecast",
+     "sub": "Revenue forecast, FRE-GY 6273 homework",
+     "call": "Q1 FY27 revenue $80.4B", "what": "Actual $81.6B · NVIDIA guided $78.0B", "status": "Closer than guidance"},
+]
+
 # Short links: tanishkyadav.me/<alias> redirects to the project's page.
 SHORT_LINKS = {
     "concentrated-sectors": "/research/concentrated-sectors",
@@ -562,6 +631,11 @@ SHORT_LINKS = {
     "india-state-debt": "/projects/india-state-debt",
     "india-debt": "/projects/india-state-debt",
     "state-debt": "/projects/india-state-debt",
+    "avgo": "/projects/avgo",
+    "nyc311": "/projects/nyc-311",
+    "311": "/projects/nyc-311",
+    "binary": "/projects/binary-risk",
+    "broadcom": "/projects/avgo",
 }
 
 # Short tracked forms for LinkedIn text, served as /li/<alias> (see build.py). Every short
@@ -602,10 +676,75 @@ EXPERIENCE = [
     {
         "org": "SRM University-AP",
         "place": "Amaravati, India",
-        "span": "2022 to 2023",
-        "roles": [("Student Council, PR Convener", "2022 to 2023")],
+        "span": "2022 to 2024",
+        "roles": [("Student Council, PR Convener", "2023 to 2024"), ("Student Council, Member", "2022 to 2023")],
         "points": [
-            "Primary student liaison to the administration; directed cross-functional teams running the university's cultural festivals.",
+            "Represented 10,000+ students as the primary student liaison to the administration; directed cross-functional teams running the university's cultural festivals.",
+        ],
+    },
+]
+
+# ---- /projects: the shelves that hold the rest of the work. Each row states what the work is and what it
+# found, in its own terms; nothing here is a forecast unless it was made before the outcome (see CASES).
+# Data studies with their own pages: NYC 311 (built from assets/data/nyc311.json) and these PROJECTS slugs.
+DATA_STUDY_SLUGS = ["india-state-debt"]
+# Systems in the order they show: the strongest evidence first.
+SYSTEM_ORDER = ["chronofund", "pinsight", "driftedge", "regime-aware"]
+
+WORK_SHELVES = [
+    {
+        "id": "valuation",
+        "kicker": "Valuation, hedging and risk",
+        "title": "Course projects on real companies and markets",
+        "head": ("Date", "Work", "What it found"),
+        "rows": [
+            {"date": "Dec 2026", "code": "OPS", "name": "An AI agent on wire exceptions",
+             "sub": "Individual assignment, FRE-GY 6123 Financial Risk Management, NYU",
+             "what": "For a hypothetical $750bn bank letting an AI agent release held wires, the one-year 99.9% loss is set by the release cap, not the error rate: $404m against a $250m appetite, back inside it once the daily autonomous cap falls from $500m to $301m."},
+            {"date": "Dec 2026", "code": "RISK", "name": "NVIDIA as market risk",
+             "sub": "Individual assignment, FRE-GY 6123 Financial Risk Management, NYU",
+             "what": "From late October to mid-December 2026, NVIDIA's index weight turned its firm-specific risk into market risk: it explained 18% of S&P 500 variance. A factor model that treats that risk as diversified understates a fund's 10-day 99% VaR on NVIDIA stock, notes and a GPU-backed loan by 27%."},
+            {"date": "Dec 2026", "code": "CMD", "name": "Jet fuel cross-hedge", "href": "https://github.com/tanishhky/fre6921-jet-fuel-cross-hedge",
+             "sub": "Team of three, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
+             "what": "Out of sample, a one-to-one hedge of Gulf Coast jet fuel with heating oil futures removes 86% of one-month price variance on quoted front-month prices but 71% once contract rolls are adjusted, so the usual measure flatters the hedge. A margin engine sizes the cash calls: up to $91M within one quarter of 2008 for 50 million gallons."},
+            {"date": "Nov 2026", "code": "CMD", "name": "Stocks at sea, scarcity on land",
+             "sub": "Team of three, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
+             "what": "The 2026 oil curve still priced scarcity with Cushing stocks in their normal range: implied convenience yield was 20.8% on 19 November, down from 33.9% in September but 2.4 times its pre-war 8.7%. Hedging Brent with WTI futures fell from 90% to 64% effective during the war."},
+            {"date": "Nov 2026", "code": "CR", "name": "Meta's data-center ventures",
+             "sub": "Individual assignment, FRE-GY 6123 Financial Risk Management, NYU",
+             "what": "Meta's two off-balance-sheet campus ventures, Hyperion in Louisiana and El Paso in Texas, carry $68.4bn of maximum exposure to Meta, 81% of its $84bn of notes, mostly through guarantees. The Hyperion bonds pay 225 bp over Treasuries against an expected loss of 2 to 6 bp, since a loss needs Meta to fail and the campus to be worth less than the debt."},
+            {"date": "May 2026", "code": "RISK", "name": "Model risk in prediction markets",
+             "sub": "Solo final project, FRE-GY 7801 Model Risk Management, NYU",
+             "what": "A model risk framework for Kalshi and Polymarket, with the Fed's SR 11-7 as the reference and a notebook that tests each risk: market-maker worst-case loss, thin order books, calibration and oracle attacks."},
+            {"date": "Mar 2026", "code": "EQ", "name": "Schroders",
+             "sub": "Team of three, FRE-GY 6273 Corporate Valuation, NYU",
+             "what": "DCF and peer multiples value the standalone equity at \u00a33.54 to \u00a34.75 a share, against Nuveen's agreed 590p cash offer."},
+            {"date": "Feb 2026", "code": "EQ", "name": "Pebble, at the Fitbit sale",
+             "sub": "Team of three, FRE-GY 6273 Corporate Valuation, NYU",
+             "what": "Peer multiples on 2016 revenue give $14.5M to $23.2M, around the $23M Fitbit paid; a probability-weighted DCF comes out at minus $13M, so the price bought the IP and the engineers."},
+        ],
+    },
+    {
+        "id": "tools",
+        "kicker": "Tools",
+        "title": "Software I built and use",
+        "head": ("Built", "Tool", "What it does"),
+        "rows": [
+            {"date": "Dec 2026", "code": "DEV", "name": "Amber Signal", "href": "https://open-vsx.org/extension/tanishhky/amber-signal",
+             "sub": "Editor theme, published on Open VSX",
+             "what": "A black terminal-style theme for VS Code and Open VSX editors: amber marks focus and keywords, color marks state, two-letter chips mark file types."},
+            {"date": "Nov 2026", "code": "APP", "name": "healthage", "href": "https://github.com/tanishhky/healthage",
+             "sub": "Python, no dependencies",
+             "what": "Implements Google Research's 2026 Coachable Health Age paper on your own Google Health or Fitbit data, with the 12-week plans that would lower it, all local."},
+            {"date": "Oct 2026", "code": "APP", "name": "Home", "href": "https://github.com/tanishhky/newtab-dashboard",
+             "sub": "Chrome new tab, vanilla JavaScript",
+             "what": "A private new tab ordered by urgency: deadlines first, then the job hunt, a seven-day calendar and a reading library, with no extension permissions."},
+            {"date": "Aug 2026", "code": "APP", "name": "OpenStrap Edge", "href": "https://github.com/tanishhky/edge/tree/feature/m3e-reskin",
+             "sub": "Flutter, features on a fork",
+             "what": "Built a Material 3 Expressive reskin, automatic max heart rate detection, alarms and settings backup on a fork of OpenStrap Edge, the open-source WHOOP 4.0 client."},
+            {"date": "2026", "code": "WEB", "name": "This site", "href": "https://github.com/tanishhky/about",
+             "sub": "Python static site generator",
+             "what": "One content file builds every page, the four color rooms, the social cards and the charts, with build checks on the numbers each case study states."},
         ],
     },
 ]

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Render 1200x630 social preview images into assets/img/og/ with headless Chrome.
 
-Usage: python3 tools/og.py   (needs Google Chrome; run after tools/cardfigs.py and before build.py,
-which stamps each card's content hash onto its og:image URL so LinkedIn fetches the new image)
+Usage: python3 tools/og.py [name ...]   (needs Google Chrome; run after tools/cardfigs.py and before
+build.py, which stamps each card's content hash onto its og:image URL so LinkedIn fetches the new image).
+Names limit the run to those cards, e.g. `python3 tools/og.py avgo`, so the others are left byte for byte.
 
 Every card's right side shows the page's own work: a paper figure, or for pages without one a chart
 from tools/cardfigs.py. Only the home card carries the headshot. The left side is the page's room
 masthead (tools/palettes.py), so a shared link shows the same colors as the page it opens.
 """
+import csv
 import html
 import json
 import os
@@ -68,7 +70,12 @@ def page(room, chip_html, title, text, right_html):
 <div class="foot"><b>Tanishk Yadav</b><span>{KEY}tanishkyadav.me</span></div></div>{right_html}</body></html>"""
 
 
+ONLY = set(sys.argv[1:])
+
+
 def shoot(html_text, name):
+    if ONLY and name not in ONLY:
+        return
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, dir=ROOT) as f:
         f.write(html_text)
         tmp = f.name
@@ -91,6 +98,103 @@ def card_chart(room, slug, title, sub):
     for old, new in (("#6d28a8", mine), ("#2a9d8f", other), ("#16161a", lt["figInk"])):
         svg = svg.replace(old, new)
     return f'<div class="r chart"><div class="ct">{html.escape(title)}</div><div class="cs">{html.escape(sub)}</div>{svg}</div>'
+
+
+def case_chart(c):
+    """Right panel for a case study: the year's close, the target, the call and the day it was hit,
+    in the room's figure colors with the status green for the hit."""
+    ch = c["chart"]
+    with open(os.path.join(ROOT, "tools", "carddata", ch["prices"])) as fh:
+        rows = [(r["date"], float(r["close"])) for r in csv.DictReader(fh)]
+    lt = PAL.PALETTES[PAL.ROOMS["projects"]]["light"]
+    ink, ink2, rule, mark, hit = lt["figInk"], lt["figInk2"], lt["rule"], SERIES["projects"][0], lt["ssrn"]
+    from datetime import date
+    (cd, cpx), (hd, hpx), pt = ch["call"], ch["hit"], ch["target"]
+    W, H, L, R, T, B = 468, 388, 46, 14, 30, 30
+    y0, y1 = ch["y"]
+    start, end = date(int(rows[0][0][:4]), 1, 1), date.fromisoformat(ch["horizon_end"])
+    X = lambda d: L + (date.fromisoformat(d) - start).days / (end - start).days * (W - L - R)
+    Y = lambda v: T + (y1 - v) / (y1 - y0) * (H - T - B)
+    days = [d for d, _ in rows].index(hd) - [d for d, _ in rows].index(cd)
+    o = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" style="font-family:JetBrains Mono,monospace">']
+    o.append(f'<rect x="{X(cd):.1f}" y="{T}" width="{W - R - X(cd):.1f}" height="{H - T - B}" fill="{mark}" opacity="0.08"/>')
+    for v in ch["ticks"]:
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{rule}"/>'
+                 f'<text x="{L - 8}" y="{Y(v) + 5:.1f}" text-anchor="end" font-size="14" fill="{ink2}">{v}</text>')
+    for m, lab in ((1, "JAN"), (4, "APR"), (7, "JUL"), (10, "OCT")):
+        o.append(f'<text x="{X(date(start.year, m, 1).isoformat()):.1f}" y="{H - 8}" font-size="14" fill="{ink2}">{lab}</text>')
+    o.append(f'<line x1="{X(cd):.1f}" x2="{W - R}" y1="{Y(pt):.1f}" y2="{Y(pt):.1f}" stroke="{mark}" stroke-width="2" stroke-dasharray="7 6"/>')
+    o.append('<polyline fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round" points="'
+             + " ".join(f"{X(d):.1f},{Y(v):.1f}" for d, v in rows) + '"/>')
+    o.append(f'<circle cx="{X(cd):.1f}" cy="{Y(cpx):.1f}" r="6" fill="#fff" stroke="{mark}" stroke-width="3"/>'
+             f'<text x="{X(cd) - 10:.1f}" y="{Y(pt) - 12:.1f}" text-anchor="end" font-size="16" font-weight="700" fill="{mark}">PT {pt:.0f}</text>'
+             f'<text x="{X(cd) - 10:.1f}" y="{Y(pt) + 10:.1f}" text-anchor="end" font-size="15" fill="{ink2}">CALL {cpx:.2f}</text>')
+    o.append(f'<circle cx="{X(hd):.1f}" cy="{Y(hpx):.1f}" r="8" fill="{hit}" stroke="#fff" stroke-width="3"/>'
+             f'<text x="{X(hd) + 14:.1f}" y="{Y(hpx) - 24:.1f}" font-size="16" font-weight="700" fill="{hit}">HIT {hpx:.2f}</text>'
+             f'<text x="{X(hd) + 14:.1f}" y="{Y(hpx) - 6:.1f}" font-size="15" fill="{ink2}">DAY {days}</text></svg>')
+    return (f'<div class="r chart"><div class="ct">{html.escape(c["outcome"]["status"])} in {days} trading days</div>'
+            f'<div class="cs">{html.escape(c["ticker"])} daily close, {start.year}. Called at {cpx:.2f} on '
+            f'{date.fromisoformat(cd).day} {date.fromisoformat(cd):%b}, target {pt:.0f} by {end:%b %Y}</div>{"".join(o)}</div>')
+
+
+def nyc311_chart():
+    """Right panel for the NYC 311 story: heat and hot water complaints by month, the finding the card states."""
+    import json
+    with open(os.path.join(ROOT, "assets", "data", "nyc311.json")) as fh:
+        D = json.load(fh)
+    i = D["families"].index("Heat & Hot Water")
+    v = [sum(D["mb"][0][i][j][m] for j in range(len(D["boroughs"]))) for m in range(12)]
+    f = D["findings"]
+    lt = PAL.PALETTES[PAL.ROOMS["projects"]]["light"]
+    ink2, rule, key = lt["figInk2"], lt["rule"], SERIES["projects"][0]
+    W, H, L, R, T, B = 468, 388, 54, 10, 30, 30
+    top = 100000 * (max(v) // 100000 + 1)
+    cw = (W - L - R) / 12
+    o = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" style="font-family:JetBrains Mono,monospace">']
+    for t in range(0, top + 1, top // 4):
+        y = T + (H - T - B) * (1 - t / top)
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}" stroke="{rule}"/>'
+                 f'<text x="{L - 8}" y="{y + 5:.1f}" text-anchor="end" font-size="14" fill="{ink2}">{f"{t // 1000}k" if t else "0"}</text>')
+    for m, x in enumerate(v):
+        h = (H - T - B) * x / top
+        o.append(f'<rect x="{L + m * cw + cw * .14:.1f}" y="{H - B - h:.1f}" width="{cw * .72:.1f}" height="{max(h, 1.5):.1f}" rx="3" fill="{key}"/>')
+    for m, lab in ((0, "JAN"), (3, "APR"), (6, "JUL"), (9, "OCT")):
+        o.append(f'<text x="{L + m * cw + 2:.1f}" y="{H - 8}" font-size="14" fill="{ink2}">{lab}</text>')
+    o.append("</svg>")
+    return (f'<div class="r chart"><div class="ct">December runs {f["heat_dec_aug"]:.0f}x August</div>'
+            f'<div class="cs">Heat and hot water complaints to NYC 311 by month, 2024</div>{"".join(o)}</div>')
+
+
+def binrisk_chart():
+    """Right panel for the binary-contract risk page: 99% VaR exception rates, engine against historical simulation."""
+    import json
+    with open(os.path.join(ROOT, "assets", "data", "binrisk.json")) as fh:
+        D = json.load(fh)
+    m = {(r["model"], r["side"]): r["rate"] for r in D["main"]}
+    lt = PAL.PALETTES[PAL.ROOMS["projects"]]["light"]
+    ink2, ink3, rule, key, mark = lt["figInk2"], lt["figInk2"], lt["rule"], SERIES["projects"][0], SERIES["projects"][0]
+    W, H, L, R, T, B = 468, 388, 54, 10, 40, 56
+    top = 0.025
+    Y = lambda v: T + (H - T - B) * (1 - v / top)
+    o = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" style="font-family:JetBrains Mono,monospace">']
+    for t in (0, 0.01, 0.02):
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{rule}"/>'
+                 f'<text x="{L - 8}" y="{Y(t) + 5:.1f}" text-anchor="end" font-size="14" fill="{ink2}">{t * 100:g}%</text>')
+    groups = [("l", "LONG"), ("s", "SHORT")]
+    gw = (W - L - R) / 2
+    for g, (side, lab) in enumerate(groups):
+        for k, (model, name, fill) in enumerate((("HS", "HIST. SIM.", "#9AA0AE"), ("BIN", "ENGINE", key))):
+            v = m[(model, side)]
+            x = L + g * gw + 26 + k * 82
+            o.append(f'<rect x="{x:.1f}" y="{Y(v):.1f}" width="64" height="{Y(0) - Y(v):.1f}" rx="4" fill="{fill}"/>'
+                     f'<text x="{x + 32:.1f}" y="{Y(v) - 8:.1f}" text-anchor="middle" font-size="15" font-weight="700" fill="{ink2 if model == "HS" else mark}">{v * 100:.2f}%</text>'
+                     f'<text x="{x + 32:.1f}" y="{H - B + 20:.1f}" text-anchor="middle" font-size="12" fill="{ink2}">{name}</text>')
+        o.append(f'<text x="{L + g * gw + gw / 2:.1f}" y="{H - 10}" text-anchor="middle" font-size="14" font-weight="700" fill="{ink2}">{lab}</text>')
+    o.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(0.01):.1f}" y2="{Y(0.01):.1f}" stroke="{mark}" stroke-width="2" stroke-dasharray="7 6"/>'
+             "</svg>")
+    n = D["n"]["nEvalDays"]
+    return (f'<div class="r chart"><div class="ct">Closest of six models to 1%</div>'
+            f'<div class="cs">Share of {n} contract-days its 99% VaR was exceeded. Dashed: the 1% target</div>{"".join(o)}</div>')
 
 
 def chart_captions():
@@ -134,6 +238,14 @@ def main():
                chart("thesis", "thesis")), "thesis")
     for pr in C.PROJECTS:
         shoot(page("projects", f'<span class="chip">{html.escape(pr["tag"])}</span>', pr["short"], pr["lede"], chart("projects", pr["slug"])), pr["slug"])
+    for c in C.CASES:
+        chip_html = f'<span class="chip ssrn">\u2713 {html.escape(c["outcome"]["status"])}, {html.escape(c["outcome"]["date"])}</span>'
+        shoot(page("projects", chip_html, f'{c["short"]}: {c["rating"]}, target {c["chart"]["target"]:.0f}', c["card"], case_chart(c)), c["slug"])
+    D311 = __import__("json").load(open(os.path.join(ROOT, "assets", "data", "nyc311.json")))["findings"]
+    shoot(page("projects", '<span class="chip">Data story, NYC Open Data</span>', "What New York asked 311 for in 2024",
+               f"{D311['rows']:,} service requests, read four ways: what, when, where and how fast.", nyc311_chart()), "nyc-311")
+    shoot(page("projects", '<span class="chip">Risk engine, Polymarket and Kalshi</span>', "Market risk for contracts that pay $1 or nothing",
+               f"A one-day VaR engine in log-odds with settlement jumps, backtested on {__import__('json').load(open(os.path.join(ROOT, 'assets', 'data', 'binrisk.json')))['n']['nEvalContracts']} resolved contracts.", binrisk_chart()), "binary-risk")
     for p in C.PAPERS:
         f0 = p["figures"][0][0]
         right = fig(f0) if not f0.startswith("svg:") else chart("research", p["slug"])

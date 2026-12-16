@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC 311 in 2024: Tanishk Yadav</title>
+<meta name="description" content="3,454,132 NYC 311 service requests from 2024, read four ways: what, when, where and how fast.">
+<link rel="canonical" href="https://www.tanishkyadav.me/projects/nyc-311">
+<meta name="author" content="Tanishk Yadav">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tanishk Yadav">
+<meta property="og:title" content="NYC 311 in 2024: Tanishk Yadav">
+<meta property="og:description" content="3,454,132 NYC 311 service requests from 2024, read four ways: what, when, where and how fast.">
+<meta property="og:url" content="https://www.tanishkyadav.me/projects/nyc-311">
+<meta property="og:image" content="https://www.tanishkyadav.me/assets/img/og/nyc-311.png?v=a170d7a87f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1020">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261215c">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="/assets/js/nyc311.js?v=b4cb42dd4e" defer></script><script>try{var q=location.search;if(/[?&]notrack=1(&|$)/.test(q))localStorage.setItem("notrack","1");if(/[?&]notrack=0(&|$)/.test(q))localStorage.removeItem("notrack");if(localStorage.getItem("notrack")==="1")window["ga-disable-G-87P07T86WH"]=true}catch(e){}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-87P07T86WH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-87P07T86WH");</script>
+</head>
+<body class="z-projects">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header mast z-projects">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="/">Tanishk Yadav</a>
+    <nav class="primary-nav" aria-label="Primary"><ul><li><a href="/research" data-room="research">Research</a></li><li><a href="/thesis" data-room="thesis">Thesis</a></li><li><a href="/projects" data-room="projects" aria-current="page">Projects</a></li><li><a href="/cv" data-room="press">CV</a></li><li><a href="/writing" data-room="press">Writing</a></li></ul></nav>
+    <div class="nav-actions">
+      <a class="btn btn-small" href="/Tanishk_Yadav_Resume.pdf">Resume</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="paper-head mast z-projects">
+  <div class="wrap case-head">
+    <p class="crumbs"><a href="/projects">Projects</a> / <a href="/projects#data">Data studies</a> / NYC 311</p>
+    <div class="tband"><span class="tcode">DATA</span><span class="ttk">NYC 311</span><span class="tiss">Calendar 2024 · NYC Open Data</span><span class="tsp"></span><span class="tchip">FRE-GY 6191, NYU</span><span class="tchip">pandas, Plotly Dash</span></div>
+    <div class="case-hero">
+      <div class="call">
+        <p class="kicker">Data story</p>
+        <h1 class="story-h1">What New York asked 311 for in 2024</h1>
+        <p class="lede">Every service request New Yorkers filed with 311 in 2024: 3,454,132 of them, across 196 complaint types and 15 city agencies. I grouped them into nine families you can hold in your head and read them four ways: what, when, where and how fast.</p>
+        <div class="actions"><a class="btn btn-primary" href="#explore">Explore the data</a><a class="btn" href="#method">How it was built</a></div>
+      </div>
+      <aside class="outcome neutral" aria-label="The data">
+        <div class="oh"><span class="olbl">The data</span><span class="chip chip-plain">2024</span></div>
+        <div class="otiles"><div><span class="ot-l">Requests</span><span class="ot-v">3,454,132</span></div><div><span class="ot-l">Complaint types</span><span class="ot-v">196</span></div><div><span class="ot-l">Agencies</span><span class="ot-v">15</span></div><div><span class="ot-l">ZIP codes</span><span class="ot-v">240</span></div></div>
+        <p class="onote">98% of requests have a usable close time. One Bronx coordinate with 62,010 reports is set aside. The switch below puts it back.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="case-body" id="explore">
+  <div class="wrap" id="nyc311" data-src="/assets/data/nyc311.json?v=1102b81109">
+    <div class="fbar" role="group" aria-label="Filters">
+      <div class="frow"><span class="flbl">Family</span><button type="button" class="fchip" data-fam="-1" aria-pressed="true">All</button><button type="button" class="fchip" data-fam="0" aria-pressed="false">Noise</button><button type="button" class="fchip" data-fam="1" aria-pressed="false">Heat &amp; Hot Water</button><button type="button" class="fchip" data-fam="2" aria-pressed="false">Housing Repairs</button><button type="button" class="fchip" data-fam="3" aria-pressed="false">Parking &amp; Vehicles</button><button type="button" class="fchip" data-fam="4" aria-pressed="false">Streets &amp; Traffic</button><button type="button" class="fchip" data-fam="5" aria-pressed="false">Sanitation &amp; Pests</button><button type="button" class="fchip" data-fam="6" aria-pressed="false">Water &amp; Sewer</button><button type="button" class="fchip" data-fam="7" aria-pressed="false">Safety &amp; Social</button><button type="button" class="fchip" data-fam="8" aria-pressed="false">Other</button></div>
+      <div class="frow"><span class="flbl">Borough</span><button type="button" class="fchip" data-bor="-1" aria-pressed="true">All</button><button type="button" class="fchip" data-bor="0" aria-pressed="false">Bronx</button><button type="button" class="fchip" data-bor="1" aria-pressed="false">Brooklyn</button><button type="button" class="fchip" data-bor="2" aria-pressed="false">Manhattan</button><button type="button" class="fchip" data-bor="3" aria-pressed="false">Queens</button><button type="button" class="fchip" data-bor="4" aria-pressed="false">Staten Island</button>
+        <label class="fswitch"><input type="checkbox" id="f-burst"> Include the Bronx burst</label></div>
+      <p class="fsum" id="f-sum" aria-live="polite"></p>
+    </div>
+    <div class="cpanel"><div class="cph"><span><b>01</b>What people asked for</span><span class="cph-r" data-for="c-what"></span></div><div class="cpb"><p class="find"><span>Finding</span>Parking &amp; Vehicles is the biggest family, with 24% of all requests. Click a bar to filter every chart below.</p><div class="case-chart" id="c-what"><div class="cc-tip" hidden></div></div><details class="cite"><summary>Requests by family and borough (table)</summary><div class="tbl-wrap"><table class="ctable dtable"><thead><tr><th>Family</th><th>Bronx</th><th>Brooklyn</th><th>Manhattan</th><th>Queens</th><th>Staten Island</th><th>Total</th></tr></thead><tbody><tr><td>Parking &amp; Vehicles</td><td>120,831</td><td>304,591</td><td>105,128</td><td>272,272</td><td>25,887</td><td>828,709</td></tr><tr><td>Noise</td><td>213,606</td><td>190,487</td><td>190,773</td><td>142,327</td><td>16,056</td><td>753,249</td></tr><tr><td>Housing Repairs</td><td>164,488</td><td>140,949</td><td>94,114</td><td>60,474</td><td>9,152</td><td>469,177</td></tr><tr><td>Other</td><td>42,546</td><td>103,239</td><td>66,532</td><td>89,843</td><td>19,283</td><td>321,443</td></tr><tr><td>Sanitation &amp; Pests</td><td>37,234</td><td>104,179</td><td>68,287</td><td>68,899</td><td>18,018</td><td>296,617</td></tr><tr><td>Heat &amp; Hot Water</td><td>95,495</td><td>68,385</td><td>60,868</td><td>37,151</td><td>2,851</td><td>264,750</td></tr><tr><td>Streets &amp; Traffic</td><td>25,489</td><td>60,023</td><td>37,707</td><td>65,482</td><td>14,978</td><td>203,679</td></tr><tr><td>Safety &amp; Social</td><td>16,191</td><td>31,384</td><td>77,998</td><td>49,705</td><td>5,114</td><td>180,392</td></tr><tr><td>Water &amp; Sewer</td><td>22,158</td><td>41,835</td><td>21,348</td><td>40,917</td><td>9,858</td><td>136,116</td></tr></tbody></table></div></details></div></div>
+    <div class="cpanel"><div class="cph"><span><b>02</b>When in the year</span><span class="cph-r" data-for="c-month"></span></div><div class="cpb"><p class="find"><span>Finding</span>Heat and hot water complaints in December run 20.3x August. No other family moves more than 3x between its busiest and quietest month. <button type="button" class="fgo" data-go-fam="1">Show heat only</button></p><div class="case-chart" id="c-month"><div class="cc-tip" hidden></div></div></div></div>
+    <div class="cpanel"><div class="cph"><span><b>03</b>When in the week</span><span class="cph-r" data-for="c-week"></span></div><div class="cpb"><p class="find"><span>Finding</span>43% of noise complaints come in between 10pm and 4am. Weekends carry 41% of noise, against 26% of all requests. <button type="button" class="fgo" data-go-fam="0">Show noise only</button></p><div class="case-chart" id="c-week"><div class="cc-tip" hidden></div></div></div></div>
+    <div class="cpanel"><div class="cph"><span><b>04</b>Where</span><span class="cph-r" data-for="c-map"></span></div><div class="cpb"><p class="find"><span>Finding</span>The Bronx files 20% of the city's requests but 36% of its heat and hot water complaints and 35% of its housing repairs. <button type="button" class="fgo" data-go-fam="1">Map heat</button></p><div class="case-chart" id="c-map"><div class="cc-tip" hidden></div></div></div><p class="cpcap">Each square is about 650 metres across. The stronger the color, the more requests (log scale). The map shows all five boroughs whatever the borough filter says.</p></div>
+    <div class="cpanel"><div class="cph"><span><b>05</b>How fast it gets closed</span><span class="cph-r" data-for="c-speed"></span></div><div class="cpb"><p class="find"><span>Finding</span>The Bronx's median request takes 18.3 hours to close, Queens' 5.7. Most of the gap is what each borough reports: 38% of Bronx requests are heat or housing repairs, which take days, against 12% in Queens. Give the Bronx Queens' mix of requests and its median falls to 6.0 hours. Like for like, noise takes about an hour in both, and heat closes faster in the Bronx.</p><div class="case-chart" id="c-speed"><div class="cc-tip" hidden></div></div></div><p class="cpcap">Median hours from opening to closing, on a log scale. Requests that never closed are left out.</p></div>
+    <div class="cpanel"><div class="cph"><span><b>06</b>Every ZIP code</span><span class="cph-r" data-for="c-zip"></span></div><div class="cpb"><p class="find"><span>Finding</span>A busier ZIP does not wait longer. Across the 183 ZIPs with at least 500 requests, the rank correlation between volume and median wait is 0.06.</p><div class="case-chart" id="c-zip"><div class="cc-tip" hidden></div></div></div><p class="cpcap">Each dot is a ZIP code. Hover for its biggest complaint. Both axes are on a log scale.</p></div>
+    <div class="cpanel"><div class="cph"><span><b>07</b>A data problem worth catching</span><span class="cph-r" data-for="c-burst"></span></div><div class="cpb"><p class="find"><span>Finding</span>62,010 residential-noise reports came from a single Bronx coordinate: 8% of all noise complaints. 99.99% came through the mobile app and 93% arrived from September on, up to 4,925 in one day. The data does not say why, so every chart leaves it out until you switch it on.</p><div class="case-chart" id="c-burst"><div class="cc-tip" hidden></div></div></div><p class="cpcap">Daily reports from that one coordinate, 2024.</p></div>
+    <div class="cpanel" id="method"><div class="cph"><span><b>08</b>How it was built</span></div><div class="cpb cmine">
+      <p class="cbyline">Final project for FRE-GY 6191, Financial Technology Visualization Lab, New York University, fall 2026.</p>
+      <p>Source: NYC Open Data, 311 Service Requests from 2010 to Present (erm2-nwe9), created in calendar 2024. 3,454,132 rows after dropping requests with no borough.</p>
+      <p>The 196 complaint types fold into nine families by complaint type and the agency that handles it. Close times come from the created and closed timestamps, and a close before the open is treated as missing.</p>
+      <p>The course version is a Jupyter notebook with 12 exploratory graphics and a six-chart Plotly Dash app. This page redraws the same tables as plain SVG, so it loads instantly and needs no server.</p>
+    </div></div>
+    <div class="block">
+      <div class="author-box">
+        <picture><source srcset="/assets/img/headshot-720.webp" type="image/webp"><img src="/assets/img/headshot-720.jpg" alt="" loading="lazy"></picture>
+        <div>
+          <h3>Tanishk Yadav</h3>
+          <p>MS Financial Engineering at New York University, graduating May 2027, and looking for full-time quantitative research roles. My master's thesis measures, in real time, when US debt dynamics turn self-reinforcing.</p>
+          <div class="actions"><a class="btn btn-small btn-primary" href="/">See all my work</a><a class="btn btn-small" href="/thesis">The thesis</a><a class="btn btn-small" href="/Tanishk_Yadav_Resume.pdf">Resume</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>&copy; 2026 Tanishk Yadav. New York, NY.</span>
+    <nav aria-label="Footer">
+      <a href="mailto:tanishkyadav@nyu.edu">Email</a><a href="https://www.linkedin.com/in/tanishkyadav">LinkedIn</a><a href="https://github.com/tanishhky">GitHub</a><a href="https://ssrn.com/author=8715020">SSRN</a><a href="https://scholar.google.com/citations?user=XKyUOj0AAAAJ">Google Scholar</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=20261215c" defer></script>
+</body>
+</html>

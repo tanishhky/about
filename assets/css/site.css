@@ -895,3 +895,178 @@ body { background: var(--bg); color: var(--ink); }
 .shares .chip { border: 0; cursor: pointer; font-family: var(--mono); }
 .linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) { .tool { padding: 20px; } }
+
+/* ---------- case studies (Projects room): the call, its outcome, the evidence ----------
+   Only room tokens: the masthead is the dark Signal mast in both modes, the panels below
+   follow light and dark mode. Green is the status color and appears only on the outcome. */
+.tcode { display: inline-block; font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: 0.06em; line-height: 1; padding: 4px 6px; border-radius: 3px; background: var(--accent-fill); color: var(--accent-ink); }
+.chip-hit { color: var(--ssrn); background: var(--ssrn-bg); font-weight: 600; white-space: nowrap; }
+.tband { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-bottom: 14px; margin-bottom: 30px; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+.tband .ttk { font-weight: 700; font-size: 15px; color: var(--ink); letter-spacing: 0.02em; }
+.tband .tsp { flex: 1; }
+.tchip { padding: 3px 9px; border: 1px solid var(--rule-2); border-radius: 4px; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+.case-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 44px; align-items: start; }
+.call .kicker { margin-bottom: 14px; }
+.callrow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0; }
+.rating { font-family: var(--mono); font-weight: 700; font-size: 15px; letter-spacing: 0.08em; padding: 7px 12px; border-radius: 4px; background: var(--accent-fill); color: var(--accent-ink); }
+.ptbig { font-family: var(--mono); font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.callline { font-family: var(--mono); font-size: 14px; color: var(--ink-3); margin: 12px 0 0; }
+.case-head h1 { font-size: clamp(26px, 3vw, 36px); margin: 26px 0 12px; max-width: 720px; }
+.case-head .lede { font-size: 17px; margin: 0 0 24px; }
+.outcome { background: var(--surface); border: 1px solid var(--rule-2); border-top: 3px solid var(--ssrn); border-radius: var(--radius); padding: 20px 22px 22px; }
+.outcome .oh { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.olbl, .ot-l { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.odate { font-family: var(--mono); font-weight: 700; font-size: 28px; color: var(--ink); margin: 14px 0 16px; letter-spacing: -0.01em; }
+.otiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--radius-sm); overflow: hidden; }
+.otiles > div { background: var(--surface); padding: 12px 14px; display: grid; gap: 4px; }
+.ot-v { font-family: var(--mono); font-weight: 700; font-size: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.otiles > div:first-child .ot-v { color: var(--ssrn); }
+.onote { margin: 14px 0 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+
+.case-body { padding-top: 36px; }
+.cpanel { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-sm); overflow: hidden; margin-top: 20px; }
+.case-body .wrap > .cpanel:first-child { margin-top: 0; }
+.cgrid > .cpanel { margin-top: 0; }
+.cph { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 10px 18px; background: var(--surface-2); border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.cph b { color: var(--mark); margin-right: 10px; }
+.cph-r { text-transform: none; letter-spacing: 0; }
+.cpb { padding: 18px 20px; }
+.cpcap { margin: 0; padding: 0 20px 16px; font-size: 14px; color: var(--ink-3); }
+.cgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.cthesis { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cthesis li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; }
+.cthesis .n { font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--mark); padding-top: 3px; }
+.cthesis p { margin: 0; font-size: 15.5px; color: var(--ink-2); line-height: 1.55; }
+.cthesis strong { color: var(--ink); font-weight: 600; }
+.ctable { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ctable th { font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); text-align: left; padding: 0 0 8px; border-bottom: 1px solid var(--rule); }
+.ctable td { padding: 10px 0; border-bottom: 1px solid var(--rule); color: var(--ink); }
+.ctable tr:last-child td { border-bottom: 0; }
+.ctable th + th, .ctable td + td { text-align: right; font-family: var(--mono); font-size: 14px; width: 6.5em; }
+.ctable td + td { color: var(--ink-2); }
+.cmine p { margin: 0 0 10px; color: var(--ink-2); font-size: 15.5px; }
+.cmine .cbyline { color: var(--ink); font-weight: 500; }
+.cfiles { display: grid; gap: 10px; align-content: start; }
+.cfiles a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
+.cfiles a:hover { border-color: var(--accent); }
+.cfiles .fk { font-family: var(--mono); font-weight: 700; font-size: 11px; padding: 4px 7px; border-radius: 3px; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--rule-2); }
+.cdisc { margin: 22px 0 0; font-size: 13.5px; color: var(--ink-3); }
+
+/* charts: a single neutral price line; the target in the room's mark, the hit in the status green */
+.case-chart { position: relative; overflow-x: auto; }
+.cc { display: block; width: 100%; height: auto; min-width: 760px; }
+.cc text { font-family: var(--mono); font-size: 12px; fill: var(--ink-3); }
+.cc .grid { stroke: var(--rule); stroke-width: 1; }
+.cc .band { fill: var(--accent-soft); opacity: 0.75; }
+.cc .bandlbl { letter-spacing: 0.06em; }
+.cc .tgt { stroke: var(--mark); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.cc .line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cc .cl { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4; }
+.cc .dot-call { fill: var(--surface); stroke: var(--mark); stroke-width: 2.5; }
+.cc .dot-hit { fill: var(--ssrn); stroke: var(--surface); stroke-width: 2.5; }
+.cc .mk { fill: var(--mark); }
+.cc .hit { fill: var(--ssrn); }
+.cc .ink { fill: var(--ink-2); }
+.cc .strong { font-weight: 700; }
+.cc .xh { stroke: var(--ink-3); stroke-width: 1; }
+.cc .xd { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.cc .hit-area { fill: transparent; cursor: crosshair; }
+.vp .name { font-family: var(--sans); font-size: 14px; fill: var(--ink-2); }
+.vp .vdot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.vp .ref { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.vp .refh { stroke: var(--ssrn); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.cc-tip { position: absolute; pointer-events: none; font-family: var(--mono); font-size: 12.5px; line-height: 1.45; color: var(--ink); background: var(--surface); border: 1px solid var(--rule-2); border-radius: 6px; padding: 6px 10px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); }
+.cc-tip b { font-weight: 700; }
+.cc-tip span { color: var(--ink-3); }
+
+/* the shelf on /projects, and case cards there and on the home page */
+.shelf-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-sm); }
+.shelf { width: 100%; min-width: 760px; border-collapse: collapse; }
+.shelf th { font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); text-align: left; padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--rule); }
+.shelf td { padding: 14px 16px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.shelf tr:last-child td { border-bottom: 0; }
+.shelf .sd { font-family: var(--mono); font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+.shelf .sn a, .shelf .sn span { font-weight: 600; color: var(--ink); text-decoration: none; }
+.shelf .sn a:hover { color: var(--accent); }
+.shelf .sn small { display: block; font-size: 13.5px; color: var(--ink-3); margin-top: 2px; }
+.shelf .sm { font-family: var(--mono); font-size: 13.5px; color: var(--ink-2); }
+.case-strip { display: grid; gap: 20px; margin-top: 24px; }
+.zone .case-strip { margin: 0 0 20px; }
+.case-card { display: grid; grid-template-columns: minmax(0, 1fr) 270px; }
+.case-card .card-meta .mono { font-family: var(--mono); font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.case-card-out { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 22px 24px; background: var(--surface-2); border-left: 1px solid var(--rule); }
+.cco-v { font-family: var(--mono); font-weight: 700; font-size: 34px; line-height: 1; color: var(--ssrn); font-variant-numeric: tabular-nums; }
+.cco-l { font-size: 14px; color: var(--ink-3); line-height: 1.45; }
+@media (max-width: 960px) {
+  .case-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .tband .tsp { display: none; }
+  .case-card { grid-template-columns: minmax(0, 1fr); }
+  .case-card-out { border-left: 0; border-top: 1px solid var(--rule); }
+  .cpb { padding: 16px; }
+}
+
+/* ---------- NYC 311 data story (Projects room): filters, findings, chart marks ----------
+   Single-hue shading uses the room key at varying opacity, so it reads in both modes. */
+.story-h1 { font-size: clamp(30px, 3.6vw, 44px); margin: 6px 0 14px; }
+.outcome.neutral { border-top-color: var(--key); }
+.outcome.neutral .otiles > div:first-child .ot-v { color: var(--ink); }
+.fbar { position: sticky; top: 64px; z-index: 5; display: grid; gap: 10px; padding: 14px 16px; margin-bottom: 20px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--rule); border-radius: var(--radius-sm); }
+.frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.flbl { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); width: 72px; }
+.fchip { font: inherit; font-size: 13.5px; line-height: 1.2; padding: 5px 11px; border-radius: 4px; border: 1px solid var(--rule-2); background: var(--bg); color: var(--ink-2); cursor: pointer; }
+.fchip:hover { border-color: var(--ink-3); color: var(--ink); }
+.fchip[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+.fchip:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.fswitch { margin-left: auto; font-size: 13.5px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.fsum { margin: 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
+.find { margin: 0 0 16px; padding: 10px 14px; border-left: 3px solid var(--key); background: var(--surface-2); border-radius: 0 6px 6px 0; font-size: 15.5px; color: var(--ink); line-height: 1.55; }
+.find span { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mark); margin-bottom: 2px; }
+.cc .hitrow { fill: transparent; }
+.cc .name { font-family: var(--sans); font-size: 14px; fill: var(--ink-2); }
+.cc .name.sel { fill: var(--ink); font-weight: 600; }
+.cc .val { fill: var(--ink-2); }
+.cc .bar .bfill { fill: var(--ink-3); }
+.cc .bar:hover .bfill { fill: var(--ink-2); }
+.cc .bar.on .bfill { fill: var(--key); }
+.cc .bar.off .bfill { opacity: 0.4; }
+.cc .col { fill: var(--key); }
+.cc .heat { fill: var(--key); }
+.cc.map { min-width: 0; max-width: 780px; margin: 0 auto; }
+.cc .ring { fill: none; stroke: var(--mark); stroke-width: 2.5; }
+.cc .dot-focus { fill: var(--key); stroke: var(--surface); stroke-width: 2; }
+.cc .dot-other { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.cc .dot-rest { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; }
+.cc .link { stroke: var(--rule-2); stroke-width: 2; }
+.cc .zdot { fill: var(--ink-3); fill-opacity: 0.75; stroke: var(--surface); stroke-width: 1; }
+.cc .zdot.on { fill: var(--key); fill-opacity: 1; }
+.cc .zdot.off { fill-opacity: 0.22; }
+.cpanel details.cite { margin-top: 16px; }
+.tbl-wrap { overflow-x: auto; padding: 12px 18px 14px; }
+.dtable th + th, .dtable td + td { width: auto; white-space: nowrap; padding-left: 14px; }
+@media (max-width: 720px) { .fbar { position: static; } .flbl { width: 100%; } .fswitch { margin-left: 0; } }
+.find .fgo { font: inherit; font-size: 13px; font-family: var(--mono); margin-left: 6px; padding: 2px 9px; border-radius: 4px; border: 1px solid var(--key); background: transparent; color: var(--mark); cursor: pointer; white-space: nowrap; }
+.find .fgo:hover { background: var(--key); color: var(--surface); }
+.cc .sm .name { font-size: 15px; fill: var(--ink); }
+.cc .sm:hover .col { opacity: 0.85; }
+.cc.map { max-width: 620px; }
+
+/* ---------- /projects: jump bar and the work shelves ---------- */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.jump a { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; padding: 6px 12px; border: 1px solid var(--rule-2); border-radius: 4px; color: var(--ink-2); text-decoration: none; background: var(--surface); }
+.jump a:hover { border-color: var(--key); color: var(--ink); }
+.shelf.work .sn { width: 28%; }
+.shelf .sw { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+section[id] { scroll-margin-top: 72px; }
+
+/* ---------- binary-contract risk page ---------- */
+.cc .ci { stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; }
+.cc .bar-l { fill: var(--key); }
+.cc .bar-s { fill: var(--ink-3); }
+.cc .ln-bin { fill: none; stroke: var(--key); stroke-width: 2.4; stroke-linejoin: round; }
+.cc .ln-hs { fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-linejoin: round; }
+.cc .ln-fx { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.cc .loss { fill: var(--ink); opacity: 0.7; }
+.br-chart { position: relative; overflow-x: auto; }
