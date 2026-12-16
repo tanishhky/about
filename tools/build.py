@@ -241,7 +241,38 @@ def project_card(pr):
 </article>"""
 
 
+def systems():
+    """PROJECTS that are systems (not data studies), in SYSTEM_ORDER."""
+    by = {pr["slug"]: pr for pr in C.PROJECTS if pr["slug"] not in C.DATA_STUDY_SLUGS}
+    assert set(by) == set(C.SYSTEM_ORDER), "every system needs a place in SYSTEM_ORDER"
+    return [by[s] for s in C.SYSTEM_ORDER]
+
+
+def studies():
+    return [pr for pr in C.PROJECTS if pr["slug"] in C.DATA_STUDY_SLUGS]
+
+
+def nyc311_card():
+    f = nyc311_data()["findings"]
+    return project_card({"slug": "nyc-311", "tag": "Data story", "short": "NYC 311 in 2024",
+                         "card": f"{f['rows']:,} service requests to New York's 311 line, read four ways. Heat complaints in December "
+                                 f"run {f['heat_dec_aug']:.0f}x August, and the Bronx's slower closes come from what it reports: at "
+                                 f"Queens' mix its median falls from {f['bronx_median_h']:.1f} to {f['bronx_median_at_queens_mix_h']:.1f} hours."})
+
+
+def work_shelf(sh):
+    h, trs = sh["head"], []
+    for r in sh["rows"]:
+        nm = f'<a href="{r["href"]}">{e(r["name"])}</a>' if r.get("href") else f'<span>{e(r["name"])}</span>'
+        trs.append(f'<tr><td class="sd">{e(r["date"])}</td><td><span class="tcode">{e(r["code"])}</span></td>'
+                   f'<td class="sn">{nm}<small>{e(r["sub"])}</small></td><td class="sw">{e(r["what"])}</td></tr>')
+    return (f'<div class="shelf-wrap"><table class="shelf work"><thead><tr><th>{e(h[0])}</th><th aria-label="Type"></th>'
+            f'<th>{e(h[1])}</th><th>{e(h[2])}</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
+
+
 def any_card(slug):
+    if slug == "nyc-311":
+        return nyc311_card()
     for p in C.PAPERS:
         if p["slug"] == slug:
             return paper_card(p, thumbnail=False)
@@ -315,7 +346,7 @@ def page_home():
     stats = "".join(f'<a class="stat" href="/{room}" data-room="{room}"><div class="stat-num">{e(n)}</div><div class="stat-label">{e(l)}</div></a>' for n, l, room in H["stats"])
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.THESIS["pillars"])
     scale = "".join(f'<div class="stat"><div class="stat-num">{e(n)}</div><div class="stat-label">{e(l)}</div></div>' for n, l in C.THESIS["scale"])
-    systems = "".join(project_card(pr) for pr in C.PROJECTS)
+    home_work = "".join(project_card(pr) for pr in systems()) + nyc311_card() + "".join(project_card(pr) for pr in studies())
     principles = "".join(f'<div class="principle"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.PRINCIPLES)
     exp = C.EXPERIENCE[0]
     posts = "".join(
@@ -392,7 +423,7 @@ def page_home():
     <p>A case study makes one call and shows what happened. The systems are the engines and live tools behind the papers.</p></div>
     <a class="section-link" href="/projects">All projects {ICON["arrow"].replace('<svg', '<svg style="width:15px;height:15px;display:inline;vertical-align:-2px"')}</a></div>
     <div class="case-strip">{"".join(case_card(c) for c in C.CASES[:3])}</div>
-    <div class="grid-2">{systems}</div>
+    <div class="grid-2">{home_work}</div>
   </div>
 </section>
 
@@ -573,12 +604,22 @@ def page_paper(p):
 
 
 def page_projects_index():
+    secs = [("cases", "Case studies"), ("systems", "Systems"), ("data", "Data studies")] + [(sh["id"], sh["kicker"]) for sh in C.WORK_SHELVES]
+    jump = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in secs)
+    shelves = "".join(f"""<section id="{sh['id']}">
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">{e(sh['kicker'])}</p><h2>{e(sh['title'])}</h2></div></div>
+    {work_shelf(sh)}
+  </div>
+</section>
+""" for sh in C.WORK_SHELVES)
     body = f"""
 <section class="paper-head">
   <div class="wrap">
     <p class="kicker">Projects</p>
     <h1>Projects</h1>
-    <p class="lede" style="margin-top:16px">Case studies first: each makes one call and shows what happened, judged by the call's own test. Then the engines, live systems and data studies behind the research, each with what it does not show and its code.</p>
+    <p class="lede" style="margin-top:16px">Case studies first: each makes one call and shows what happened, judged by the call's own test. Then the systems behind the research, the data studies, course projects on real companies and markets, and the tools I use every day.</p>
+    <nav class="jump" aria-label="Sections">{jump}</nav>
   </div>
 </section>
 <section style="padding-top:8px;border-top:0" id="cases">
@@ -589,10 +630,17 @@ def page_projects_index():
 </section>
 <section id="systems">
   <div class="wrap">
-    <div class="section-head"><div><p class="kicker">Systems</p><h2>Engines, live systems and data studies</h2></div></div>
-    <div class="grid-2">{"".join(project_card(pr) for pr in C.PROJECTS)}</div>
+    <div class="section-head"><div><p class="kicker">Systems</p><h2>Engines and live systems</h2></div></div>
+    <div class="grid-2">{"".join(project_card(pr) for pr in systems())}</div>
   </div>
 </section>
+<section id="data">
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">Data studies</p><h2>Public data, read closely</h2></div></div>
+    <div class="grid-2">{nyc311_card()}{"".join(project_card(pr) for pr in studies())}</div>
+  </div>
+</section>
+{shelves}
 <section>
   <div class="wrap">
     <div class="section-head"><div><p class="kicker">Research</p><h2>The papers these systems support</h2></div>
@@ -602,7 +650,7 @@ def page_projects_index():
 </section>
 """
     return layout("/projects", "Projects: Tanishk Yadav",
-                  "Case studies with dated outcomes, point-in-time data engines, backtests, live paper-trading systems and a public-finance study by Tanishk Yadav, each with its code.",
+                  "Case studies with dated outcomes, point-in-time data engines, live paper-trading systems, data studies of NYC 311 and India's state debt, valuation course projects and tools by Tanishk Yadav.",
                   body, active="Projects")
 
 
@@ -904,7 +952,7 @@ def page_nyc311():
     body = f"""
 <section class="paper-head">
   <div class="wrap case-head">
-    <p class="crumbs"><a href="/projects">Projects</a> / <a href="/projects#data">Data and visualization</a> / NYC 311</p>
+    <p class="crumbs"><a href="/projects">Projects</a> / <a href="/projects#data">Data studies</a> / NYC 311</p>
     <div class="tband"><span class="tcode">DATA</span><span class="ttk">NYC 311</span><span class="tiss">Calendar 2024 · NYC Open Data</span><span class="tsp"></span><span class="tchip">FRE-GY 6191, NYU</span><span class="tchip">pandas, Plotly Dash</span></div>
     <div class="case-hero">
       <div class="call">
@@ -916,7 +964,7 @@ def page_nyc311():
       <aside class="outcome neutral" aria-label="The data">
         <div class="oh"><span class="olbl">The data</span><span class="chip chip-plain">2024</span></div>
         <div class="otiles">{tiles_html}</div>
-        <p class="onote">{pct(f['closed_share'])} of requests have a usable close time. One Bronx coordinate with {f['burst_rows']:,} reports is set aside; the switch below puts it back.</p>
+        <p class="onote">{pct(f['closed_share'])} of requests have a usable close time. One Bronx coordinate with {f['burst_rows']:,} reports is set aside. The switch below puts it back.</p>
       </aside>
     </div>
   </div>
@@ -934,17 +982,17 @@ def page_nyc311():
                  + "".join(f"<th>{e(b)}</th>" for b in bors) + f'<th>Total</th></tr></thead><tbody>{table}</tbody></table></div></details>')}
     {panel(2, "When in the year", f"Heat and hot water complaints in December run {f['heat_dec_aug']}x August. No other family moves more than 3x between its busiest and quietest month. " + go("Heat & Hot Water", "Show heat only"), "c-month")}
     {panel(3, "When in the week", f"{pct(f['noise_night_share'])} of noise complaints come in between 10pm and 4am. Weekends carry {pct(f['noise_weekend_share'])} of noise, against {pct(f['all_weekend_share'])} of all requests. " + go("Noise", "Show noise only"), "c-week")}
-    {panel(4, "Where", f"The Bronx files {pct(f['bronx_share_all'])} of the city's requests but {pct(f['bronx_share_heat'])} of its heat and hot water complaints and {pct(f['bronx_share_housing'])} of its housing repairs. " + go("Heat & Hot Water", "Map heat"), "c-map", note="Each square is about 650 metres across; the stronger the color, the more requests (log scale). The map shows all five boroughs whatever the borough filter says.")}
+    {panel(4, "Where", f"The Bronx files {pct(f['bronx_share_all'])} of the city's requests but {pct(f['bronx_share_heat'])} of its heat and hot water complaints and {pct(f['bronx_share_housing'])} of its housing repairs. " + go("Heat & Hot Water", "Map heat"), "c-map", note="Each square is about 650 metres across. The stronger the color, the more requests (log scale). The map shows all five boroughs whatever the borough filter says.")}
     {panel(5, "How fast it gets closed", f"The Bronx's median request takes {f['bronx_median_h']:.1f} hours to close, Queens' {f['queens_median_h']:.1f}. Most of the gap is what each borough reports: {pct(f['bronx_heat_housing_share'])} of Bronx requests are heat or housing repairs, which take days, against {pct(f['queens_heat_housing_share'])} in Queens. Give the Bronx Queens' mix of requests and its median falls to {f['bronx_median_at_queens_mix_h']:.1f} hours. Like for like, noise takes about an hour in both, and heat closes faster in the Bronx.", "c-speed",
            note="Median hours from opening to closing, on a log scale. Requests that never closed are left out.")}
     {panel(6, "Every ZIP code", f"A busier ZIP does not wait longer. Across the {f['zips_shown']} ZIPs with at least 500 requests, the rank correlation between volume and median wait is {f['zip_rank_corr']:.2f}.", "c-zip",
-           note="Each dot is a ZIP code; hover for its biggest complaint. Both axes are on a log scale.")}
+           note="Each dot is a ZIP code. Hover for its biggest complaint. Both axes are on a log scale.")}
     {panel(7, "A data problem worth catching", f"{f['burst_rows']:,} residential-noise reports came from a single Bronx coordinate: {pct(f['burst_share_of_noise'])} of all noise complaints. {f['burst_mobile_share'] * 100:.2f}% came through the mobile app and {pct(f['burst_from_sept_share'])} arrived from September on, up to {f['burst_max_day']:,} in one day. The data does not say why, so every chart leaves it out until you switch it on.", "c-burst",
            note="Daily reports from that one coordinate, 2024.")}
     <div class="cpanel" id="method"><div class="cph"><span><b>08</b>How it was built</span></div><div class="cpb cmine">
       <p class="cbyline">Final project for FRE-GY 6191, Financial Technology Visualization Lab, New York University, fall 2026.</p>
       <p>Source: {e(D['source'])}. {f['rows']:,} rows after dropping requests with no borough.</p>
-      <p>The 196 complaint types fold into nine families by complaint type and the agency that handles it. Close times come from the created and closed timestamps; a close before the open is treated as missing.</p>
+      <p>The 196 complaint types fold into nine families by complaint type and the agency that handles it. Close times come from the created and closed timestamps, and a close before the open is treated as missing.</p>
       <p>The course version is a Jupyter notebook with 12 exploratory graphics and a six-chart Plotly Dash app. This page redraws the same tables as plain SVG, so it loads instantly and needs no server.</p>
     </div></div>
 {author_box()}
@@ -1189,7 +1237,8 @@ def share_options():
         ("Pages", [("Home", ""), ("Research", "/research"), ("Thesis", "/thesis"), ("Projects", "/projects"),
                    ("CV", "/cv"), ("Writing", "/writing")]),
         ("Papers", [(p["short"], alias(f"/research/{p['slug']}")) for p in C.PAPERS]),
-        ("Projects", [(pr["short"], alias(f"/projects/{pr['slug']}")) for pr in C.PROJECTS]),
+        ("Projects", [(c["short"], alias(f"/projects/{c['slug']}")) for c in C.CASES] + [("NYC 311", "/projects/nyc-311")]
+         + [(pr["short"], alias(f"/projects/{pr['slug']}")) for pr in C.PROJECTS]),
     ]
 
 

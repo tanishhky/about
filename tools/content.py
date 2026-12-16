@@ -563,7 +563,7 @@ CASES = [
         "rating": "BUY",
         "target": "475.00",
         "call_line": "Priced at 399.83 · implied +18.8% · horizon Dec 2026",
-        "byline": "Tanishk Yadav (lead author), with Martin Baretto and Ramana Sriram. Corporate Valuation, New York University, spring 2026.",
+        "byline": "Tanishk Yadav (lead author), with Martin Barreto and Ramana Sriram. Corporate Valuation, New York University, spring 2026.",
         "lede": "We initiated coverage of Broadcom with a BUY rating and a $475 price target for December 2026. Six valuation methods, a 10,000-path Monte Carlo and a 10-sheet model stand behind that one number.",
         "outcome": {
             "status": "Target hit",
@@ -673,10 +673,60 @@ EXPERIENCE = [
     {
         "org": "SRM University-AP",
         "place": "Amaravati, India",
-        "span": "2022 to 2023",
-        "roles": [("Student Council, PR Convener", "2022 to 2023")],
+        "span": "2022 to 2024",
+        "roles": [("Student Council, PR Convener", "2023 to 2024"), ("Student Council, Member", "2022 to 2023")],
         "points": [
-            "Primary student liaison to the administration; directed cross-functional teams running the university's cultural festivals.",
+            "Represented 10,000+ students as the primary student liaison to the administration; directed cross-functional teams running the university's cultural festivals.",
+        ],
+    },
+]
+
+# ---- /projects: the shelves that hold the rest of the work. Each row states what the work is and what it
+# found, in its own terms; nothing here is a forecast unless it was made before the outcome (see CASES).
+# Data studies with their own pages: NYC 311 (built from assets/data/nyc311.json) and these PROJECTS slugs.
+DATA_STUDY_SLUGS = ["india-state-debt"]
+# Systems in the order they show: the strongest evidence first.
+SYSTEM_ORDER = ["chronofund", "pinsight", "driftedge", "regime-aware"]
+
+WORK_SHELVES = [
+    {
+        "id": "valuation",
+        "kicker": "Valuation, credit and risk",
+        "title": "Course projects on real companies and markets",
+        "head": ("Date", "Work", "What it found"),
+        "rows": [
+            {"date": "May 2026", "code": "RISK", "name": "Model risk in prediction markets",
+             "sub": "Solo final project, FRE-GY 7801 Model Risk Management, NYU",
+             "what": "A model risk framework for Kalshi and Polymarket, with the Fed's SR 11-7 as the reference and a notebook that tests each risk: market-maker worst-case loss, thin order books, calibration and oracle attacks."},
+            {"date": "Mar 2026", "code": "EQ", "name": "Schroders",
+             "sub": "Team of three, FRE-GY 6273 Corporate Valuation, NYU",
+             "what": "DCF and peer multiples value the standalone equity at \u00a33.54 to \u00a34.75 a share, against Nuveen's agreed 590p cash offer."},
+            {"date": "Feb 2026", "code": "EQ", "name": "Pebble, at the Fitbit sale",
+             "sub": "Team of three, FRE-GY 6273 Corporate Valuation, NYU",
+             "what": "Peer multiples on 2016 revenue give $14.5M to $23.2M, around the $23M Fitbit paid; a probability-weighted DCF comes out at minus $13M, so the price bought the IP and the engineers."},
+        ],
+    },
+    {
+        "id": "tools",
+        "kicker": "Tools",
+        "title": "Software I built and use",
+        "head": ("Built", "Tool", "What it does"),
+        "rows": [
+            {"date": "Dec 2026", "code": "DEV", "name": "Amber Signal", "href": "https://open-vsx.org/extension/tanishhky/amber-signal",
+             "sub": "Editor theme, published on Open VSX",
+             "what": "A black terminal-style theme for VS Code and Open VSX editors: amber marks focus and keywords, color marks state, two-letter chips mark file types."},
+            {"date": "Nov 2026", "code": "APP", "name": "healthage", "href": "https://github.com/tanishhky/healthage",
+             "sub": "Python, no dependencies",
+             "what": "Implements Google Research's 2026 Coachable Health Age paper on your own Google Health or Fitbit data, with the 12-week plans that would lower it, all local."},
+            {"date": "Oct 2026", "code": "APP", "name": "Home", "href": "https://github.com/tanishhky/newtab-dashboard",
+             "sub": "Chrome new tab, vanilla JavaScript",
+             "what": "A private new tab ordered by urgency: deadlines first, then the job hunt, a seven-day calendar and a reading library, with no extension permissions."},
+            {"date": "Aug 2026", "code": "APP", "name": "OpenStrap Edge", "href": "https://github.com/tanishhky/edge/tree/feature/m3e-reskin",
+             "sub": "Flutter, features on a fork",
+             "what": "Built a Material 3 Expressive reskin, automatic max heart rate detection, alarms and settings backup on a fork of OpenStrap Edge, the open-source WHOOP 4.0 client."},
+            {"date": "2026", "code": "WEB", "name": "This site", "href": "https://github.com/tanishhky/about",
+             "sub": "Python static site generator",
+             "what": "One content file builds every page, the four color rooms, the social cards and the charts, with build checks on the numbers each case study states."},
         ],
     },
 ]

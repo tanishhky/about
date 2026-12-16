@@ -75,6 +75,8 @@ def patch_tex(s):
         assert n == count, (a[:70], n)
         s = s.replace(a, b)
 
+    # credit: the teammate's name as NYU spells it (the original report has a typo)
+    rep("Martin Baretto", "Martin Barreto", s.count("Martin Baretto") or 1)
 
     # colors: the NYU names stay (the body uses them everywhere), their values become Signal print colors
     for name, old, new in [("nyuviolet", "57068C", "0A1020"), ("nyulight", "8900E1", "C96A08"), ("nyudark", "330050", "0A1020"),

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects: Tanishk Yadav</title>
-<meta name="description" content="Case studies with dated outcomes, point-in-time data engines, backtests, live paper-trading systems and a public-finance study by Tanishk Yadav, each with its code.">
+<meta name="description" content="Case studies with dated outcomes, point-in-time data engines, live paper-trading systems, data studies of NYC 311 and India&#x27;s state debt, valuation course projects and tools by Tanishk Yadav.">
 <link rel="canonical" href="https://www.tanishkyadav.me/projects">
 <meta name="author" content="Tanishk Yadav">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tanishk Yadav">
 <meta property="og:title" content="Projects: Tanishk Yadav">
-<meta property="og:description" content="Case studies with dated outcomes, point-in-time data engines, backtests, live paper-trading systems and a public-finance study by Tanishk Yadav, each with its code.">
+<meta property="og:description" content="Case studies with dated outcomes, point-in-time data engines, live paper-trading systems, data studies of NYC 311 and India&#x27;s state debt, valuation course projects and tools by Tanishk Yadav.">
 <meta property="og:url" content="https://www.tanishkyadav.me/projects">
 <meta property="og:image" content="https://www.tanishkyadav.me/assets/img/og/home.png?v=b540c78ba1">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,8 @@
   <div class="wrap">
     <p class="kicker">Projects</p>
     <h1>Projects</h1>
-    <p class="lede" style="margin-top:16px">Case studies first: each makes one call and shows what happened, judged by the call's own test. Then the engines, live systems and data studies behind the research, each with what it does not show and its code.</p>
+    <p class="lede" style="margin-top:16px">Case studies first: each makes one call and shows what happened, judged by the call's own test. Then the systems behind the research, the data studies, course projects on real companies and markets, and the tools I use every day.</p>
+    <nav class="jump" aria-label="Sections"><a href="#cases">Case studies</a><a href="#systems">Systems</a><a href="#data">Data studies</a><a href="#valuation">Valuation, credit and risk</a><a href="#tools">Tools</a></nav>
   </div>
 </section>
 <section style="padding-top:8px;border-top:0" id="cases">
@@ -56,20 +57,13 @@
 </section>
 <section id="systems">
   <div class="wrap">
-    <div class="section-head"><div><p class="kicker">Systems</p><h2>Engines, live systems and data studies</h2></div></div>
+    <div class="section-head"><div><p class="kicker">Systems</p><h2>Engines and live systems</h2></div></div>
     <div class="grid-2"><article class="card z-projects">
   <div class="card-body">
     <div class="card-meta"><span class="chip chip-plain">Point-in-time data engine</span></div>
     <h3><a href="/projects/chronofund">ChronoFund</a></h3>
     <p>SEC EDGAR, XBRL and Bloomberg fundamentals dated to the second the SEC accepted each filing. Four independent layers enforce the cutoff, and any violation fails at parse time rather than months later inside an inflated backtest. Survivorship-free, 65 tests.</p>
     <div class="card-links"><a href="/projects/chronofund">See the project</a></div>
-  </div>
-</article><article class="card z-projects">
-  <div class="card-body">
-    <div class="card-meta"><span class="chip chip-plain">Fundamental equity backtest</span></div>
-    <h3><a href="/projects/regime-aware">Regime-Aware Factor Strategy</a></h3>
-    <p>A walk-forward regime-switching fundamental strategy on ChronoFund data, 2008&nbsp;to&nbsp;2026, net of 2/15 fees. Fama-French five-factor attribution reports alpha decay rather than hiding it: 8.37% (t&nbsp;=&nbsp;2.73) in 2008&nbsp;to&nbsp;2017, fading to an insignificant 2.42% over the full period.</p>
-    <div class="card-links"><a href="/projects/regime-aware">See the project</a></div>
   </div>
 </article><article class="card z-projects">
   <div class="card-body">
@@ -87,6 +81,26 @@
   </div>
 </article><article class="card z-projects">
   <div class="card-body">
+    <div class="card-meta"><span class="chip chip-plain">Fundamental equity backtest</span></div>
+    <h3><a href="/projects/regime-aware">Regime-Aware Factor Strategy</a></h3>
+    <p>A walk-forward regime-switching fundamental strategy on ChronoFund data, 2008&nbsp;to&nbsp;2026, net of 2/15 fees. Fama-French five-factor attribution reports alpha decay rather than hiding it: 8.37% (t&nbsp;=&nbsp;2.73) in 2008&nbsp;to&nbsp;2017, fading to an insignificant 2.42% over the full period.</p>
+    <div class="card-links"><a href="/projects/regime-aware">See the project</a></div>
+  </div>
+</article></div>
+  </div>
+</section>
+<section id="data">
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">Data studies</p><h2>Public data, read closely</h2></div></div>
+    <div class="grid-2"><article class="card z-projects">
+  <div class="card-body">
+    <div class="card-meta"><span class="chip chip-plain">Data story</span></div>
+    <h3><a href="/projects/nyc-311">NYC 311 in 2024</a></h3>
+    <p>3,454,132 service requests to New York&#x27;s 311 line, read four ways. Heat complaints in December run 20x August, and the Bronx&#x27;s slower closes come from what it reports: at Queens&#x27; mix its median falls from 18.3&nbsp;to&nbsp;6.0 hours.</p>
+    <div class="card-links"><a href="/projects/nyc-311">See the project</a></div>
+  </div>
+</article><article class="card z-projects">
+  <div class="card-body">
     <div class="card-meta"><span class="chip chip-plain">Public-finance study</span></div>
     <h3><a href="/projects/india-state-debt">India&#x27;s State Debt</a></h3>
     <p>Splits the debt of India&#x27;s 28 states into deficits, interest, real growth and inflation, from 25 RBI spreadsheets. Growth beat the cost of debt in every state over FY2015-24, yet debt rose from 22.9% to 28.8% of GSDP. 11 tests, CI.</p>
@@ -95,6 +109,19 @@
 </article></div>
   </div>
 </section>
+<section id="valuation">
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">Valuation, credit and risk</p><h2>Course projects on real companies and markets</h2></div></div>
+    <div class="shelf-wrap"><table class="shelf work"><thead><tr><th>Date</th><th aria-label="Type"></th><th>Work</th><th>What it found</th></tr></thead><tbody><tr><td class="sd">May 2026</td><td><span class="tcode">RISK</span></td><td class="sn"><span>Model risk in prediction markets</span><small>Solo final project, FRE-GY 7801 Model Risk Management, NYU</small></td><td class="sw">A model risk framework for Kalshi and Polymarket, with the Fed&#x27;s SR 11-7 as the reference and a notebook that tests each risk: market-maker worst-case loss, thin order books, calibration and oracle attacks.</td></tr><tr><td class="sd">Mar 2026</td><td><span class="tcode">EQ</span></td><td class="sn"><span>Schroders</span><small>Team of three, FRE-GY 6273 Corporate Valuation, NYU</small></td><td class="sw">DCF and peer multiples value the standalone equity at £3.54 to £4.75 a share, against Nuveen&#x27;s agreed 590p cash offer.</td></tr><tr><td class="sd">Feb 2026</td><td><span class="tcode">EQ</span></td><td class="sn"><span>Pebble, at the Fitbit sale</span><small>Team of three, FRE-GY 6273 Corporate Valuation, NYU</small></td><td class="sw">Peer multiples on 2016 revenue give $14.5M to $23.2M, around the $23M Fitbit paid; a probability-weighted DCF comes out at minus $13M, so the price bought the IP and the engineers.</td></tr></tbody></table></div>
+  </div>
+</section>
+<section id="tools">
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">Tools</p><h2>Software I built and use</h2></div></div>
+    <div class="shelf-wrap"><table class="shelf work"><thead><tr><th>Built</th><th aria-label="Type"></th><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td class="sd">Dec 2026</td><td><span class="tcode">DEV</span></td><td class="sn"><a href="https://open-vsx.org/extension/tanishhky/amber-signal">Amber Signal</a><small>Editor theme, published on Open VSX</small></td><td class="sw">A black terminal-style theme for VS Code and Open VSX editors: amber marks focus and keywords, color marks state, two-letter chips mark file types.</td></tr><tr><td class="sd">Nov 2026</td><td><span class="tcode">APP</span></td><td class="sn"><a href="https://github.com/tanishhky/healthage">healthage</a><small>Python, no dependencies</small></td><td class="sw">Implements Google Research&#x27;s 2026 Coachable Health Age paper on your own Google Health or Fitbit data, with the 12-week plans that would lower it, all local.</td></tr><tr><td class="sd">Oct 2026</td><td><span class="tcode">APP</span></td><td class="sn"><a href="https://github.com/tanishhky/newtab-dashboard">Home</a><small>Chrome new tab, vanilla JavaScript</small></td><td class="sw">A private new tab ordered by urgency: deadlines first, then the job hunt, a seven-day calendar and a reading library, with no extension permissions.</td></tr><tr><td class="sd">Aug 2026</td><td><span class="tcode">APP</span></td><td class="sn"><a href="https://github.com/tanishhky/edge/tree/feature/m3e-reskin">OpenStrap Edge</a><small>Flutter, features on a fork</small></td><td class="sw">Built a Material 3 Expressive reskin, automatic max heart rate detection, alarms and settings backup on a fork of OpenStrap Edge, the open-source WHOOP 4.0 client.</td></tr><tr><td class="sd">2026</td><td><span class="tcode">WEB</span></td><td class="sn"><a href="https://github.com/tanishhky/about">This site</a><small>Python static site generator</small></td><td class="sw">One content file builds every page, the four color rooms, the social cards and the charts, with build checks on the numbers each case study states.</td></tr></tbody></table></div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="section-head"><div><p class="kicker">Research</p><h2>The papers these systems support</h2></div>
