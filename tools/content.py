@@ -698,6 +698,12 @@ WORK_SHELVES = [
         "title": "Course projects on real companies and markets",
         "head": ("Date", "Work", "What it found"),
         "rows": [
+            {"date": "Dec 2026", "code": "OPS", "name": "An AI agent on wire exceptions",
+             "sub": "Individual assignment, FRE-GY 6123 Financial Risk Management, NYU",
+             "what": "For a hypothetical $750bn bank letting an AI agent release held wires, the one-year 99.9% loss is set by the release cap, not the error rate: $404m against a $250m appetite, back inside it once the daily autonomous cap falls from $500m to $301m."},
+            {"date": "Dec 2026", "code": "RISK", "name": "NVIDIA as market risk",
+             "sub": "Individual assignment, FRE-GY 6123 Financial Risk Management, NYU",
+             "what": "From late October to mid-December 2026, NVIDIA's index weight turned its firm-specific risk into market risk: it explained 18% of S&P 500 variance. A factor model that treats that risk as diversified understates a fund's 10-day 99% VaR on NVIDIA stock, notes and a GPU-backed loan by 27%."},
             {"date": "Dec 2026", "code": "CMD", "name": "Jet fuel cross-hedge", "href": "https://github.com/tanishhky/fre6921-jet-fuel-cross-hedge",
              "sub": "Team of three, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
              "what": "Out of sample, a one-to-one hedge of Gulf Coast jet fuel with heating oil futures removes 86% of one-month price variance on quoted front-month prices but 71% once contract rolls are adjusted, so the usual measure flatters the hedge. A margin engine sizes the cash calls: up to $91M within one quarter of 2008 for 50 million gallons."},
