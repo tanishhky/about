@@ -106,6 +106,21 @@
     area.addEventListener("pointermove", show);
     area.addEventListener("pointerleave", hide);
   });
+  // Charts whose marks carry data-tip text: show it beside the pointer.
+  document.querySelectorAll(".br-chart").forEach(function (box) {
+    var tip = box.querySelector(".cc-tip");
+    if (!tip) return;
+    box.addEventListener("pointermove", function (ev) {
+      var t = ev.target.closest("[data-tip]");
+      if (!t) { tip.hidden = true; return; }
+      var b = box.getBoundingClientRect(), x = ev.clientX - b.left + box.scrollLeft, y = ev.clientY - b.top;
+      tip.textContent = t.getAttribute("data-tip"); tip.hidden = false;
+      var left = x + 14;
+      if (left + tip.offsetWidth > box.clientWidth + box.scrollLeft) left = x - tip.offsetWidth - 14;
+      tip.style.left = left + "px"; tip.style.top = Math.max(0, y - 40) + "px";
+    });
+    box.addEventListener("pointerleave", function () { tip.hidden = true; });
+  });
   // Owner opt-out: ?notrack=1 turns Google Analytics off in this browser (the flag is
   // read in <head> before GA loads), ?notrack=0 turns it back on. Say which, briefly.
   var nt = /[?&]notrack=([01])(&|$)/.exec(location.search);

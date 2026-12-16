@@ -273,6 +273,8 @@ def work_shelf(sh):
 def any_card(slug):
     if slug == "nyc-311":
         return nyc311_card()
+    if slug == "binary-risk":
+        return binrisk_card()
     for p in C.PAPERS:
         if p["slug"] == slug:
             return paper_card(p, thumbnail=False)
@@ -346,7 +348,7 @@ def page_home():
     stats = "".join(f'<a class="stat" href="/{room}" data-room="{room}"><div class="stat-num">{e(n)}</div><div class="stat-label">{e(l)}</div></a>' for n, l, room in H["stats"])
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.THESIS["pillars"])
     scale = "".join(f'<div class="stat"><div class="stat-num">{e(n)}</div><div class="stat-label">{e(l)}</div></div>' for n, l in C.THESIS["scale"])
-    home_work = "".join(project_card(pr) for pr in systems()) + nyc311_card() + "".join(project_card(pr) for pr in studies())
+    home_work = binrisk_card() + "".join(project_card(pr) for pr in systems()) + nyc311_card() + "".join(project_card(pr) for pr in studies())
     principles = "".join(f'<div class="principle"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.PRINCIPLES)
     exp = C.EXPERIENCE[0]
     posts = "".join(
@@ -631,7 +633,7 @@ def page_projects_index():
 <section id="systems">
   <div class="wrap">
     <div class="section-head"><div><p class="kicker">Systems</p><h2>Engines and live systems</h2></div></div>
-    <div class="grid-2">{"".join(project_card(pr) for pr in systems())}</div>
+    <div class="grid-2">{binrisk_card()}{"".join(project_card(pr) for pr in systems())}</div>
   </div>
 </section>
 <section id="data">
@@ -1005,6 +1007,259 @@ def page_nyc311():
                   body, og_image="/assets/img/og/nyc-311.png", active="Projects", extra_head=js)
 
 
+# ------------------------------------------------------------------ binary-contract market risk
+# /projects/binary-risk, the FRE-GY 7801 project. Data: assets/data/binrisk.json, built by tools/binrisk_data.py
+# from the binary-book-risk repo (its results/ CSVs, report/data files and the report's generated number
+# macros). Charts are SVG drawn here; marks carry data-tip text for the hover in site.js. Every claim the
+# prose makes is asserted against the data before the page is written.
+BR_MODELS = [("HS", "Historical simulation"), ("N", "Normal, EWMA volatility"), ("FHS-P", "Filtered HS in price"),
+             ("FHS-X", "Log-odds diffusion"), ("BIN-S", "+ scheduled settlement"), ("BIN", "+ settlement hazard")]
+
+
+def binrisk_data():
+    with open(os.path.join(ROOT, "assets", "data", "binrisk.json")) as fh:
+        return json.load(fh)
+
+
+def br_pct(x, d=2):
+    return f"{x * 100:.{d}f}%"
+
+
+def br_money(x):
+    return f"${abs(x):,.0f}"
+
+
+def br_backtest(D):
+    """Exception rate of 99% VaR with its day-clustered interval, long and short, against the 1% target."""
+    rows = {(r["model"], r["side"]): r for r in D["main"]}
+    W, L, T, rh = 1000, 236, 44, 40
+    H = T + rh * len(BR_MODELS) + 36
+    lo, hi = 0.005, 0.025
+    o = [f'<svg viewBox="0 0 {W} {H}" class="cc" role="img" aria-label="Exception rate of 99% VaR by model, long and short">']
+    for i, (m, name) in enumerate(BR_MODELS):
+        y = T + i * rh + rh / 2
+        o.append(f'<text x="{L - 14}" y="{y + 5:.0f}" text-anchor="end" class="name{" sel" if m == "BIN" else ""}">{e(name)}</text>')
+    for side, title, x0, x1 in (("l", "LONG ONE SHARE", 252, 604), ("s", "SHORT ONE SHARE", 640, 992)):
+        X = lambda v, x0=x0, x1=x1: x0 + (v - lo) / (hi - lo) * (x1 - x0)
+        o.append(f'<text x="{x0}" y="18" class="ink strong">{title}</text>')
+        for t in (0.005, 0.01, 0.015, 0.02, 0.025):
+            o.append(f'<line x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{T - 8}" y2="{H - 30}" class="grid"/>'
+                     f'<text x="{X(t):.1f}" y="{H - 10}" text-anchor="middle">{t * 100:g}%</text>')
+        o.append(f'<line x1="{X(0.01):.1f}" x2="{X(0.01):.1f}" y1="{T - 8}" y2="{H - 30}" class="tgt"/>')
+        if side == "l":
+            o.append(f'<text x="{X(0.01) + 6:.1f}" y="{T - 12}" class="mk">TARGET 1%</text>')
+        for i, (m, name) in enumerate(BR_MODELS):
+            r, y = rows[(m, side)], T + i * rh + rh / 2
+            tip = f"{name}, {'long' if side == 'l' else 'short'}: {br_pct(r['rate'])} of days ({br_pct(r['lo'])} to {br_pct(r['hi'])})"
+            o.append(f'<g data-tip="{e(tip)}"><rect x="{x0}" y="{y - rh / 2:.0f}" width="{x1 - x0}" height="{rh}" class="hitrow"/>'
+                     f'<line x1="{X(r["lo"]):.1f}" x2="{X(r["hi"]):.1f}" y1="{y:.0f}" y2="{y:.0f}" class="ci"/>'
+                     f'<circle cx="{X(r["rate"]):.1f}" cy="{y:.0f}" r="{7 if m == "BIN" else 5.5}" class="{"dot-focus" if m == "BIN" else "dot-rest"}"/></g>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def br_settle(D):
+    """Exception rate on scheduled-settlement days, long and short, by model."""
+    rows = {(r["model"], r["side"]): r for r in D["regime"] if r["group"] == "scheduled resolution"}
+    W, L, T, rh, R = 1000, 236, 40, 46, 70
+    H = T + rh * len(BR_MODELS) + 30
+    top = 0.45
+    X = lambda v: L + v / top * (W - L - R)
+    o = [f'<svg viewBox="0 0 {W} {H}" class="cc" role="img" aria-label="Exception rate on scheduled-settlement days by model">',
+         f'<rect x="{L}" y="8" width="14" height="10" rx="2" class="bar-l"/><text x="{L + 20}" y="18" class="ink">Long</text>'
+         f'<rect x="{L + 90}" y="8" width="14" height="10" rx="2" class="bar-s"/><text x="{L + 110}" y="18" class="ink">Short</text>']
+    for t in (0, 0.1, 0.2, 0.3, 0.4):
+        o.append(f'<line x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{T - 6}" y2="{H - 26}" class="grid"/>'
+                 f'<text x="{X(t):.1f}" y="{H - 8}" text-anchor="middle">{t * 100:.0f}%</text>')
+    for i, (m, name) in enumerate(BR_MODELS):
+        y = T + i * rh
+        o.append(f'<text x="{L - 14}" y="{y + rh / 2 + 2:.0f}" text-anchor="end" class="name{" sel" if m == "BIN" else ""}">{e(name)}</text>')
+        for k, side in enumerate(("l", "s")):
+            r = rows[(m, side)]
+            yy, w = y + 6 + k * 17, max(X(r["rate"]) - L, 1.5)
+            tip = f"{name}, {'long' if side == 'l' else 'short'}: exceeded on {br_pct(r['rate'])} of {r['n']:,} settlement days"
+            o.append(f'<g data-tip="{e(tip)}"><rect x="{L}" y="{yy:.0f}" width="{w:.1f}" height="14" rx="3" class="bar-{side}"/>'
+                     f'<text x="{L + w + 6:.1f}" y="{yy + 11:.0f}" class="val">{br_pct(r["rate"])}</text></g>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def br_fomc(D):
+    """Hourly one-day 99% VaR for 10,000 shares of Kalshi's 'Cut 25bps' before the 18 Sep 2024 decision."""
+    F = D["fomc"]
+    W, L, R = 1000, 70, 20
+    pT, pH, dT, dH = 30, 90, 160, 220
+    H = dT + dH + 40
+    X = lambda hd: L + (hd + 8) / 8 * (W - L - R)
+    Yp = lambda v: pT + (1 - v) * pH
+    Yd = lambda v: dT + (1 - v / 7000) * dH
+    o = [f'<svg viewBox="0 0 {W} {H}" class="cc" role="img" aria-label="Hourly VaR before the September 2024 FOMC decision">',
+         f'<rect x="{X(-1):.1f}" y="{pT}" width="{X(0) - X(-1):.1f}" height="{dT + dH - pT}" class="band"/>',
+         f'<text x="{X(-1) - 8:.1f}" y="{pT + 12}" text-anchor="end" class="ink">DECISION INSIDE THE 24-HOUR HORIZON</text>']
+    for v in (0, 0.5, 1):
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{Yp(v):.1f}" y2="{Yp(v):.1f}" class="grid"/><text x="{L - 8}" y="{Yp(v) + 4:.1f}" text-anchor="end">{v:g}</text>')
+    o.append(f'<text x="{L}" y="{pT - 10}" class="ink">PRICE OF "CUT 25 BP"</text>')
+    for v in (0, 2000, 4000, 6000):
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{Yd(v):.1f}" y2="{Yd(v):.1f}" class="grid"/><text x="{L - 8}" y="{Yd(v) + 4:.1f}" text-anchor="end">{v // 1000}k</text>')
+    o.append(f'<text x="{L}" y="{dT - 10}" class="ink">ONE-DAY 99% VAR AND REALIZED 24-HOUR LOSS, DOLLARS</text>')
+    for d in range(-8, 1):
+        o.append(f'<text x="{X(d):.1f}" y="{H - 14}" text-anchor="middle">{d}</text>')
+    o.append(f'<text x="{W - R}" y="{H - 0}" text-anchor="end">DAYS BEFORE THE DECISION</text>')
+    pts = lambda col, Y: " ".join(f"{X(r[0]):.1f},{Y(r[col]):.1f}" for r in F)
+    o.append(f'<polyline points="{pts(1, Yp)}" class="line"/>')
+    o.append(f'<polyline points="{pts(2, Yd)}" class="ln-hs"/><polyline points="{pts(3, Yd)}" class="ln-fx"/><polyline points="{pts(4, Yd)}" class="ln-bin"/>')
+    for r in F:
+        if r[5] > 0:
+            o.append(f'<circle cx="{X(r[0]):.1f}" cy="{Yd(r[5]):.1f}" r="2.6" class="loss"/>')
+    # legend row
+    lx = L + 380
+    o.append(f'<line x1="{lx}" x2="{lx + 22}" y1="{dT - 14}" y2="{dT - 14}" class="ln-bin"/><text x="{lx + 28}" y="{dT - 10}" class="ink">Engine (BIN)</text>'
+             f'<line x1="{lx + 140}" x2="{lx + 162}" y1="{dT - 14}" y2="{dT - 14}" class="ln-hs"/><text x="{lx + 168}" y="{dT - 10}" class="ink">Hist. sim.</text>'
+             f'<line x1="{lx + 260}" x2="{lx + 282}" y1="{dT - 14}" y2="{dT - 14}" class="ln-fx"/><text x="{lx + 288}" y="{dT - 10}" class="ink">Log-odds</text>'
+             f'<circle cx="{lx + 380}" cy="{dT - 14}" r="3" class="loss"/><text x="{lx + 388}" y="{dT - 10}" class="ink">Loss</text>')
+    step = (X(F[1][0]) - X(F[0][0]))
+    for r in F:
+        h = -r[0] * 24
+        tip = (f"{h:.0f} h before: price {r[1]:.3f} · VaR: engine {br_money(r[4])}, hist. sim. {br_money(r[2])}, log-odds {br_money(r[3])}"
+               + (f" · loss {br_money(r[5])}" if r[5] > 0 else ""))
+        o.append(f'<rect x="{X(r[0]) - step / 2:.1f}" y="{pT}" width="{step:.1f}" height="{dT + dH - pT}" class="hitrow" data-tip="{e(tip)}"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def br_basel(D):
+    """Exceptions of the favourite book's 99% VaR in the trailing 250 days, against the Basel zones."""
+    B = D["basel"]
+    W, L, R, T, Hp = 1000, 60, 90, 20, 260
+    H = T + Hp + 34
+    t0, t1 = B[0][0], B[-1][0]
+    X = lambda t: L + (t - t0) / (t1 - t0) * (W - L - R)
+    Y = lambda v: T + (1 - v / 35) * Hp
+    o = [f'<svg viewBox="0 0 {W} {H}" class="cc" role="img" aria-label="Basel traffic light for the favourite book">']
+    for v in (0, 10, 20, 30):
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/><text x="{L - 8}" y="{Y(v) + 4:.1f}" text-anchor="end">{v}</text>')
+    o.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(5):.1f}" y2="{Y(5):.1f}" class="cl"/><text x="{W - R + 6}" y="{Y(5) + 4:.1f}">YELLOW 5</text>'
+             f'<line x1="{L}" x2="{W - R}" y1="{Y(10):.1f}" y2="{Y(10):.1f}" class="cl"/><text x="{W - R + 6}" y="{Y(10) + 4:.1f}">RED 10</text>')
+    for yr in (2025, 2026):
+        if t0 <= yr <= t1:
+            o.append(f'<text x="{X(yr):.1f}" y="{H - 10}" text-anchor="middle">{yr}</text><line x1="{X(yr):.1f}" x2="{X(yr):.1f}" y1="{T + Hp}" y2="{T + Hp + 5}" class="grid"/>')
+    for col, cls in ((1, "ln-hs"), (2, "ln-fx"), (3, "ln-bin")):
+        o.append(f'<polyline points="{" ".join(f"{X(r[0]):.1f},{Y(r[col]):.1f}" for r in B)}" class="{cls}"/>')
+    lx = L + 10
+    o.append(f'<line x1="{lx}" x2="{lx + 22}" y1="{T + 6}" y2="{T + 6}" class="ln-hs"/><text x="{lx + 28}" y="{T + 10}" class="ink">Hist. sim.</text>'
+             f'<line x1="{lx + 120}" x2="{lx + 142}" y1="{T + 6}" y2="{T + 6}" class="ln-fx"/><text x="{lx + 148}" y="{T + 10}" class="ink">Independent outcomes</text>'
+             f'<line x1="{lx + 330}" x2="{lx + 352}" y1="{T + 6}" y2="{T + 6}" class="ln-bin"/><text x="{lx + 358}" y="{T + 10}" class="ink">Event factor (EVT)</text>')
+    step = X(B[1][0]) - X(B[0][0])
+    for r in B:
+        yr = int(r[0]); day = (r[0] - yr) * 365.25
+        d = datetime.date(yr, 1, 1) + datetime.timedelta(days=int(day))
+        tip = f"Window to {d.day} {d:%b %Y}: hist. sim. {r[1]}, independent {r[2]}, event factor {r[3]} exceptions"
+        o.append(f'<rect x="{X(r[0]) - step / 2:.1f}" y="{T}" width="{step:.1f}" height="{Hp}" class="hitrow" data-tip="{e(tip)}"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def page_binrisk():
+    D = binrisk_data()
+    n = D["n"]
+    main = {(r["model"], r["side"]): r for r in D["main"]}
+    shown = [m for m, _ in BR_MODELS]
+    # claims in the prose
+    for side in "ls":
+        gap = {m: abs(main[(m, side)]["rate"] - 0.01) for m in shown}
+        assert min(gap, key=gap.get) == "BIN", f"BIN is closest to 1% ({side})"
+        assert main[("BIN", side)]["rate"] < main[("HS", side)]["rate"]
+    ok_es = [m for m in shown if all(main[(m, sd)]["z2lo"] <= 0 for sd in "ls")]
+    assert ok_es == ["BIN"], ok_es
+    reg = {(r["group"], r["model"], r["side"]): r for r in D["regime"]}
+    nojump = [reg[("scheduled resolution", m, sd)]["rate"] for m in ("HS", "N", "FHS-P", "FHS-X") for sd in "ls"]
+    bin_set = [reg[("scheduled resolution", "BIN", sd)]["rate"] for sd in "ls"]
+    n_set = reg[("scheduled resolution", "BIN", "l")]["n"]
+    assert max(bin_set) < 0.01 < min(nojump)
+    assert n["fomcExcJHS"] == n["fomcNJ"] and n["fomcExcJBIN"] == "0"
+    lim = {(r["venue"], r["rule"]): r for r in D["limits"]}
+    l0, lj = lim[("all", "none")], lim[("all", "jump_var")]
+    assert lj["es975"] > l0["es975"] and lj["worst_day"] > l0["worst_day"]
+    bk = {(r["book"], r["settle"]): r for r in D["books"]}
+    lad = bk[("ladder", True)]
+    assert lad["EVT"] < 0.01 < lad["IND"]
+
+    tiles = [("Engine, long", br_pct(main[("BIN", "l")]["rate"])), ("Engine, short", br_pct(main[("BIN", "s")]["rate"])),
+             ("Hist. sim., long", br_pct(main[("HS", "l")]["rate"])), ("Hist. sim., short", br_pct(main[("HS", "s")]["rate"]))]
+    tiles_html = "".join(f'<div><span class="ot-l">{e(a)}</span><span class="ot-v">{e(b)}</span></div>' for a, b in tiles)
+    books = [("ladder", "Ladder"), ("spread", "Spread"), ("basket", "Basket"), ("shortfield", "Short field")]
+    book_rows = "".join(f'<tr><td>{e(nm)}</td>' + "".join(f'<td>{br_pct(bk[(b, j)][m])}</td>' for j in (False, True) for m in ("HS", "IND", "EVT"))
+                        + "</tr>" for b, nm in books)
+    rules = [(("all", "none"), "None"), (("all", "concentration"), "Concentration"), (("all", "resolution"), "Resolution"),
+             (("all", "jump_var"), "Jump VaR"), (("all", "all"), "All three")]
+    lim_rows = "".join(f'<tr><td>{e(nm)}</td><td>{br_money(lim[k]["mean_gross"])}</td><td>{br_money(lim[k]["worst_day"])}</td>'
+                       f'<td>{br_money(lim[k]["q01"])}</td><td>{br_money(lim[k]["es975"])}</td></tr>' for k, nm in rules)
+
+    def panel(num, title, finding, chart, right="", note=""):
+        fnd = f'<p class="find"><span>Finding</span>{finding}</p>' if finding else ""
+        nt = f'<p class="cpcap">{note}</p>' if note else ""
+        return (f'<div class="cpanel"><div class="cph"><span><b>{num:02d}</b>{e(title)}</span><span class="cph-r">{e(right)}</span></div>'
+                f'<div class="cpb">{fnd}{chart}</div>{nt}</div>')
+
+    chart = lambda svg: f'<div class="case-chart br-chart">{svg}<div class="cc-tip" hidden></div></div>'
+    body = f"""
+<section class="paper-head">
+  <div class="wrap case-head">
+    <p class="crumbs"><a href="/projects">Projects</a> / <a href="/projects#systems">Systems</a> / Binary-contract risk</p>
+    <div class="tband"><span class="tcode">RISK</span><span class="ttk">BINARY VAR</span><span class="tiss">Polymarket and Kalshi · {e(n['evalStart'])} to {e(n['evalEnd'])}</span><span class="tsp"></span><span class="tchip">FRE-GY 7801, NYU</span><span class="tchip">Solo project</span></div>
+    <div class="case-hero">
+      <div class="call">
+        <p class="kicker">Risk engine</p>
+        <h1 class="story-h1">Market risk for contracts that pay one dollar or nothing</h1>
+        <p class="lede">A prediction-market contract settles at 0 or 1, usually on a date fixed in advance, and contracts on one event are tied together. I built a one-day risk engine that moves prices in log-odds, mixes in settlement with a probability estimated from past data, and links contracts through their event, then backtested it on {e(n['nEvalDays'])} contract-days from {e(n['nEvalContracts'])} resolved contracts.</p>
+        <div class="actions"><a class="btn btn-primary" href="/papers/yadav-2026-binary-contract-risk.pdf">Read the report (PDF)</a><a class="btn" href="#backtest">See the backtest</a></div>
+      </div>
+      <aside class="outcome" aria-label="The backtest">
+        <div class="oh"><span class="olbl">99% VaR, days exceeded</span><span class="chip chip-hit">{CHECK} Closest to 1%</span></div>
+        <div class="otiles">{tiles_html}</div>
+        <p class="onote">Share of {e(n['nEvalDays'])} contract-days on which a one-share loss beat the 99% one-day VaR. A model that is right is exceeded on 1% of days.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="case-body" id="backtest">
+  <div class="wrap">
+    {panel(1, "The backtest", f"The engine's VaR is exceeded on {br_pct(main[('BIN','l')]['rate'])} of long days and {br_pct(main[('BIN','s')]['rate'])} of short days, the closest of six models to 1%. Historical simulation is exceeded on {br_pct(main[('HS','l')]['rate'])} and {br_pct(main[('HS','s')]['rate'])}. The engine's expected shortfall is also the only one that is not too small on either side.", chart(br_backtest(D)), "All contract-days", "Dots are exception rates, bars their 95% intervals from resampling whole days. The last two rows add settlement to the log-odds diffusion above them: first scheduled settlement, then the hazard of early settlement.")}
+    {panel(2, "Where the others break", f"On the {n_set:,} days a contract was scheduled to settle, models without a settlement jump were exceeded on {br_pct(min(nojump))} to {br_pct(max(nojump))} of them. The engine was exceeded on {br_pct(bin_set[0])} of long days, by design: when the losing outcome has more than a 1% chance, the 99% VaR is the whole stake.", chart(br_settle(D)), "Scheduled-settlement days")}
+    {panel(3, "The September 2024 Fed decision, hour by hour", f"Over {n['fomcN']} hourly forecasts for 10,000 shares of Kalshi's “Cut 25bps”, historical simulation was exceeded {n['fomcExcHS']} times and the engine {n['fomcExcBIN']}. In the last {n['fomcNJ']} hours, with the decision inside the horizon, historical simulation was exceeded every hour and the engine never: its VaR was the whole {n['fomcVarBinJ']} position, against {n['fomcVarHsJ']} from historical simulation. The Fed cut by 50 basis points and the contract paid nothing.", chart(br_fomc(D)), "Hourly, Sep 2024", "Dots are the loss over the following 24 hours; hover for each hour's numbers.")}
+    {panel(4, "Contracts on one event move together", f"An event factor raises risk for nested ladders and lowers it for baskets of rival outcomes. On settlement days a ladder's VaR under independence was exceeded on {br_pct(lad['IND'])} of days, the event model's on {br_pct(lad['EVT'])}.", f'<div class="tbl-wrap"><table class="ctable dtable"><thead><tr><th rowspan="2">Book</th><th colspan="3">Ordinary days</th><th colspan="3">Settlement days</th></tr><tr><th>Hist. sim.</th><th>Independent</th><th>Event</th><th>Hist. sim.</th><th>Independent</th><th>Event</th></tr></thead><tbody>{book_rows}</tbody></table></div>', "Exception rate of 99% VaR", "A ladder is long nested contracts (Bitcoin above $100,000, $110,000 and $120,000), a spread long the favourite and short the runner-up, a basket long the three likeliest outcomes, a short field short every outcome under five cents.")}
+    {panel(5, "A book over two years", f"A book of $100 in every contract priced 0.80 to 0.97, run for {n['bzDays']} days: historical simulation sat in the Basel red zone in {n['bznoneHSRed']}% of 250-day windows, with {n['bznoneHSExc']} exceptions. The event model was green in {n['bznoneEVTGreen']}% and never red, with {n['bznoneEVTExc']}.", chart(br_basel(D)), "Trailing 250 days")}
+    {panel(6, "Limits that cut the tail", f"Capping each position's jump-aware VaR at $10 cut the book's expected shortfall from {br_money(l0['es975'])} to {br_money(lj['es975'])} and its worst day from {br_money(l0['worst_day'])} to {br_money(lj['worst_day'])}, while gross exposure fell only from {br_money(l0['mean_gross'])} to {br_money(lj['mean_gross'])}.", f'<div class="tbl-wrap"><table class="ctable dtable"><thead><tr><th>Limit</th><th>Mean gross</th><th>Worst day</th><th>1% day</th><th>ES 97.5%</th></tr></thead><tbody>{lim_rows}</tbody></table></div>', "Favourite book, daily losses", "Limits fixed before they were run. Tail figures are losses in dollars at mid prices; the book's P&amp;L ignores spreads and is not a trading result.")}
+    <div class="cpanel"><div class="cph"><span><b>07</b>What it does not show</span></div><div class="cpb cmine">
+      <p>The panel marks each contract once a day, so a contract quoted, repriced and settled within a day is one move. Polymarket marks come from 12-hour bars, and only Kalshi supplies spreads and volume.</p>
+      <p>Contracts that settle without notice, mostly long-shots at the minimum tick, beat every model including this one. The typical such exception costs a twentieth of a cent, and the ranking holds with them removed.</p>
+      <p>The sample was chosen on lifetime volume, which is not known in advance.</p>
+    </div></div>
+    <div class="cpanel" id="method"><div class="cph"><span><b>08</b>How it was built</span></div><div class="cpb cmine">
+      <p class="cbyline">Solo final project for FRE-GY 7801 Real-Time Risk Management, New York University, fall 2026.</p>
+      <p>Python collectors pull every resolved contract from Polymarket and Kalshi that met rules fixed before any result was computed: {e(n['nContracts'])} contracts and {e(n['nDays'])} contract-days. The engine runs filtered historical simulation in log-odds with RiskMetrics volatility, a scheduled-settlement probability per venue and a hazard for early settlement, both estimated only from the past. A test scrambles every mark after a cutoff and checks that no earlier forecast changes.</p>
+      <p>The ten-page report generates every number from the results files.</p>
+      <div class="actions"><a class="btn btn-small btn-primary" href="/papers/yadav-2026-binary-contract-risk.pdf">Report (PDF)</a></div>
+    </div></div>
+{author_box()}
+  </div>
+</section>
+"""
+    return layout("/projects/binary-risk", "Binary-contract market risk: Tanishk Yadav",
+                  f"A one-day risk engine for Polymarket and Kalshi contracts: 99% VaR exceeded on {br_pct(main[('BIN','l')]['rate'])} of long and {br_pct(main[('BIN','s')]['rate'])} of short days over {n['nEvalDays']} contract-days, against {br_pct(main[('HS','l')]['rate'])} and {br_pct(main[('HS','s')]['rate'])} for historical simulation.",
+                  body, og_image="/assets/img/og/home.png", active="Projects")
+
+
+def binrisk_card():
+    D = binrisk_data()
+    main = {(r["model"], r["side"]): r for r in D["main"]}
+    return project_card({"slug": "binary-risk", "tag": "Risk engine", "short": "Binary-contract market risk",
+                         "card": f"One-day VaR and expected shortfall for Polymarket and Kalshi contracts that settle at 0 or 1. "
+                                 f"On {D['n']['nEvalDays']} contract-days its 99% VaR is exceeded on {br_pct(main[('BIN','l')]['rate'])} of long "
+                                 f"and {br_pct(main[('BIN','s')]['rate'])} of short days, against {br_pct(main[('HS','l')]['rate'])} and "
+                                 f"{br_pct(main[('HS','s')]['rate'])} for historical simulation."})
+
+
 def page_thesis():
     T = C.THESIS
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in T["pillars"])
@@ -1237,7 +1492,7 @@ def share_options():
         ("Pages", [("Home", ""), ("Research", "/research"), ("Thesis", "/thesis"), ("Projects", "/projects"),
                    ("CV", "/cv"), ("Writing", "/writing")]),
         ("Papers", [(p["short"], alias(f"/research/{p['slug']}")) for p in C.PAPERS]),
-        ("Projects", [(c["short"], alias(f"/projects/{c['slug']}")) for c in C.CASES] + [("NYC 311", alias("/projects/nyc-311"))]
+        ("Projects", [(c["short"], alias(f"/projects/{c['slug']}")) for c in C.CASES] + [("NYC 311", alias("/projects/nyc-311")), ("Binary-contract risk", alias("/projects/binary-risk"))]
          + [(pr["short"], alias(f"/projects/{pr['slug']}")) for pr in C.PROJECTS]),
     ]
 
@@ -1311,13 +1566,14 @@ def main():
     for c in C.CASES:
         pages[f"projects/{c['slug']}.html"] = page_case(c)
     pages["projects/nyc-311.html"] = page_nyc311()
+    pages["projects/binary-risk.html"] = page_binrisk()
     for rel, text in pages.items():
         for bad in ("—", "–"):
             assert bad not in text, f"dash character in {rel}"
         write(rel, text)
 
     urls = (["/", "/research", "/projects", "/thesis", "/cv", "/writing"] + [f"/research/{p['slug']}" for p in C.PAPERS]
-            + [f"/projects/{c['slug']}" for c in C.CASES] + ["/projects/nyc-311"] + [f"/projects/{pr['slug']}" for pr in C.PROJECTS])
+            + [f"/projects/{c['slug']}" for c in C.CASES] + ["/projects/nyc-311", "/projects/binary-risk"] + [f"/projects/{pr['slug']}" for pr in C.PROJECTS])
     today = date.today().isoformat()
     sm = "".join(f"<url><loc>{BASE}{u if u != '/' else '/'}</loc><lastmod>{today}</lastmod></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
