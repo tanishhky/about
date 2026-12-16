@@ -1039,7 +1039,7 @@ def br_backtest(D):
     for i, (m, name) in enumerate(BR_MODELS):
         y = T + i * rh + rh / 2
         o.append(f'<text x="{L - 14}" y="{y + 5:.0f}" text-anchor="end" class="name{" sel" if m == "BIN" else ""}">{e(name)}</text>')
-    for side, title, x0, x1 in (("l", "LONG ONE SHARE", 252, 604), ("s", "SHORT ONE SHARE", 640, 992)):
+    for side, title, x0, x1 in (("l", "LONG ONE SHARE", 252, 580), ("s", "SHORT ONE SHARE", 650, 976)):
         X = lambda v, x0=x0, x1=x1: x0 + (v - lo) / (hi - lo) * (x1 - x0)
         o.append(f'<text x="{x0}" y="18" class="ink strong">{title}</text>')
         for t in (0.005, 0.01, 0.015, 0.02, 0.025):
@@ -1100,7 +1100,7 @@ def br_fomc(D):
         o.append(f'<line x1="{L}" x2="{W - R}" y1="{Yp(v):.1f}" y2="{Yp(v):.1f}" class="grid"/><text x="{L - 8}" y="{Yp(v) + 4:.1f}" text-anchor="end">{v:g}</text>')
     o.append(f'<text x="{L}" y="{pT - 10}" class="ink">PRICE OF "CUT 25 BP"</text>')
     for v in (0, 2000, 4000, 6000):
-        o.append(f'<line x1="{L}" x2="{W - R}" y1="{Yd(v):.1f}" y2="{Yd(v):.1f}" class="grid"/><text x="{L - 8}" y="{Yd(v) + 4:.1f}" text-anchor="end">{v // 1000}k</text>')
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{Yd(v):.1f}" y2="{Yd(v):.1f}" class="grid"/><text x="{L - 8}" y="{Yd(v) + 4:.1f}" text-anchor="end">{f"{v // 1000}k" if v else "0"}</text>')
     o.append(f'<text x="{L}" y="{dT - 10}" class="ink">ONE-DAY 99% VAR AND REALIZED 24-HOUR LOSS, DOLLARS</text>')
     for d in range(-8, 1):
         o.append(f'<text x="{X(d):.1f}" y="{H - 14}" text-anchor="middle">{d}</text>')
@@ -1247,7 +1247,7 @@ def page_binrisk():
 """
     return layout("/projects/binary-risk", "Binary-contract market risk: Tanishk Yadav",
                   f"A one-day risk engine for Polymarket and Kalshi contracts: 99% VaR exceeded on {br_pct(main[('BIN','l')]['rate'])} of long and {br_pct(main[('BIN','s')]['rate'])} of short days over {n['nEvalDays']} contract-days, against {br_pct(main[('HS','l')]['rate'])} and {br_pct(main[('HS','s')]['rate'])} for historical simulation.",
-                  body, og_image="/assets/img/og/home.png", active="Projects")
+                  body, og_image="/assets/img/og/binary-risk.png", active="Projects")
 
 
 def binrisk_card():
