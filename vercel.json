@@ -133,6 +133,11 @@
       "permanent": false
     },
     {
+      "source": "/binary",
+      "destination": "/projects/binary-risk?via=binary",
+      "permanent": false
+    },
+    {
       "source": "/broadcom",
       "destination": "/projects/avgo?via=broadcom",
       "permanent": false
@@ -230,6 +235,11 @@
     {
       "source": "/li/311",
       "destination": "/projects/nyc-311?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=311",
+      "permanent": false
+    },
+    {
+      "source": "/li/binary",
+      "destination": "/projects/binary-risk?utm_source=linkedin&utm_medium=social&utm_campaign=li-text&utm_content=binary",
       "permanent": false
     },
     {
@@ -350,6 +360,11 @@
     {
       "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/311",
       "destination": "/projects/nyc-311?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=311",
+      "permanent": false
+    },
+    {
+      "source": "/s/:code([2-9a-hjkmnp-tv-z]{6})/binary",
+      "destination": "/projects/binary-risk?utm_source=share&utm_medium=link&utm_campaign=:code&utm_content=binary",
       "permanent": false
     },
     {

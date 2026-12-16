@@ -634,6 +634,7 @@ SHORT_LINKS = {
     "avgo": "/projects/avgo",
     "nyc311": "/projects/nyc-311",
     "311": "/projects/nyc-311",
+    "binary": "/projects/binary-risk",
     "broadcom": "/projects/avgo",
 }
 
@@ -693,10 +694,16 @@ SYSTEM_ORDER = ["chronofund", "pinsight", "driftedge", "regime-aware"]
 WORK_SHELVES = [
     {
         "id": "valuation",
-        "kicker": "Valuation, credit and risk",
+        "kicker": "Valuation, hedging and risk",
         "title": "Course projects on real companies and markets",
         "head": ("Date", "Work", "What it found"),
         "rows": [
+            {"date": "Dec 2026", "code": "CMD", "name": "Jet fuel cross-hedge", "href": "https://github.com/tanishhky/fre6921-jet-fuel-cross-hedge",
+             "sub": "Team of three, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
+             "what": "Out of sample, a one-to-one hedge of Gulf Coast jet fuel with heating oil futures removes 86% of one-month price variance on quoted front-month prices but 71% once contract rolls are adjusted, so the usual measure flatters the hedge. A margin engine sizes the cash calls: up to $91M within one quarter of 2008 for 50 million gallons."},
+            {"date": "Nov 2026", "code": "CMD", "name": "Stocks at sea, scarcity on land",
+             "sub": "Team of three, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
+             "what": "The 2026 oil curve still priced scarcity with Cushing stocks in their normal range: implied convenience yield was 20.8% on 19 November, down from 33.9% in September but 2.4 times its pre-war 8.7%. Hedging Brent with WTI futures fell from 90% to 64% effective during the war."},
             {"date": "May 2026", "code": "RISK", "name": "Model risk in prediction markets",
              "sub": "Solo final project, FRE-GY 7801 Model Risk Management, NYU",
              "what": "A model risk framework for Kalshi and Polymarket, with the Fed's SR 11-7 as the reference and a notebook that tests each risk: market-maker worst-case loss, thin order books, calibration and oracle attacks."},
