@@ -70,7 +70,11 @@ def ga_tags():
 
 
 # People whose names link to their own page wherever they appear in visible page text.
-PEOPLE_LINKS = [(re.compile(r"(?:Prof\.(?: |&nbsp;)+)?(?:David(?: |&nbsp;)+)?Shimko\b"), S["shimko"])]
+PEOPLE_LINKS = [
+    (re.compile(r"(?:Prof\.(?: |&nbsp;)+)?(?:David(?: |&nbsp;)+)?Shimko\b"), S["shimko"]),
+    (re.compile(r"Muhideen(?: |&nbsp;)+Ogunlowo\b"), S["ogunlowo"]),
+    (re.compile(r"Aditya(?: |&nbsp;)+Shah\b"), S["ashah"]),
+]
 
 
 def link_people(html_text):

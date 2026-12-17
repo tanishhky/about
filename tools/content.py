@@ -21,6 +21,8 @@ SITE = {
     "resume": "/Tanishk_Yadav_Resume.pdf",
     "ga": "G-87P07T86WH",
     "shimko": "https://www.linkedin.com/in/davidcshimko/",
+    "ogunlowo": "https://muideenn.github.io/portfolio/",
+    "ashah": "https://aditya8321.github.io/",
 }
 
 HERO = {
@@ -708,7 +710,7 @@ WORK_SHELVES = [
              "sub": "Team of three, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
              "what": "Out of sample, a one-to-one hedge of Gulf Coast jet fuel with heating oil futures removes 86% of one-month price variance on quoted front-month prices but 71% once contract rolls are adjusted, so the usual measure flatters the hedge. A margin engine sizes the cash calls: up to $91M within one quarter of 2008 for 50 million gallons."},
             {"date": "Nov 2026", "code": "CMD", "name": "Stocks at sea, scarcity on land",
-             "sub": "Team of three, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
+             "sub": "With Muhideen Ogunlowo and Aditya Shah, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
              "what": "The 2026 oil curve still priced scarcity with Cushing stocks in their normal range: implied convenience yield was 20.8% on 19 November, down from 33.9% in September but 2.4 times its pre-war 8.7%. Hedging Brent with WTI futures fell from 90% to 64% effective during the war."},
             {"date": "Nov 2026", "code": "CR", "name": "Meta's data-center ventures",
              "sub": "Individual assignment, FRE-GY 6123 Financial Risk Management, NYU",
