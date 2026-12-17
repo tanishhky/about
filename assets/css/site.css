@@ -1070,3 +1070,5 @@ section[id] { scroll-margin-top: 72px; }
 .cc .ln-fx { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 5 4; }
 .cc .loss { fill: var(--ink); opacity: 0.7; }
 .br-chart { position: relative; overflow-x: auto; }
+.shelf .sn small a { font-weight: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 2px; }
+.shelf .sn small a:hover { color: var(--accent); text-decoration-color: currentColor; }
