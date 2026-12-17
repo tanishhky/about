@@ -23,6 +23,8 @@ SITE = {
     "shimko": "https://www.linkedin.com/in/davidcshimko/",
     "ogunlowo": "https://muideenn.github.io/portfolio/",
     "ashah": "https://aditya8321.github.io/",
+    "txia": "https://www.linkedin.com/in/tianzex/",
+    "rkakumani": "https://www.linkedin.com/in/rohit-kvss/",
 }
 
 HERO = {
@@ -707,7 +709,7 @@ WORK_SHELVES = [
              "sub": "Individual assignment, FRE-GY 6123 Financial Risk Management, NYU",
              "what": "From late October to mid-December 2026, NVIDIA's index weight turned its firm-specific risk into market risk: it explained 18% of S&P 500 variance. A factor model that treats that risk as diversified understates a fund's 10-day 99% VaR on NVIDIA stock, notes and a GPU-backed loan by 27%."},
             {"date": "Dec 2026", "code": "CMD", "name": "Jet fuel cross-hedge", "href": "https://github.com/tanishhky/fre6921-jet-fuel-cross-hedge",
-             "sub": "Team of three, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
+             "sub": "With Tianze Xia and Rohit Kakumani, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
              "what": "Out of sample, a one-to-one hedge of Gulf Coast jet fuel with heating oil futures removes 86% of one-month price variance on quoted front-month prices but 71% once contract rolls are adjusted, so the usual measure flatters the hedge. A margin engine sizes the cash calls: up to $91M within one quarter of 2008 for 50 million gallons."},
             {"date": "Nov 2026", "code": "CMD", "name": "Stocks at sea, scarcity on land",
              "sub": "With Muhideen Ogunlowo and Aditya Shah, FRE-GY 6921 Commodities Markets and Derivatives, NYU",
