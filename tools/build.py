@@ -69,6 +69,27 @@ def ga_tags():
 """
 
 
+# People whose names link to their own page wherever they appear in visible page text.
+PEOPLE_LINKS = [(re.compile(r"(?:Prof\.(?: |&nbsp;)+)?(?:David(?: |&nbsp;)+)?Shimko\b"), S["shimko"])]
+
+
+def link_people(html_text):
+    """Link each person in PEOPLE_LINKS in text nodes only: never inside a tag, a link, a script, a style or an SVG."""
+    depth = {"a": 0, "script": 0, "style": 0, "svg": 0}
+    out = []
+    for part in re.split(r"(<[^>]+>)", html_text):
+        m = re.match(r"<(/?)([a-zA-Z]+)", part)
+        if m:
+            tag = m.group(2).lower()
+            if tag in depth and not part.endswith("/>"):
+                depth[tag] = max(0, depth[tag] + (-1 if m.group(1) else 1))
+        elif not any(depth.values()):
+            for rx, href in PEOPLE_LINKS:
+                part = rx.sub(lambda mm: f'<a href="{href}">{mm.group(0)}</a>', part)
+        out.append(part)
+    return "".join(out)
+
+
 def layout(path, title, description, body, og_image="/assets/img/og/home.png", og_type="website", extra_head="", active=None,
            analytics=True):
     url = BASE + (path if path != "/" else "/")
@@ -78,6 +99,7 @@ def layout(path, title, description, body, og_image="/assets/img/og/home.png", o
         f'<li><a href="{href}" data-room="{PAL.room_of(label)}"{" aria-current=\"page\"" if active == label else ""}>{label}</a></li>' for label, href in NAV
     )
     body = body.replace('<section class="paper-head"', f'<section class="paper-head mast z-{room}"', 1)
+    body = link_people(body)
     return f"""<!doctype html>
 <html lang="en">
 <head>
