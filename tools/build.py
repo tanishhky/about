@@ -74,6 +74,8 @@ PEOPLE_LINKS = [
     (re.compile(r"(?:Prof\.(?: |&nbsp;)+)?(?:David(?: |&nbsp;)+)?Shimko\b"), S["shimko"]),
     (re.compile(r"Muhideen(?: |&nbsp;)+Ogunlowo\b"), S["ogunlowo"]),
     (re.compile(r"Aditya(?: |&nbsp;)+Shah\b"), S["ashah"]),
+    (re.compile(r"Tianze(?: |&nbsp;)+Xia\b"), S["txia"]),
+    (re.compile(r"Rohit(?: |&nbsp;)+Kakumani\b"), S["rkakumani"]),
 ]
 
 
